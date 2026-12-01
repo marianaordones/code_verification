@@ -31,13 +31,18 @@ def main():
     p.add_argument('--smoke', action='store_true', help='Two optimizer steps on longest training example; not a scientific training run')
     p.add_argument('--resume', type=Path)
     p.add_argument('--epochs', type=float, default=1.)
+    p.add_argument('--init-adapter', type=Path, help='Start a NEW optimizer/scheduler stage from a completed adapter')
+    p.add_argument('--learning-rate', type=float, default=1e-4)
+    p.add_argument('--seed', type=int, default=20261018)
     args = p.parse_args()
+    if args.epochs <= 0 or args.learning_rate <= 0:
+        raise ValueError('epochs and learning-rate must be positive')
     import torch
     from torch.utils.data import Dataset
     from torch.utils.checkpoint import checkpoint
     from transformers import (AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig,
                               Trainer, TrainingArguments, set_seed)
-    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError('A CUDA GPU with BF16 support is required')
     if int(os.environ.get('WORLD_SIZE', '1')) != 1:
@@ -46,8 +51,12 @@ def main():
     revision = 'aedcc2d42b622764e023cf882b6652e646b95671'
     from baseline.inference import prepare_model
     local_model = prepare_model(model_id, revision)
-    set_seed(20261018)
+    set_seed(args.seed)
     manifest = json.loads((args.data / 'manifest.json').read_text())
+    initial = None
+    if args.init_adapter:
+        from scripts.sft_continuation import adapter_identity
+        initial = adapter_identity(args.init_adapter, manifest, model_id, revision, args.output)
     tokenizer = AutoTokenizer.from_pretrained(local_model)
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = 'right'
@@ -79,6 +88,10 @@ def main():
     provenance = {
         'model': model_id, 'revision': revision, 'dataset_manifest': manifest,
         'smoke': args.smoke, 'epochs': args.epochs, 'max_length': 32768,
+        'learning_rate': args.learning_rate, 'seed': args.seed,
+        'initial_adapter': initial,
+        'cumulative_epochs': (initial['previous_epochs'] if initial else 0) + args.epochs,
+        'optimizer_stage': 'new optimizer and cosine scheduler; checkpoint resume restores this stage',
         'gpu': torch.cuda.get_device_name(), 'torch': torch.__version__,
         'custom_forward_autocast': 'cuda_bfloat16',
         'training_code_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -86,7 +99,8 @@ def main():
     provenance_path = args.output / 'training-provenance.json'
     if args.resume:
         previous = json.loads(provenance_path.read_text())
-        for key in ('model', 'revision', 'dataset_manifest', 'smoke', 'epochs', 'max_length', 'training_code_sha256'):
+        for key in ('model', 'revision', 'dataset_manifest', 'smoke', 'epochs', 'max_length', 'training_code_sha256',
+                    'learning_rate', 'seed', 'initial_adapter'):
             if previous[key] != provenance[key]:
                 raise ValueError('Resume provenance changed: ' + key)
     else:
@@ -98,8 +112,11 @@ def main():
     model.config.use_cache = False
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
                                            gradient_checkpointing_kwargs={'use_reentrant': False})
-    model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=.05,
-                                           target_modules='all-linear', task_type='CAUSAL_LM'))
+    if initial:
+        model = PeftModel.from_pretrained(model, initial['path'], is_trainable=True)
+    else:
+        model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=.05,
+                                               target_modules='all-linear', task_type='CAUSAL_LM'))
     model.print_trainable_parameters()
     def collate(rows):
         width = max(len(r['input_ids']) for r in rows)
@@ -129,13 +146,13 @@ def main():
             return (total, {'loss': total}) if return_outputs else total
     config = TrainingArguments(output_dir=str(args.output), num_train_epochs=args.epochs,
         max_steps=2 if args.smoke else -1, per_device_train_batch_size=1, per_device_eval_batch_size=1,
-        gradient_accumulation_steps=1 if args.smoke else 16, learning_rate=1e-4,
+        gradient_accumulation_steps=1 if args.smoke else 16, learning_rate=args.learning_rate,
         lr_scheduler_type='cosine', warmup_ratio=.03, bf16=True,
         gradient_checkpointing=True, gradient_checkpointing_kwargs={'use_reentrant': False},
         optim='paged_adamw_8bit', logging_steps=1 if args.smoke else 10,
         save_steps=100, save_total_limit=2, eval_strategy='no' if args.smoke else 'steps',
         eval_steps=100, prediction_loss_only=True, report_to=[], remove_unused_columns=False,
-        seed=20261018, data_seed=20261018)
+        seed=args.seed, data_seed=args.seed)
     trainer = ChunkedTrainer(model=model, args=config, train_dataset=train,
                              eval_dataset=validation, data_collator=collate)
     # This custom loss is averaged per example, not normalized by Trainer's
