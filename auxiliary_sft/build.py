@@ -227,7 +227,7 @@ def build(args, tokenizer, z3):
     for split, sizes in lengths.items():
         ratio = sizes['repair'] / sum(sizes.values())
         if ratio < .7: warnings.append(f'{split}: repair accounts for only {ratio:.1%} of full sequence tokens; consider fewer auxiliaries.')
-    implementation = {str(path.relative_to(ROOT)): sha(path) for path in [*Path(__file__).parent.glob('*.py'), ROOT / 'scripts/train_safe_sft.py', ROOT / 'scripts/train_safe_auxiliary.py', *(ROOT / name for name in contract_files)]}
+    implementation = {path.relative_to(ROOT).as_posix(): sha(path) for path in [*Path(__file__).parent.glob('*.py'), ROOT / 'scripts/train_safe_sft.py', ROOT / 'scripts/train_safe_auxiliary.py', *(ROOT / name for name in contract_files)]}
     result = {**manifest, 'dataset_type': 'safe-multiedit-plus-smt-aux-v1',
               'response_format': 'safe-multiedit-v1', 'training_tasks': ['repair', 'instantiate', 'match'],
               'initialization': 'base Qwen2.5-Coder-14B-Instruct; no previous adapter',
@@ -247,6 +247,7 @@ def build(args, tokenizer, z3):
                             'repair_counts': 'inherited from hash-verified source, first 8 rows per split recalibrated' if not getattr(args, 'recheck_repair_tokens', False) else 'all repair rows retokenized',
                             'auxiliary_counts': 'all new rows tokenized'},
               'implementation': implementation,
+              'implementation_lf_sha256': {name: hashlib.sha256((ROOT / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest() for name in implementation},
               'reference_validation': 'Repair validation inherited unchanged; auxiliary typing/substitution/matching checked by code and Z3 parsing. No new Verus or solver check().',
               'files_sha256': {f'{s}.jsonl': sha(output / f'{s}.jsonl') for s in counts},
               'auxiliary_files_sha256': {f'{s}-auxiliary.jsonl': sha(output / f'{s}-auxiliary.jsonl') for s in counts},

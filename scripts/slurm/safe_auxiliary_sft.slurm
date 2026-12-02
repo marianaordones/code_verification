@@ -13,6 +13,7 @@
 set -Eeuo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 if [[ -f cluster.env ]]; then source ./cluster.env; fi
+"${PYTHON_BIN:-python3}" scripts/train_safe_auxiliary.py --check-only "$@"
 export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 source scripts/cluster/setup_safe_sft.sh
 nvidia-smi

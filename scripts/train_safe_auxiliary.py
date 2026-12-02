@@ -5,27 +5,28 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from auxiliary_sft.build import ROOT, sha
+from auxiliary_sft.preflight import validate
 
 
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--init-adapter')
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--resume', type=Path)
+    parser.add_argument('--check-only', action='store_true', help='CPU-only validation; no model, GPU, Z3 or tokenizer download')
     args, _ = parser.parse_known_args()
     if args.init_adapter:
         raise ValueError('This experiment starts from the base model, not a previous adapter')
-    manifest = json.loads((args.data / 'manifest.json').read_text(encoding='utf-8'))
-    if manifest.get('dataset_type') != 'safe-multiedit-plus-smt-aux-v1':
-        raise ValueError('Expected the mixed repair/matching/instantiation dataset')
-    if manifest['generation'].get('limit_per_split'):
-        raise ValueError('Pilot dataset: build the full export before training')
-    for name, expected in manifest['files_sha256'].items():
-        if sha(args.data / name) != expected:
-            raise ValueError('Dataset changed: ' + name)
-    for name, expected in manifest['implementation'].items():
-        if sha(ROOT / name) != expected:
-            raise ValueError('Implementation changed since export: ' + name)
+    report = validate(args.data)
+    if args.output and args.output.exists() and any(args.output.iterdir()) and not args.resume:
+        raise ValueError('Output must be empty for a new training: ' + str(args.output))
+    if args.resume:
+        if not args.resume.is_dir() or not args.output or not (args.output / 'training-provenance.json').is_file():
+            raise ValueError('Resume requires an existing checkpoint and output/training-provenance.json')
+    print('SAFE auxiliary preflight: OK\n' + json.dumps(report, indent=2), flush=True)
+    if args.check_only:
+        return
     from scripts.train_safe_sft import main as train
     train()
 

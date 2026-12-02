@@ -111,6 +111,26 @@ for auxiliary targets; prior contamination filtering is inherited, not rerun.
 Copy the complete exported folder plus `auxiliary_sft/`, the new trainer wrapper
 and launchers to the cluster. Do not use an old adapter as initialization.
 
+Portability fix (December 2): for the previously generated Windows export, also
+copy the updated `data/sft-multiedit-aux-v2/manifest.json`. No JSONL regeneration
+is needed. The updated manifest records the old manifest hash and this migration;
+training data hashes remain unchanged. Paths now use `/`, the reader also accepts
+old `\` separators, and code-only CRLF/LF differences have a separate canonical
+hash. Actual code changes and all data hash mismatches still fail validation.
+
+Before submission, run this CPU-only check (no special environment needed):
+
+```bash
+bash scripts/check_safe_auxiliary.sh data/sft-multiedit-aux-v2
+```
+
+The submitter and batch job also repeat this preflight before loading the model.
+It checks code/data fingerprints, file existence, all JSONL rows and target
+formats, saved token budgets, counts and train/validation family/formula overlap.
+The trainer subsequently re-tokenizes every row before loading model weights.
+For an existing export with an old code mismatch, copy the matching updated
+manifest and code; do not simply refresh hashes on the cluster.
+
 ```bash
 bash scripts/submit_safe_auxiliary_sft.sh smoke \
   --data data/sft-multiedit-aux-v2 --output results/safe-aux-sft-smoke-v1

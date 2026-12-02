@@ -9,5 +9,6 @@ case "$mode" in
     *) echo 'Usage: bash scripts/submit_safe_auxiliary_sft.sh smoke|train --data PATH --output PATH' >&2; exit 2 ;;
 esac
 mkdir -p logs
+"${PYTHON_BIN:-python3}" scripts/train_safe_auxiliary.py --check-only "$@"
 sbatch --partition=high_performance --qos=high --gres="gpu:${SFT_GPU_TYPE:-A100}:1" \
     --time="$duration" scripts/slurm/safe_auxiliary_sft.slurm "${options[@]}" "$@"
