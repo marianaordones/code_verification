@@ -1,0 +1,962 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0000",
+        "query_sha256": "21240831c61b4e21197a9ece61b579345a77e2b28d1758a96112c9698cdbd8e8",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "canceled",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 3532,
+          "conflicts": 525,
+          "decisions": 1808,
+          "propagations": 57572,
+          "arith conflicts": 318,
+          "rlimit count": 30002703,
+          "time": 3.321
+        },
+        "observed_instances": 3532,
+        "saved_instances": 90,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly))\n  (! (= (candidate!min3.? a! b! c!)\n        (candidate!min.? a! (I (candidate!min.? b! c!))))\n     :pattern ((candidate!min3.? a! b! c!))\n     :skolemid skolem_internal_candidate!min3.?_definition\n     :qid internal_candidate!min3.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I b!)",
+                  "(I c!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (= (candidate!min3.? a! b! c!)\n                   (candidate!min.? a! (I (candidate!min.? b! c!))))\n                :pattern ((candidate!min3.? a! b! c!))\n                :skolemid skolem_internal_candidate!min3.?_definition\n                :qid internal_candidate!min3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!min.? (I a!) (I (candidate!min.? (I b!) (I c!))))))\n  (= (candidate!min3.? (I a!) (I b!) (I c!)) a!1))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(I b!)",
+                  "(I c!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (= (candidate!min3.? a! b! c!)\n                   (candidate!min.? a! (I (candidate!min.? b! c!))))\n                :pattern ((candidate!min3.? a! b! c!))\n                :skolemid skolem_internal_candidate!min3.?_definition\n                :qid internal_candidate!min3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!min.? (I b!) (I (candidate!min.? (I b!) (I c!))))))\n  (= (candidate!min3.? (I b!) (I b!) (I c!)) a!1))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I a!)",
+                  "(I c!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (= (candidate!min3.? a! b! c!)\n                   (candidate!min.? a! (I (candidate!min.? b! c!))))\n                :pattern ((candidate!min3.? a! b! c!))\n                :skolemid skolem_internal_candidate!min3.?_definition\n                :qid internal_candidate!min3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!min.? (I a!) (I (candidate!min.? (I a!) (I c!))))))\n  (= (candidate!min3.? (I a!) (I a!) (I c!)) a!1))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((x! Poly) (y! Poly))\n  (! (let ((a!1 (>= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n       (= (candidate!min.? x! y!) (%I (ite a!1 x! y!))))\n     :pattern ((candidate!min.? x! y!))\n     :skolemid skolem_internal_candidate!min.?_definition\n     :qid internal_candidate!min.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I (candidate!min.? (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly) (y! Poly))\n             (! (let ((a!1 (>= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n                  (= (candidate!min.? x! y!) (%I (ite a!1 x! y!))))\n                :pattern ((candidate!min.? x! y!))\n                :skolemid skolem_internal_candidate!min.?_definition\n                :qid internal_candidate!min.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!min.? (I a!) (I (candidate!min.? (I b!) (I c!)))))\n      (a!2 (%I (I (candidate!min.? (I b!) (I c!))))))\n(let ((a!3 (<= (+ (%I (I a!)) (* (- 1) a!2)) 0)))\n(let ((a!4 (ite a!3 (I a!) (I (candidate!min.? (I b!) (I c!))))))\n  (= a!1 (%I a!4)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(I c!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly) (y! Poly))\n             (! (let ((a!1 (>= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n                  (= (candidate!min.? x! y!) (%I (ite a!1 x! y!))))\n                :pattern ((candidate!min.? x! y!))\n                :skolemid skolem_internal_candidate!min.?_definition\n                :qid internal_candidate!min.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (= (candidate!min.? (I b!) (I c!)) (%I (ite (>= a!1 0) (I b!) (I c!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (candidate!mid3.? (I a!)\n                             (ite (or a!3 (>= a!1 0)) (I b!) (I c!))\n                             (ite (>= a!1 0) (I b!) (I c!)))))\n  (I (Sub a!4 (%I (I d!))))))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly) (y! Poly))\n             (! (let ((a!1 (>= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n                  (= (candidate!min.? x! y!) (%I (ite a!1 x! y!))))\n                :pattern ((candidate!min.? x! y!))\n                :skolemid skolem_internal_candidate!min.?_definition\n                :qid internal_candidate!min.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (candidate!mid3.? (I a!)\n                             (ite (or a!3 (>= a!1 0)) (I b!) (I c!))\n                             (ite (>= a!1 0) (I b!) (I c!)))))\n(let ((a!5 (I (Sub a!4 (%I (I d!))))))\n(let ((a!6 (+ (%I (ite (>= a!1 0) (I b!) (I c!))) (* (- 1) (%I a!5)))))\n(let ((a!7 (%I (ite (<= a!6 0) (ite (>= a!1 0) (I b!) (I c!)) a!5))))\n  (= (candidate!min.? (ite (>= a!1 0) (I b!) (I c!)) a!5) a!7))))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly))\n  (! (let ((a!1 (Sub (Add (Add (%I a!) (%I b!)) (%I c!))\n                     (candidate!min3.? a! b! c!))))\n       (= (candidate!mid3.? a! b! c!) (Sub a!1 (candidate!max3.? a! b! c!))))\n     :pattern ((candidate!mid3.? a! b! c!))\n     :skolemid skolem_internal_candidate!mid3.?_definition\n     :qid internal_candidate!mid3.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (let ((a!1 (Sub (Add (Add (%I a!) (%I b!)) (%I c!))\n                                (candidate!min3.? a! b! c!))))\n                  (= (candidate!mid3.? a! b! c!)\n                     (Sub a!1 (candidate!max3.? a! b! c!))))\n                :pattern ((candidate!mid3.? a! b! c!))\n                :skolemid skolem_internal_candidate!mid3.?_definition\n                :qid internal_candidate!mid3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (Add (Add (%I (I a!)) (%I (I b!)))\n                (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (Sub a!2\n                (candidate!min3.? (I a!) (I b!) (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!4 (Sub a!3\n                (candidate!max3.? (I a!) (I b!) (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (candidate!mid3.? (I a!) (I b!) (ite (>= a!1 0) (I b!) (I c!))) a!4)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (let ((a!1 (Sub (Add (Add (%I a!) (%I b!)) (%I c!))\n                                (candidate!min3.? a! b! c!))))\n                  (= (candidate!mid3.? a! b! c!)\n                     (Sub a!1 (candidate!max3.? a! b! c!))))\n                :pattern ((candidate!mid3.? a! b! c!))\n                :skolemid skolem_internal_candidate!mid3.?_definition\n                :qid internal_candidate!mid3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (Add (Add (%I (I a!)) (%I a!4)) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!6 (Sub a!5\n                (candidate!min3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!7 (Sub a!6\n                (candidate!max3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (candidate!mid3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!))) a!7))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (let ((a!1 (Sub (Add (Add (%I a!) (%I b!)) (%I c!))\n                                (candidate!min3.? a! b! c!))))\n                  (= (candidate!mid3.? a! b! c!)\n                     (Sub a!1 (candidate!max3.? a! b! c!))))\n                :pattern ((candidate!mid3.? a! b! c!))\n                :skolemid skolem_internal_candidate!mid3.?_definition\n                :qid internal_candidate!mid3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (Add (Add (%I (I b!)) (%I a!4)) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!6 (Sub a!5\n                (candidate!min3.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!7 (Sub a!6\n                (candidate!max3.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (candidate!mid3.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!))) a!7))))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly))\n  (! (= (candidate!max3.? a! b! c!)\n        (candidate!max.? a! (I (candidate!max.? b! c!))))\n     :pattern ((candidate!max3.? a! b! c!))\n     :skolemid skolem_internal_candidate!max3.?_definition\n     :qid internal_candidate!max3.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (= (candidate!max3.? a! b! c!)\n                   (candidate!max.? a! (I (candidate!max.? b! c!))))\n                :pattern ((candidate!max3.? a! b! c!))\n                :skolemid skolem_internal_candidate!max3.?_definition\n                :qid internal_candidate!max3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (I (candidate!max.? (I b!) (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (candidate!max3.? (I a!) (I b!) (ite (>= a!1 0) (I b!) (I c!)))\n     (candidate!max.? (I a!) a!2))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (= (candidate!max3.? a! b! c!)\n                   (candidate!max.? a! (I (candidate!max.? b! c!))))\n                :pattern ((candidate!max3.? a! b! c!))\n                :skolemid skolem_internal_candidate!max3.?_definition\n                :qid internal_candidate!max3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (I (candidate!max.? (I b!) (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (candidate!max3.? (I b!) (I b!) (ite (>= a!1 0) (I b!) (I c!)))\n     (candidate!max.? (I b!) a!2))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly))\n             (! (= (candidate!max3.? a! b! c!)\n                   (candidate!max.? a! (I (candidate!max.? b! c!))))\n                :pattern ((candidate!max3.? a! b! c!))\n                :skolemid skolem_internal_candidate!max3.?_definition\n                :qid internal_candidate!max3.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (I (candidate!max.? a!4 (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (candidate!max3.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!)))\n     (candidate!max.? (I b!) a!5)))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((x! Poly) (y! Poly))\n  (! (let ((a!1 (<= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n       (= (candidate!max.? x! y!) (%I (ite a!1 x! y!))))\n     :pattern ((candidate!max.? x! y!))\n     :skolemid skolem_internal_candidate!max.?_definition\n     :qid internal_candidate!max.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (I (candidate!max.? (I b!) (ite (>= a!1 0) (I b!) (I c!)))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly) (y! Poly))\n             (! (let ((a!1 (<= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n                  (= (candidate!max.? x! y!) (%I (ite a!1 x! y!))))\n                :pattern ((candidate!max.? x! y!))\n                :skolemid skolem_internal_candidate!max.?_definition\n                :qid internal_candidate!max.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (I (candidate!max.? (I b!) (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I a!)) (* (- 1) (%I a!2))) 0)))\n  (= (candidate!max.? (I a!) a!2) (%I (ite a!3 (I a!) a!2))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly) (y! Poly))\n             (! (let ((a!1 (<= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n                  (= (candidate!max.? x! y!) (%I (ite a!1 x! y!))))\n                :pattern ((candidate!max.? x! y!))\n                :skolemid skolem_internal_candidate!max.?_definition\n                :qid internal_candidate!max.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (%I (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))\n  (= (candidate!max.? (I b!) (ite (>= a!1 0) (I b!) (I c!))) a!4)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I 0)",
+                  "(I (Sub di@ (Sub yi@ xi@)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly) (y! Poly))\n             (! (let ((a!1 (<= (+ (%I y!) (* (- 1) (%I x!))) 0)))\n                  (= (candidate!max.? x! y!) (%I (ite a!1 x! y!))))\n                :pattern ((candidate!max.? x! y!))\n                :skolemid skolem_internal_candidate!max.?_definition\n                :qid internal_candidate!max.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!max.? (I 0) (I (Sub di@ (Sub yi@ xi@)))))\n      (a!2 (%I (I (Sub di@ (Sub yi@ xi@))))))\n(let ((a!3 (+ a!2 (* (- 1) (%I (I 0))))))\n(let ((a!4 (ite (<= a!3 0) (I 0) (I (Sub di@ (Sub yi@ xi@))))))\n  (= a!1 (%I a!4)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n  (! (let ((a!1 (I (Sub (%I d!)\n                        (Sub (candidate!mid3.? a! b! c!)\n                             (candidate!min3.? a! b! c!)))))\n           (a!2 (I (Sub (%I d!)\n                        (Sub (candidate!max3.? a! b! c!)\n                             (candidate!mid3.? a! b! c!))))))\n       (= (candidate!minimum_moves.? a! b! c! d!)\n          (Add (candidate!max.? (I 0) a!1) (candidate!max.? (I 0) a!2))))\n     :pattern ((candidate!minimum_moves.? a! b! c! d!))\n     :skolemid skolem_internal_candidate!minimum_moves.?_definition\n     :qid internal_candidate!minimum_moves.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n             (! (let ((a!1 (I (Sub (%I d!)\n                                   (Sub (candidate!mid3.? a! b! c!)\n                                        (candidate!min3.? a! b! c!)))))\n                      (a!2 (I (Sub (%I d!)\n                                   (Sub (candidate!max3.? a! b! c!)\n                                        (candidate!mid3.? a! b! c!))))))\n                  (= (candidate!minimum_moves.? a! b! c! d!)\n                     (Add (candidate!max.? (I 0) a!1)\n                          (candidate!max.? (I 0) a!2))))\n                :pattern ((candidate!minimum_moves.? a! b! c! d!))\n                :skolemid skolem_internal_candidate!minimum_moves.?_definition\n                :qid internal_candidate!minimum_moves.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (candidate!mid3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))))\n(let ((a!6 (Sub a!5\n                (candidate!min3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!8 (Sub (candidate!max3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))\n                a!5)))\n(let ((a!7 (I (Sub (%I (I d!)) a!6))) (a!9 (I (Sub (%I (I d!)) a!8))))\n  (= (candidate!minimum_moves.?\n       (I a!)\n       a!4\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I d!))\n     (Add (candidate!max.? (I 0) a!7) (candidate!max.? (I 0) a!9))))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(I b!)",
+                  "(I (candidate!min3.? (I a!) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n             (! (let ((a!1 (I (Sub (%I d!)\n                                   (Sub (candidate!mid3.? a! b! c!)\n                                        (candidate!min3.? a! b! c!)))))\n                      (a!2 (I (Sub (%I d!)\n                                   (Sub (candidate!max3.? a! b! c!)\n                                        (candidate!mid3.? a! b! c!))))))\n                  (= (candidate!minimum_moves.? a! b! c! d!)\n                     (Add (candidate!max.? (I 0) a!1)\n                          (candidate!max.? (I 0) a!2))))\n                :pattern ((candidate!minimum_moves.? a! b! c! d!))\n                :skolemid skolem_internal_candidate!minimum_moves.?_definition\n                :qid internal_candidate!minimum_moves.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!minimum_moves.?\n             (I b!)\n             (I b!)\n             (I (candidate!min3.? (I a!) (I b!) (I c!)))\n             (I d!)))\n      (a!2 (candidate!mid3.? (I b!)\n                             (I b!)\n                             (I (candidate!min3.? (I a!) (I b!) (I c!)))))\n      (a!3 (candidate!min3.? (I b!)\n                             (I b!)\n                             (I (candidate!min3.? (I a!) (I b!) (I c!)))))\n      (a!5 (candidate!max3.? (I b!)\n                             (I b!)\n                             (I (candidate!min3.? (I a!) (I b!) (I c!))))))\n(let ((a!4 (I (Sub (%I (I d!)) (Sub a!2 a!3))))\n      (a!6 (I (Sub (%I (I d!)) (Sub a!5 a!2)))))\n  (= a!1 (Add (candidate!max.? (I 0) a!4) (candidate!max.? (I 0) a!6)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I a!)",
+                  "(I (candidate!min3.? (I a!) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n             (! (let ((a!1 (I (Sub (%I d!)\n                                   (Sub (candidate!mid3.? a! b! c!)\n                                        (candidate!min3.? a! b! c!)))))\n                      (a!2 (I (Sub (%I d!)\n                                   (Sub (candidate!max3.? a! b! c!)\n                                        (candidate!mid3.? a! b! c!))))))\n                  (= (candidate!minimum_moves.? a! b! c! d!)\n                     (Add (candidate!max.? (I 0) a!1)\n                          (candidate!max.? (I 0) a!2))))\n                :pattern ((candidate!minimum_moves.? a! b! c! d!))\n                :skolemid skolem_internal_candidate!minimum_moves.?_definition\n                :qid internal_candidate!minimum_moves.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!minimum_moves.?\n             (I a!)\n             (I a!)\n             (I (candidate!min3.? (I a!) (I b!) (I c!)))\n             (I d!)))\n      (a!2 (candidate!mid3.? (I a!)\n                             (I a!)\n                             (I (candidate!min3.? (I a!) (I b!) (I c!)))))\n      (a!3 (candidate!min3.? (I a!)\n                             (I a!)\n                             (I (candidate!min3.? (I a!) (I b!) (I c!)))))\n      (a!5 (candidate!max3.? (I a!)\n                             (I a!)\n                             (I (candidate!min3.? (I a!) (I b!) (I c!))))))\n(let ((a!4 (I (Sub (%I (I d!)) (Sub a!2 a!3))))\n      (a!6 (I (Sub (%I (I d!)) (Sub a!5 a!2)))))\n  (= a!1 (Add (candidate!max.? (I 0) a!4) (candidate!max.? (I 0) a!6)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n  (! (let ((a!1 (candidate!max.? (I (candidate!max3.? a! b! c!))\n                                 (I (Add (candidate!mid3.? a! b! c!) (%I d!))))))\n       (= (candidate!optimal_hi.? a! b! c! d!) a!1))\n     :pattern ((candidate!optimal_hi.? a! b! c! d!))\n     :skolemid skolem_internal_candidate!optimal_hi.?_definition\n     :qid internal_candidate!optimal_hi.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (let ((a!1 (candidate!max.? (I (candidate!max3.? a! b! c!))\n                                      (I (Add (candidate!mid3.? a! b! c!)\n                                              (%I d!))))))\n            (= (candidate!optimal_hi.? a! b! c! d!) a!1))\n          :pattern ((candidate!optimal_hi.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_hi.?_definition\n          :qid internal_candidate!optimal_hi.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (I (candidate!max3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!6 (Add (candidate!mid3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (I d!)))))\n  (= (candidate!optimal_hi.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)) (I d!))\n     (candidate!max.? a!5 (I a!6))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (let ((a!1 (candidate!max.? (I (candidate!max3.? a! b! c!))\n                                      (I (Add (candidate!mid3.? a! b! c!)\n                                              (%I d!))))))\n            (= (candidate!optimal_hi.? a! b! c! d!) a!1))\n          :pattern ((candidate!optimal_hi.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_hi.?_definition\n          :qid internal_candidate!optimal_hi.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (I (candidate!max3.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!6 (Add (candidate!mid3.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (I d!)))))\n  (= (candidate!optimal_hi.? (I b!) a!4 (ite (>= a!1 0) (I b!) (I c!)) (I d!))\n     (candidate!max.? a!5 (I a!6))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (let ((a!1 (candidate!max.? (I (candidate!max3.? a! b! c!))\n                                      (I (Add (candidate!mid3.? a! b! c!)\n                                              (%I d!))))))\n            (= (candidate!optimal_hi.? a! b! c! d!) a!1))\n          :pattern ((candidate!optimal_hi.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_hi.?_definition\n          :qid internal_candidate!optimal_hi.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (I (candidate!max3.? (I b!) (I b!) (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!3 (Add (candidate!mid3.? (I b!) (I b!) (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (I d!)))))\n  (= (candidate!optimal_hi.?\n       (I b!)\n       (I b!)\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I d!))\n     (candidate!max.? a!2 (I a!3)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n  (! (= (candidate!optimal_mid.? a! b! c! d!) (candidate!mid3.? a! b! c!))\n     :pattern ((candidate!optimal_mid.? a! b! c! d!))\n     :skolemid skolem_internal_candidate!optimal_mid.?_definition\n     :qid internal_candidate!optimal_mid.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (= (candidate!optimal_mid.? a! b! c! d!) (candidate!mid3.? a! b! c!))\n          :pattern ((candidate!optimal_mid.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_mid.?_definition\n          :qid internal_candidate!optimal_mid.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n  (= (candidate!optimal_mid.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)) (I d!))\n     (candidate!mid3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I (candidate!min3.? (I a!) (I b!) (I c!)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (= (candidate!optimal_mid.? a! b! c! d!) (candidate!mid3.? a! b! c!))\n          :pattern ((candidate!optimal_mid.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_mid.?_definition\n          :qid internal_candidate!optimal_mid.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (candidate!optimal_mid.?\n             (I (candidate!min3.? (I a!) (I b!) (I c!)))\n             a!4\n             (ite (>= a!1 0) (I b!) (I c!))\n             (I d!)))\n      (a!6 (candidate!mid3.? (I (candidate!min3.? (I a!) (I b!) (I c!)))\n                             a!4\n                             (ite (>= a!1 0) (I b!) (I c!)))))\n  (= a!5 a!6))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I (candidate!min3.? (I a!) (I b!) (I c!)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(I (candidate!min3.? (I a!) (I b!) (I c!)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I (I a!)))))\n  (I a!2)))"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (= (candidate!optimal_mid.? a! b! c! d!) (candidate!mid3.? a! b! c!))\n          :pattern ((candidate!optimal_mid.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_mid.?_definition\n          :qid internal_candidate!optimal_mid.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!5 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I (I a!)))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!6 (candidate!optimal_mid.?\n             (I (candidate!min3.? (I a!) (I b!) (I c!)))\n             a!4\n             (I (candidate!min3.? (I a!) (I b!) (I c!)))\n             (I a!5)))\n      (a!7 (candidate!mid3.? (I (candidate!min3.? (I a!) (I b!) (I c!)))\n                             a!4\n                             (I (candidate!min3.? (I a!) (I b!) (I c!))))))\n  (= a!6 a!7))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n  (! (let ((a!1 (candidate!min.? (I (candidate!min3.? a! b! c!))\n                                 (I (Sub (candidate!mid3.? a! b! c!) (%I d!))))))\n       (= (candidate!optimal_lo.? a! b! c! d!) a!1))\n     :pattern ((candidate!optimal_lo.? a! b! c! d!))\n     :skolemid skolem_internal_candidate!optimal_lo.?_definition\n     :qid internal_candidate!optimal_lo.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (let ((a!1 (candidate!min.? (I (candidate!min3.? a! b! c!))\n                                      (I (Sub (candidate!mid3.? a! b! c!)\n                                              (%I d!))))))\n            (= (candidate!optimal_lo.? a! b! c! d!) a!1))\n          :pattern ((candidate!optimal_lo.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_lo.?_definition\n          :qid internal_candidate!optimal_lo.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!5 (I (candidate!min3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!6 (Sub (candidate!mid3.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (I d!)))))\n  (= (candidate!optimal_lo.? (I a!) a!4 (ite (>= a!1 0) (I b!) (I c!)) (I d!))\n     (candidate!min.? a!5 (I a!6))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I b!)",
+                  "(I b!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (let ((a!1 (candidate!min.? (I (candidate!min3.? a! b! c!))\n                                      (I (Sub (candidate!mid3.? a! b! c!)\n                                              (%I d!))))))\n            (= (candidate!optimal_lo.? a! b! c! d!) a!1))\n          :pattern ((candidate!optimal_lo.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_lo.?_definition\n          :qid internal_candidate!optimal_lo.?_definition)))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (I (candidate!min3.? (I b!) (I b!) (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!3 (Sub (candidate!mid3.? (I b!) (I b!) (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (I d!)))))\n  (= (candidate!optimal_lo.?\n       (I b!)\n       (I b!)\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I d!))\n     (candidate!min.? a!2 (I a!3)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I a!)",
+                  "(I a!)",
+                  "(I c!)",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((a! Poly) (b! Poly) (c! Poly) (d! Poly))\n       (! (let ((a!1 (candidate!min.? (I (candidate!min3.? a! b! c!))\n                                      (I (Sub (candidate!mid3.? a! b! c!)\n                                              (%I d!))))))\n            (= (candidate!optimal_lo.? a! b! c! d!) a!1))\n          :pattern ((candidate!optimal_lo.? a! b! c! d!))\n          :skolemid skolem_internal_candidate!optimal_lo.?_definition\n          :qid internal_candidate!optimal_lo.?_definition)))",
+                  "(let ((a!1 (I (Sub (candidate!mid3.? (I a!) (I a!) (I c!)) (%I (I d!))))))\n(let ((a!2 (candidate!min.? (I (candidate!min3.? (I a!) (I a!) (I c!))) a!1)))\n  (= (candidate!optimal_lo.? (I a!) (I a!) (I c!) (I d!)) a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((x! Poly))\n  (! (= (candidate!abs_val.? x!) (ite (>= (%I x!) 0) (%I x!) (Sub 0 (%I x!))))\n     :pattern ((candidate!abs_val.? x!))\n     :skolemid skolem_internal_candidate!abs_val.?_definition\n     :qid internal_candidate!abs_val.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I (Sub lo@ mid@))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly))\n             (! (= (candidate!abs_val.? x!)\n                   (ite (>= (%I x!) 0) (%I x!) (Sub 0 (%I x!))))\n                :pattern ((candidate!abs_val.? x!))\n                :skolemid skolem_internal_candidate!abs_val.?_definition\n                :qid internal_candidate!abs_val.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (>= (%I (I (Sub lo@ mid@))) 0))\n      (a!2 (Sub 0 (%I (I (Sub lo@ mid@))))))\n(let ((a!3 (ite a!1 (%I (I (Sub lo@ mid@))) a!2)))\n  (= (candidate!abs_val.? (I (Sub lo@ mid@))) a!3)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I (Sub mid@ hi@))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly))\n             (! (= (candidate!abs_val.? x!)\n                   (ite (>= (%I x!) 0) (%I x!) (Sub 0 (%I x!))))\n                :pattern ((candidate!abs_val.? x!))\n                :skolemid skolem_internal_candidate!abs_val.?_definition\n                :qid internal_candidate!abs_val.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (>= (%I (I (Sub mid@ hi@))) 0))\n      (a!2 (Sub 0 (%I (I (Sub mid@ hi@))))))\n(let ((a!3 (ite a!1 (%I (I (Sub mid@ hi@))) a!2)))\n  (= (candidate!abs_val.? (I (Sub mid@ hi@))) a!3)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I (Sub lo@ hi@))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x! Poly))\n             (! (= (candidate!abs_val.? x!)\n                   (ite (>= (%I x!) 0) (%I x!) (Sub 0 (%I x!))))\n                :pattern ((candidate!abs_val.? x!))\n                :skolemid skolem_internal_candidate!abs_val.?_definition\n                :qid internal_candidate!abs_val.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (>= (%I (I (Sub lo@ hi@))) 0)) (a!2 (Sub 0 (%I (I (Sub lo@ hi@))))))\n(let ((a!3 (ite a!1 (%I (I (Sub lo@ hi@))) a!2)))\n  (= (candidate!abs_val.? (I (Sub lo@ hi@))) a!3)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((p! Poly) (q! Poly) (r! Poly) (d! Poly))\n  (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I p!) (%I q!)))))\n           (a!3 (candidate!abs_val.? (I (Sub (%I p!) (%I r!)))))\n           (a!5 (candidate!abs_val.? (I (Sub (%I q!) (%I r!))))))\n     (let ((a!2 (not (<= (+ (%I d!) (* (- 1) a!1)) 0)))\n           (a!4 (not (<= (+ (%I d!) (* (- 1) a!3)) 0)))\n           (a!6 (not (<= (+ (%I d!) (* (- 1) a!5)) 0))))\n       (not (= (or a!2 a!4 a!6) (candidate!all_pairs_separated.? p! q! r! d!)))))\n     :pattern ((candidate!all_pairs_separated.? p! q! r! d!))\n     :skolemid skolem_internal_candidate!all_pairs_separated.?_definition\n     :qid internal_candidate!all_pairs_separated.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((p! Poly) (q! Poly) (r! Poly) (d! Poly))\n             (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I p!) (%I q!)))))\n                      (a!3 (candidate!abs_val.? (I (Sub (%I p!) (%I r!)))))\n                      (a!5 (candidate!abs_val.? (I (Sub (%I q!) (%I r!))))))\n                (let ((a!2 (not (<= (+ (%I d!) (* (- 1) a!1)) 0)))\n                      (a!4 (not (<= (+ (%I d!) (* (- 1) a!3)) 0)))\n                      (a!6 (not (<= (+ (%I d!) (* (- 1) a!5)) 0))))\n                  (not (= (or a!2 a!4 a!6)\n                          (candidate!all_pairs_separated.? p! q! r! d!)))))\n                :pattern ((candidate!all_pairs_separated.? p! q! r! d!))\n                :skolemid skolem_internal_candidate!all_pairs_separated.?_definition\n                :qid internal_candidate!all_pairs_separated.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I (I a!))))\n      (a!4 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? (I a!2)))))\n      (a!5 (>= (+ (%I (I b!)) a!4) 0)))\n(let ((a!6 (ite (or a!5 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!7 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I a!6)))\n      (a!9 (I (Sub (%I (I a!)) (%I a!6)))))\n(let ((a!8 (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? (I a!7)))))\n      (a!10 (<= (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? a!9))) 0)))\n(let ((a!11 (= (or (not (<= a!3 0)) (not (<= a!8 0)) (not a!10))\n               (candidate!all_pairs_separated.?\n                 (ite (>= a!1 0) (I b!) (I c!))\n                 (I a!)\n                 a!6\n                 (I d!)))))\n  (not a!11))))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(I (candidate!optimal_hi.? (I a!) (I b!) (I c!) (I d!)))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((p! Poly) (q! Poly) (r! Poly) (d! Poly))\n             (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I p!) (%I q!)))))\n                      (a!3 (candidate!abs_val.? (I (Sub (%I p!) (%I r!)))))\n                      (a!5 (candidate!abs_val.? (I (Sub (%I q!) (%I r!))))))\n                (let ((a!2 (not (<= (+ (%I d!) (* (- 1) a!1)) 0)))\n                      (a!4 (not (<= (+ (%I d!) (* (- 1) a!3)) 0)))\n                      (a!6 (not (<= (+ (%I d!) (* (- 1) a!5)) 0))))\n                  (not (= (or a!2 a!4 a!6)\n                          (candidate!all_pairs_separated.? p! q! r! d!)))))\n                :pattern ((candidate!all_pairs_separated.? p! q! r! d!))\n                :skolemid skolem_internal_candidate!all_pairs_separated.?_definition\n                :qid internal_candidate!all_pairs_separated.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!)))))\n      (a!4 (I (candidate!optimal_hi.? (I a!) (I b!) (I c!) (I d!)))))\n(let ((a!2 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I (I a!))))\n      (a!5 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I a!4)))\n      (a!7 (I (Sub (%I (I a!)) (%I a!4)))))\n(let ((a!3 (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? (I a!2)))))\n      (a!6 (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? (I a!5)))))\n      (a!8 (<= (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? a!7))) 0)))\n(let ((a!9 (= (or (not (<= a!3 0)) (not (<= a!6 0)) (not a!8))\n              (candidate!all_pairs_separated.?\n                (ite (>= a!1 0) (I b!) (I c!))\n                (I a!)\n                a!4\n                (I d!)))))\n  (not a!9)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I (candidate!optimal_lo.? (I a!) (I b!) (I c!) (I d!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(I d!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((p! Poly) (q! Poly) (r! Poly) (d! Poly))\n             (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I p!) (%I q!)))))\n                      (a!3 (candidate!abs_val.? (I (Sub (%I p!) (%I r!)))))\n                      (a!5 (candidate!abs_val.? (I (Sub (%I q!) (%I r!))))))\n                (let ((a!2 (not (<= (+ (%I d!) (* (- 1) a!1)) 0)))\n                      (a!4 (not (<= (+ (%I d!) (* (- 1) a!3)) 0)))\n                      (a!6 (not (<= (+ (%I d!) (* (- 1) a!5)) 0))))\n                  (not (= (or a!2 a!4 a!6)\n                          (candidate!all_pairs_separated.? p! q! r! d!)))))\n                :pattern ((candidate!all_pairs_separated.? p! q! r! d!))\n                :skolemid skolem_internal_candidate!all_pairs_separated.?_definition\n                :qid internal_candidate!all_pairs_separated.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (I (candidate!optimal_lo.? (I a!) (I b!) (I c!) (I d!))))\n      (a!4 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (I (Sub (%I a!1) (%I (I a!)))))\n      (a!5 (* (- 1) (%I (ite (>= a!4 0) (I b!) (I c!))))))\n(let ((a!3 (<= (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? a!2))) 0))\n      (a!6 (>= (+ (%I (I b!)) a!5) 0)))\n(let ((a!7 (ite (or a!6 (>= a!4 0)) (I b!) (I c!))))\n(let ((a!8 (candidate!abs_val.? (I (Sub (%I a!1) (%I a!7)))))\n      (a!10 (I (Sub (%I (I a!)) (%I a!7)))))\n(let ((a!9 (<= (+ (%I (I d!)) (* (- 1) a!8)) 0))\n      (a!11 (<= (+ (%I (I d!)) (* (- 1) (candidate!abs_val.? a!10))) 0)))\n  (not (= (or (not a!3) (not a!9) (not a!11))\n          (candidate!all_pairs_separated.? a!1 (I a!) a!7 (I d!))))))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly) (c! Poly) (a2! Poly) (b2! Poly) (c2! Poly))\n  (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I a!) (%I a2!)))))\n           (a!2 (candidate!abs_val.? (I (Sub (%I b!) (%I b2!)))))\n           (a!3 (candidate!abs_val.? (I (Sub (%I c!) (%I c2!))))))\n       (= (candidate!total_moves.? a! b! c! a2! b2! c2!)\n          (Add (Add a!1 a!2) a!3)))\n     :pattern ((candidate!total_moves.? a! b! c! a2! b2! c2!))\n     :skolemid skolem_internal_candidate!total_moves.?_definition\n     :qid internal_candidate!total_moves.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly)\n                    (b! Poly)\n                    (c! Poly)\n                    (a2! Poly)\n                    (b2! Poly)\n                    (c2! Poly))\n             (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I a!) (%I a2!)))))\n                      (a!2 (candidate!abs_val.? (I (Sub (%I b!) (%I b2!)))))\n                      (a!3 (candidate!abs_val.? (I (Sub (%I c!) (%I c2!))))))\n                  (= (candidate!total_moves.? a! b! c! a2! b2! c2!)\n                     (Add (Add a!1 a!2) a!3)))\n                :pattern ((candidate!total_moves.? a! b! c! a2! b2! c2!))\n                :skolemid skolem_internal_candidate!total_moves.?_definition\n                :qid internal_candidate!total_moves.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!)))))\n      (a!6 (I (Sub (%I (I a!)) (%I (I a!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!5 (Sub (%I (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!7 (candidate!abs_val.? (I (Sub (%I a!4) (%I a!4))))))\n(let ((a!8 (Add (Add (candidate!abs_val.? (I a!5)) (candidate!abs_val.? a!6))\n                a!7)))\n  (= (candidate!total_moves.?\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I a!)\n       a!4\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I a!)\n       a!4)\n     a!8)))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(I (candidate!optimal_hi.? (I a!) (I b!) (I c!) (I d!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly)\n                    (b! Poly)\n                    (c! Poly)\n                    (a2! Poly)\n                    (b2! Poly)\n                    (c2! Poly))\n             (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I a!) (%I a2!)))))\n                      (a!2 (candidate!abs_val.? (I (Sub (%I b!) (%I b2!)))))\n                      (a!3 (candidate!abs_val.? (I (Sub (%I c!) (%I c2!))))))\n                  (= (candidate!total_moves.? a! b! c! a2! b2! c2!)\n                     (Add (Add a!1 a!2) a!3)))\n                :pattern ((candidate!total_moves.? a! b! c! a2! b2! c2!))\n                :skolemid skolem_internal_candidate!total_moves.?_definition\n                :qid internal_candidate!total_moves.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!)))))\n      (a!5 (I (candidate!optimal_hi.? (I a!) (I b!) (I c!) (I d!))))\n      (a!7 (I (Sub (%I (I a!)) (%I (I a!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!6 (Sub (%I (ite (>= a!1 0) (I b!) (I c!)))\n                (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!8 (candidate!abs_val.? (I (Sub (%I a!4) (%I a!5))))))\n(let ((a!9 (Add (Add (candidate!abs_val.? (I a!6)) (candidate!abs_val.? a!7))\n                a!8)))\n  (= (candidate!total_moves.?\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I a!)\n       a!4\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I a!)\n       a!5)\n     a!9)))))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (ite (>= a!1 0) (I b!) (I c!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))",
+                  "(I (candidate!optimal_lo.? (I a!) (I b!) (I c!) (I d!)))",
+                  "(I a!)",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n  (ite (or a!3 (>= a!1 0)) (I b!) (I c!)))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly)\n                    (b! Poly)\n                    (c! Poly)\n                    (a2! Poly)\n                    (b2! Poly)\n                    (c2! Poly))\n             (! (let ((a!1 (candidate!abs_val.? (I (Sub (%I a!) (%I a2!)))))\n                      (a!2 (candidate!abs_val.? (I (Sub (%I b!) (%I b2!)))))\n                      (a!3 (candidate!abs_val.? (I (Sub (%I c!) (%I c2!))))))\n                  (= (candidate!total_moves.? a! b! c! a2! b2! c2!)\n                     (Add (Add a!1 a!2) a!3)))\n                :pattern ((candidate!total_moves.? a! b! c! a2! b2! c2!))\n                :skolemid skolem_internal_candidate!total_moves.?_definition\n                :qid internal_candidate!total_moves.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!)))))\n      (a!5 (I (candidate!optimal_lo.? (I a!) (I b!) (I c!) (I d!))))\n      (a!7 (I (Sub (%I (I a!)) (%I (I a!))))))\n(let ((a!2 (* (- 1) (%I (ite (>= a!1 0) (I b!) (I c!)))))\n      (a!6 (Sub (%I (ite (>= a!1 0) (I b!) (I c!))) (%I a!5))))\n(let ((a!3 (>= (+ (%I (I b!)) a!2) 0)))\n(let ((a!4 (ite (or a!3 (>= a!1 0)) (I b!) (I c!))))\n(let ((a!8 (candidate!abs_val.? (I (Sub (%I a!4) (%I a!4))))))\n(let ((a!9 (Add (Add (candidate!abs_val.? (I a!6)) (candidate!abs_val.? a!7))\n                a!8)))\n  (= (candidate!total_moves.?\n       (ite (>= a!1 0) (I b!) (I c!))\n       (I a!)\n       a!4\n       a!5\n       (I a!)\n       a!4)\n     a!9)))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "0",
+                  "1000000000"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (Sub 0 1000000000) (- 1000000000))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (Add (Add (%I (I a!)) (%I (I b!)))\n                (%I (ite (>= a!1 0) (I b!) (I c!))))))\n  (Sub a!2 (candidate!min3.? (I a!) (I b!) (ite (>= a!1 0) (I b!) (I c!))))))",
+                  "(candidate!max3.? (I a!) (I b!) (I c!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (Add (Add (%I (I a!)) (%I (I b!)))\n                (%I (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!3 (Sub a!2\n                (candidate!min3.? (I a!) (I b!) (ite (>= a!1 0) (I b!) (I c!))))))\n(let ((a!4 (+ (candidate!max3.? (I a!) (I b!) (I c!))\n              (* (- 1) a!3)\n              (Sub a!3 (candidate!max3.? (I a!) (I b!) (I c!))))))\n  (= a!4 0)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n  (Add (Add (%I (I a!)) (%I (I b!))) (%I (ite (>= a!1 0) (I b!) (I c!)))))",
+                  "c!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I c!)) (* (- 1) (%I (I b!))))))\n(let ((a!2 (Add (Add (%I (I a!)) (%I (I b!)))\n                (%I (ite (>= a!1 0) (I b!) (I c!))))))\n  (= (+ c! (* (- 1) a!2) (Sub a!2 c!)) 0)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y x (* (- 1) (Add x y))) 0)\n     :pattern ((Add x y))\n     :skolemid skolem_prelude_add\n     :qid prelude_add))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Add (%I (I a!)) (%I (I b!)))",
+                  "c!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(let ((a!1 (Add (Add (%I (I a!)) (%I (I b!))) c!)))\n(let ((a!2 (+ c! (Add (%I (I a!)) (%I (I b!))) (* (- 1) a!1))))\n  (= a!2 0)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "a!",
+                  "b!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (+ a! b! (* (- 1) (Add a! b!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "0",
+                  "0"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (Add 0 0) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((bits Int) (i Int))\n  (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n           (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n       (not (= (or (not a!1) a!2) (iInv bits i))))\n     :pattern ((iInv bits i))\n     :skolemid skolem_prelude_i_inv\n     :qid prelude_i_inv))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "a!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) a!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) a!)) 0))))\n  (not (= a!2 (iInv 64 a!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "b!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) b!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) b!)) 0))))\n  (not (= a!2 (iInv 64 b!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "c!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) c!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) c!)) 0))))\n  (not (= a!2 (iInv 64 c!)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Int))\n  (! (= x (%I (I x)))\n     :pattern ((I x))\n     :skolemid skolem_prelude_unbox_box_int\n     :qid prelude_unbox_box_int))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "c!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= c! (%I (I c!)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "b!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= b! (%I (I b!)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "a!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= a! (%I (I a!)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!abs_val."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!abs_val.)\n   (fuel_bool_default fuel%candidate!abs_val.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!max."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!max.) (fuel_bool_default fuel%candidate!max.))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0000",
+        "input_quantifiers_found": 98,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 72,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "291b0462e0ff35714205acad8ac05a22ff977fc4e9432481562f564de8883f68",
+            "observed_exact_formula_events": 24,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "6b93fafd43bc9df0f51aa5a613a8d3f20779ef2d32504cf4a7b80dbf31998fda",
+            "observed_exact_formula_events": 73,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "7fa1ccbf83eb73b995e4308324bc05b1ad03c4578b1f6bd00197a0a1935d982a",
+            "observed_exact_formula_events": 28,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "594280a83dceeb0b841807528eceb41e107ba450e9fc4cad8ec015926ed2ebeb",
+            "observed_exact_formula_events": 28,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "2e089ff97b75e48a25d92140d335bf45b3973855fe28cd48dcff41d713ecf71d",
+            "observed_exact_formula_events": 142,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "ea45354e784e8a1ccad508b672fd6bc7ccfa230368962e76404d4360c3b191a6",
+            "observed_exact_formula_events": 51,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "8b867e75309e90982f523ca251b8e875dad7f89323153a04e51e5420ea782426",
+            "observed_exact_formula_events": 25,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 7,
+            "formula_sha256": "ae82ccc90393134276e6d45ed5a69147206dfd9d8b4a62761cc446c713fb4f4a",
+            "observed_exact_formula_events": 52,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 8,
+            "formula_sha256": "863fafabd440d481d96bfb7b599f126fb8b38158dde677b85e0193d812ba4399",
+            "observed_exact_formula_events": 25,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 9,
+            "formula_sha256": "745540d3860f23281262350bd132bd23d8d11481162a1f24ff2bea440d084111",
+            "observed_exact_formula_events": 379,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 10,
+            "formula_sha256": "52778710bbca94c51656ed5817179f4b4ffa45d5f5be0334c34fdf2724176ec1",
+            "observed_exact_formula_events": 57,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 11,
+            "formula_sha256": "ec3db63318dcca14747da13f5362d44b6b38846733d085fb4c255a4c3829b54b",
+            "observed_exact_formula_events": 46,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 12,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 1313,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 13,
+            "formula_sha256": "7fd9e9edab738de1ee627a63389510daa6330ca12ba90188d3f2c3c7bfb2719f",
+            "observed_exact_formula_events": 396,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 14,
+            "formula_sha256": "d1aa2de1dc37d6d101b88071d63689ce1ef66a8beb0fc435cf6c065eb058598f",
+            "observed_exact_formula_events": 168,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 15,
+            "formula_sha256": "30d0ac5417ec66e04e3ff89a3f4f2c65128248cb77e78ebafe5e7618fdd75274",
+            "observed_exact_formula_events": 572,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 16,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 12,
+            "saved_instances_exposed_in_base": 2
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "534d34e0eb3b630dc01c98cfd0eb3191588393d19ab7bd3260f49719714d4eaf",
+        "qid": "internal_ens__candidate!ropewalkers._definition",
+        "quantifier_smt": "(forall ((a! Int) (b! Int) (c! Int) (d! Int) (result! Int))\n  (! (let ((a!1 (I (candidate!optimal_lo.? (I a!) (I b!) (I c!) (I d!))))\n           (a!2 (I (candidate!optimal_mid.? (I a!) (I b!) (I c!) (I d!))))\n           (a!3 (I (candidate!optimal_hi.? (I a!) (I b!) (I c!) (I d!)))))\n     (let ((a!4 (candidate!total_moves.?\n                  (I (candidate!min3.? (I a!) (I b!) (I c!)))\n                  (I (candidate!mid3.? (I a!) (I b!) (I c!)))\n                  (I (candidate!max3.? (I a!) (I b!) (I c!)))\n                  a!1\n                  a!2\n                  a!3)))\n     (let ((a!5 (and (iInv 64 result!)\n                     (= result!\n                        (candidate!minimum_moves.? (I a!) (I b!) (I c!) (I d!)))\n                     (>= result! 0)\n                     (candidate!all_pairs_separated.? a!1 a!2 a!3 (I d!))\n                     (= a!4 result!))))\n       (= (ens%candidate!ropewalkers. a! b! c! d! result!) a!5))))\n     :pattern ((ens%candidate!ropewalkers. a! b! c! d! result!))\n     :skolemid skolem_internal_ens__candidate!ropewalkers._definition\n     :qid internal_ens__candidate!ropewalkers._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "a!",
+            "sort": "Int"
+          },
+          {
+            "name": "b!",
+            "sort": "Int"
+          },
+          {
+            "name": "c!",
+            "sort": "Int"
+          },
+          {
+            "name": "d!",
+            "sort": "Int"
+          },
+          {
+            "name": "result!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!ropewalkers."
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!ropewalkers.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "8768e15ef459de526f29d571b1ba8ba8293a6118f0d82f577113f40856d69dc7",
+        "qid": "internal_req__candidate!ropewalkers._definition",
+        "quantifier_smt": "(forall ((a! Int) (b! Int) (c! Int) (d! Int))\n  (! (let ((a!1 (=> %%global_location_label%%0\n                    (and (<= (Sub 0 1000000000) a!) (<= a! 1000000000))))\n           (a!2 (=> %%global_location_label%%1\n                    (and (<= (Sub 0 1000000000) b!) (<= b! 1000000000))))\n           (a!3 (=> %%global_location_label%%2\n                    (and (<= (Sub 0 1000000000) c!) (<= c! 1000000000)))))\n     (let ((a!4 (and a!1\n                     a!2\n                     a!3\n                     (=> %%global_location_label%%3\n                         (and (<= 0 d!) (<= d! 1000000000))))))\n       (= (req%candidate!ropewalkers. a! b! c! d!) a!4)))\n     :pattern ((req%candidate!ropewalkers. a! b! c! d!))\n     :skolemid skolem_internal_req__candidate!ropewalkers._definition\n     :qid internal_req__candidate!ropewalkers._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "a!",
+            "sort": "Int"
+          },
+          {
+            "name": "b!",
+            "sort": "Int"
+          },
+          {
+            "name": "c!",
+            "sort": "Int"
+          },
+          {
+            "name": "d!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!ropewalkers."
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!ropewalkers.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "11dffc95299d3fe20c96ad5987b1b2e0ac6913224539a6fa7245d0574c3a92ab",
+        "qid": "prelude_mul_nats",
+        "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (=> (and (<= 0 x) (<= 0 y)) (<= 0 (Mul x y)))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          },
+          {
+            "name": "y",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "Mul"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "Mul",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "45bfd729e8a485a6e0e4670221c4dd876bf4c7d6af8d4c7c1bafa17f0503ad08",
+        "qid": "prelude_rsub",
+        "quantifier_smt": "(forall ((x Real) (y Real))\n  (! (= (RSub x y) (- x y))\n     :pattern ((RSub x y))\n     :skolemid skolem_prelude_rsub\n     :qid prelude_rsub))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Real"
+          },
+          {
+            "name": "y",
+            "sort": "Real"
+          }
+        ],
+        "pattern_root_symbols": [
+          "RSub"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "RSub",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 13,
+      "selected": 4,
+      "ambiguous_or_missing_qid": 8,
+      "budget_omissions": 0,
+      "limit_omissions": 9,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 28576,
+  "provenance": {
+    "donor_id": "V-368",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "776b0a55f851e50528e38b34ccbb351b04d1fc181e183a0a279bc8a2cafdd9eb"
+  }
+}

@@ -1,0 +1,1022 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0007",
+        "query_sha256": "e4c44913c10f9a9eb9fc2793e21d2c09b9398a8f5f89f76e4d5623e83ad3807b",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete (theory arithmetic))",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 350,
+          "conflicts": 60,
+          "decisions": 97,
+          "propagations": 540,
+          "arith conflicts": 14,
+          "rlimit count": 80606,
+          "time": 0.649
+        },
+        "observed_instances": 350,
+        "saved_instances": 144,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((M! Poly) (n! Poly))\n  (! (let ((a!1 (not (= (vstd!seq.Seq.len.? $ (TYPE%vstd!seq.Seq. $ CHAR) M!)\n                        (%I n!))))\n           (a!2 (forall ((i$ Poly))\n                  (! (let ((a!1 (>= (+ (%I i$) (* (- 1) (%I n!))) 0))\n                           (a!2 (= (vstd!seq.Seq.len.?\n                                     $\n                                     CHAR\n                                     (vstd!seq.Seq.index.?\n                                       $\n                                       (TYPE%vstd!seq.Seq. $ CHAR)\n                                       M!\n                                       i$))\n                                   (%I n!))))\n                       (or (not (has_type i$ INT)) (not (>= (%I i$) 0)) a!1 a!2))\n                     :pattern ((vstd!seq.Seq.index.?\n                                 $\n                                 (TYPE%vstd!seq.Seq. $ CHAR)\n                                 M!\n                                 i$))\n                     :skolemid skolem_user_candidate__valid_matrix_9\n                     :qid user_candidate__valid_matrix_9)))\n           (a!5 (not (>= (%I (i$!skolem_user_candidate__valid_matrix_9!4 n! M!))\n                         0)))\n           (a!6 (+ (%I n!)\n                   (* (- 1)\n                      (%I (i$!skolem_user_candidate__valid_matrix_9!4 n! M!)))))\n           (a!7 (= (vstd!seq.Seq.len.?\n                     $\n                     CHAR\n                     (vstd!seq.Seq.index.?\n                       $\n                       (TYPE%vstd!seq.Seq. $ CHAR)\n                       M!\n                       (i$!skolem_user_candidate__valid_matrix_9!4 n! M!)))\n                   (%I n!))))\n     (let ((a!3 (or (not (>= (%I n!) 0)) a!1 (not a!2)))\n           (a!8 (or (not (has_type (i$!skolem_user_candidate__valid_matrix_9!4\n                                     n!\n                                     M!)\n                                   INT))\n                    a!5\n                    (<= a!6 0)\n                    a!7)))\n     (let ((a!4 (not (or (not (candidate!valid_matrix.? M! n!)) (not a!3))))\n           (a!9 (or (candidate!valid_matrix.? M! n!)\n                    (not (>= (%I n!) 0))\n                    a!1\n                    (not a!8))))\n       (not (or a!4 (not a!9))))))\n     :pattern ((candidate!valid_matrix.? M! n!))\n     :skolemid skolem_internal_candidate!valid_matrix.?_definition\n     :qid internal_candidate!valid_matrix.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (candidate!vec_to_seq.?\n    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n      M!)))",
+                  "(I n!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! Poly) (n! Poly))\n             (! (let ((a!1 (not (= (vstd!seq.Seq.len.?\n                                     $\n                                     (TYPE%vstd!seq.Seq. $ CHAR)\n                                     M!)\n                                   (%I n!))))\n                      (a!2 (forall ((i$ Poly))\n                             (! (let ((a!1 (>= (+ (%I i$) (* (- 1) (%I n!))) 0))\n                                      (a!2 (= (vstd!seq.Seq.len.?\n                                                $\n                                                CHAR\n                                                (vstd!seq.Seq.index.?\n                                                  $\n                                                  (TYPE%vstd!seq.Seq. $ CHAR)\n                                                  M!\n                                                  i$))\n                                              (%I n!))))\n                                  (or (not (has_type i$ INT))\n                                      (not (>= (%I i$) 0))\n                                      a!1\n                                      a!2))\n                                :pattern ((vstd!seq.Seq.index.?\n                                            $\n                                            (TYPE%vstd!seq.Seq. $ CHAR)\n                                            M!\n                                            i$))\n                                :skolemid skolem_user_candidate__valid_matrix_9\n                                :qid user_candidate__valid_matrix_9)))\n                      (a!5 (not (>= (%I (i$!skolem_user_candidate__valid_matrix_9!4\n                                          n!\n                                          M!))\n                                    0)))\n                      (a!6 (+ (%I n!)\n                              (* (- 1)\n                                 (%I (i$!skolem_user_candidate__valid_matrix_9!4\n                                       n!\n                                       M!)))))\n                      (a!7 (= (vstd!seq.Seq.len.?\n                                $\n                                CHAR\n                                (vstd!seq.Seq.index.?\n                                  $\n                                  (TYPE%vstd!seq.Seq. $ CHAR)\n                                  M!\n                                  (i$!skolem_user_candidate__valid_matrix_9!4\n                                    n!\n                                    M!)))\n                              (%I n!))))\n                (let ((a!3 (or (not (>= (%I n!) 0)) a!1 (not a!2)))\n                      (a!8 (or (not (has_type (i$!skolem_user_candidate__valid_matrix_9!4\n                                                n!\n                                                M!)\n                                              INT))\n                               a!5\n                               (<= a!6 0)\n                               a!7)))\n                (let ((a!4 (not (or (not (candidate!valid_matrix.? M! n!))\n                                    (not a!3))))\n                      (a!9 (or (candidate!valid_matrix.? M! n!)\n                               (not (>= (%I n!) 0))\n                               a!1\n                               (not a!8))))\n                  (not (or a!4 (not a!9))))))\n                :pattern ((candidate!valid_matrix.? M! n!))\n                :skolemid skolem_internal_candidate!valid_matrix.?_definition\n                :qid internal_candidate!valid_matrix.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!valid_matrix.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)))\n      (a!2 (not (>= (%I (I n!)) 0)))\n      (a!3 (vstd!seq.Seq.len.?\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))))\n      (a!5 (forall ((i$ Poly))\n             (! (let ((a!1 (+ (%I i$) (* (- 1) (%I (I n!)))))\n                      (a!2 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%vstd!seq.Seq. $ CHAR)\n                             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                               (candidate!vec_to_seq.?\n                                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                   M!)))\n                             i$)))\n                  (or (not (has_type i$ INT))\n                      (not (>= (%I i$) 0))\n                      (>= a!1 0)\n                      (= (vstd!seq.Seq.len.? $ CHAR a!2) (%I (I n!)))))\n                :pattern ((vstd!seq.Seq.index.?\n                            $\n                            (TYPE%vstd!seq.Seq. $ CHAR)\n                            (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                              (candidate!vec_to_seq.?\n                                (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                  M!)))\n                            i$))\n                :skolemid skolem_user_candidate__valid_matrix_9\n                :qid user_candidate__valid_matrix_9)))\n      (a!7 (i$!skolem_user_candidate__valid_matrix_9!4\n             (I n!)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!))))))\n(let ((a!4 (not (= a!3 (%I (I n!)))))\n      (a!8 (<= (+ (%I (I n!)) (* (- 1) (%I a!7))) 0))\n      (a!9 (vstd!seq.Seq.index.?\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             a!7)))\n(let ((a!6 (or (not a!1) (not (or a!2 a!4 (not a!5)))))\n      (a!10 (or (not (has_type a!7 INT))\n                (not (>= (%I a!7) 0))\n                a!8\n                (= (vstd!seq.Seq.len.? $ CHAR a!9) (%I (I n!))))))\n(let ((a!11 (or (not a!6) (not (or a!1 a!2 a!4 (not a!10))))))\n  (not a!11)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (vstd!seq.Seq.index.?\n                  $\n                  (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec.\n                      $\n                      (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                      $\n                      TYPE%alloc!alloc.Global.)\n                    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                      M!))\n                  i$)))\n     (let ((a!2 (= (vstd!seq.Seq.len.?\n                     $\n                     CHAR\n                     (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                       a!1))\n                   n!)))\n       (or (not (has_type i$ INT))\n           (not (>= (%I i$) 0))\n           (>= (+ (%I i$) (* (- 1) n!)) 0)\n           a!2)))\n     :pattern ((vstd!seq.Seq.index.?\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 (vstd!view.View.view.?\n                   $\n                   (TYPE%alloc!vec.Vec.\n                     $\n                     (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                     $\n                     TYPE%alloc!alloc.Global.)\n                   (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                     M!))\n                 i$))\n     :skolemid skolem_user_candidate__count_crosses_12\n     :qid user_candidate__count_crosses_12))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "i$!skolem_user_candidate__count_crosses_13!6"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((i$ Poly))\n             (! (let ((a!1 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%alloc!vec.Vec.\n                               $\n                               CHAR\n                               $\n                               TYPE%alloc!alloc.Global.)\n                             (vstd!view.View.view.?\n                               $\n                               (TYPE%alloc!vec.Vec.\n                                 $\n                                 (TYPE%alloc!vec.Vec.\n                                   $\n                                   CHAR\n                                   $\n                                   TYPE%alloc!alloc.Global.)\n                                 $\n                                 TYPE%alloc!alloc.Global.)\n                               (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                 M!))\n                             i$)))\n                (let ((a!2 (= (vstd!seq.Seq.len.?\n                                $\n                                CHAR\n                                (vstd!view.View.view.?\n                                  $\n                                  (TYPE%alloc!vec.Vec.\n                                    $\n                                    CHAR\n                                    $\n                                    TYPE%alloc!alloc.Global.)\n                                  a!1))\n                              n!)))\n                  (or (not (has_type i$ INT))\n                      (not (>= (%I i$) 0))\n                      (>= (+ (%I i$) (* (- 1) n!)) 0)\n                      a!2)))\n                :pattern ((vstd!seq.Seq.index.?\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            (vstd!view.View.view.?\n                              $\n                              (TYPE%alloc!vec.Vec.\n                                $\n                                (TYPE%alloc!vec.Vec.\n                                  $\n                                  CHAR\n                                  $\n                                  TYPE%alloc!alloc.Global.)\n                                $\n                                TYPE%alloc!alloc.Global.)\n                              (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                M!))\n                            i$))\n                :skolemid skolem_user_candidate__count_crosses_12\n                :qid user_candidate__count_crosses_12))))\n  (not a!1))",
+                  "(not (has_type i$!skolem_user_candidate__count_crosses_13!6 INT))",
+                  "(not (>= (%I i$!skolem_user_candidate__count_crosses_13!6) 0))",
+                  "(<= (+ n! (* (- 1) (%I i$!skolem_user_candidate__count_crosses_13!6))) 0)",
+                  "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec.\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 $\n                 TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                 M!))\n             i$!skolem_user_candidate__count_crosses_13!6)))\n  (= (vstd!seq.Seq.len.?\n       $\n       CHAR\n       (vstd!view.View.view.?\n         $\n         (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n         a!1))\n     n!))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n  (I (%I a!3)))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((i$ Poly))\n             (! (let ((a!1 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%alloc!vec.Vec.\n                               $\n                               CHAR\n                               $\n                               TYPE%alloc!alloc.Global.)\n                             (vstd!view.View.view.?\n                               $\n                               (TYPE%alloc!vec.Vec.\n                                 $\n                                 (TYPE%alloc!vec.Vec.\n                                   $\n                                   CHAR\n                                   $\n                                   TYPE%alloc!alloc.Global.)\n                                 $\n                                 TYPE%alloc!alloc.Global.)\n                               (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                 M!))\n                             i$)))\n                (let ((a!2 (= (vstd!seq.Seq.len.?\n                                $\n                                CHAR\n                                (vstd!view.View.view.?\n                                  $\n                                  (TYPE%alloc!vec.Vec.\n                                    $\n                                    CHAR\n                                    $\n                                    TYPE%alloc!alloc.Global.)\n                                  a!1))\n                              n!)))\n                  (or (not (has_type i$ INT))\n                      (not (>= (%I i$) 0))\n                      (>= (+ (%I i$) (* (- 1) n!)) 0)\n                      a!2)))\n                :pattern ((vstd!seq.Seq.index.?\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            (vstd!view.View.view.?\n                              $\n                              (TYPE%alloc!vec.Vec.\n                                $\n                                (TYPE%alloc!vec.Vec.\n                                  $\n                                  CHAR\n                                  $\n                                  TYPE%alloc!alloc.Global.)\n                                $\n                                TYPE%alloc!alloc.Global.)\n                              (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                M!))\n                            i$))\n                :skolemid skolem_user_candidate__count_crosses_12\n                :qid user_candidate__count_crosses_12))))\n  (not a!1))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n  (not (has_type (I (%I a!3)) INT)))))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n(let ((a!4 (>= (%I (I (%I a!3))) 0)))\n  (not a!4)))))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n(let ((a!4 (* (- 1) (%I (I (%I a!3))))))\n  (<= (+ n! a!4) 0)))))",
+                  "(let ((a!1 (vstd!view.View.view.?\n             $\n             (TYPE%alloc!vec.Vec.\n               $\n               (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n               $\n               TYPE%alloc!alloc.Global.)\n             (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n               M!)))\n      (a!2 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!3 (Poly%fun%1. (mk_fun (%%lambda%%0 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.)\n                                             a!1\n                                             (%Poly%fun%1. a!2))))))\n(let ((a!4 (I (%I (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n                    (%Poly%fun%1. a!3)\n                    (TYPE%vstd!seq.Seq. $ CHAR)\n                    INT)))))\n(let ((a!5 (vstd!seq.Seq.len.?\n             $\n             CHAR\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n               (vstd!seq.Seq.index.?\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 a!1\n                 a!4)))))\n  (= a!5 n!)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (+ (%I i$) (* (- 1) (%I (I n!)))))\n           (a!2 (vstd!seq.Seq.index.?\n                  $\n                  (TYPE%vstd!seq.Seq. $ CHAR)\n                  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                    (candidate!vec_to_seq.?\n                      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                        M!)))\n                  i$)))\n       (or (not (has_type i$ INT))\n           (not (>= (%I i$) 0))\n           (>= a!1 0)\n           (= (vstd!seq.Seq.len.? $ CHAR a!2) (%I (I n!)))))\n     :pattern ((vstd!seq.Seq.index.?\n                 $\n                 (TYPE%vstd!seq.Seq. $ CHAR)\n                 (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                   (candidate!vec_to_seq.?\n                     (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                       M!)))\n                 i$))\n     :skolemid skolem_user_candidate__valid_matrix_9\n     :qid user_candidate__valid_matrix_9))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I a@0)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((i$ Poly))\n             (! (let ((a!1 (+ (%I i$) (* (- 1) (%I (I n!)))))\n                      (a!2 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%vstd!seq.Seq. $ CHAR)\n                             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                               (candidate!vec_to_seq.?\n                                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                   M!)))\n                             i$)))\n                  (or (not (has_type i$ INT))\n                      (not (>= (%I i$) 0))\n                      (>= a!1 0)\n                      (= (vstd!seq.Seq.len.? $ CHAR a!2) (%I (I n!)))))\n                :pattern ((vstd!seq.Seq.index.?\n                            $\n                            (TYPE%vstd!seq.Seq. $ CHAR)\n                            (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                              (candidate!vec_to_seq.?\n                                (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                  M!)))\n                            i$))\n                :skolemid skolem_user_candidate__valid_matrix_9\n                :qid user_candidate__valid_matrix_9))))\n  (not a!1))",
+                  "(not (has_type (I a@0) INT))",
+                  "(not (>= (%I (I a@0)) 0))",
+                  "(let ((a!1 (+ (%I (I n!)) (* (- 1) (%I (I a@0))))))\n  (<= a!1 0))",
+                  "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I a@0))))\n  (= (vstd!seq.Seq.len.? $ CHAR a!1) (%I (I n!))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((i$ Poly))\n             (! (let ((a!1 (+ (%I i$) (* (- 1) (%I (I n!)))))\n                      (a!2 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%vstd!seq.Seq. $ CHAR)\n                             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                               (candidate!vec_to_seq.?\n                                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                   M!)))\n                             i$)))\n                  (or (not (has_type i$ INT))\n                      (not (>= (%I i$) 0))\n                      (>= a!1 0)\n                      (= (vstd!seq.Seq.len.? $ CHAR a!2) (%I (I n!)))))\n                :pattern ((vstd!seq.Seq.index.?\n                            $\n                            (TYPE%vstd!seq.Seq. $ CHAR)\n                            (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                              (candidate!vec_to_seq.?\n                                (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                  M!)))\n                            i$))\n                :skolemid skolem_user_candidate__valid_matrix_9\n                :qid user_candidate__valid_matrix_9))))\n  (not a!1))",
+                  "(not (has_type (I 1) INT))",
+                  "(not (>= (%I (I 1)) 0))",
+                  "(let ((a!1 (+ (%I (I n!)) (* (- 1) (%I (I 1))))))\n  (<= a!1 0))",
+                  "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I 1))))\n  (= (vstd!seq.Seq.len.? $ CHAR a!1) (%I (I n!))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (vstd!seq.Seq.index.?\n                  $\n                  (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec.\n                      $\n                      (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                      $\n                      TYPE%alloc!alloc.Global.)\n                    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                      M!))\n                  i$)))\n     (let ((a!2 (= (vstd!seq.Seq.len.?\n                     $\n                     CHAR\n                     (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                       a!1))\n                   n!)))\n       (or (not (has_type i$ INT))\n           (not (>= (%I i$) 0))\n           (>= (+ (%I i$) (* (- 1) n!)) 0)\n           a!2)))\n     :pattern ((vstd!seq.Seq.index.?\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 (vstd!view.View.view.?\n                   $\n                   (TYPE%alloc!vec.Vec.\n                     $\n                     (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                     $\n                     TYPE%alloc!alloc.Global.)\n                   (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                     M!))\n                 i$))\n     :skolemid skolem_user_candidate__count_crosses_13\n     :qid user_candidate__count_crosses_13))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n  (I (%I a!3)))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((i$ Poly))\n             (! (let ((a!1 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%alloc!vec.Vec.\n                               $\n                               CHAR\n                               $\n                               TYPE%alloc!alloc.Global.)\n                             (vstd!view.View.view.?\n                               $\n                               (TYPE%alloc!vec.Vec.\n                                 $\n                                 (TYPE%alloc!vec.Vec.\n                                   $\n                                   CHAR\n                                   $\n                                   TYPE%alloc!alloc.Global.)\n                                 $\n                                 TYPE%alloc!alloc.Global.)\n                               (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                 M!))\n                             i$)))\n                (let ((a!2 (= (vstd!seq.Seq.len.?\n                                $\n                                CHAR\n                                (vstd!view.View.view.?\n                                  $\n                                  (TYPE%alloc!vec.Vec.\n                                    $\n                                    CHAR\n                                    $\n                                    TYPE%alloc!alloc.Global.)\n                                  a!1))\n                              n!)))\n                  (or (not (has_type i$ INT))\n                      (not (>= (%I i$) 0))\n                      (>= (+ (%I i$) (* (- 1) n!)) 0)\n                      a!2)))\n                :pattern ((vstd!seq.Seq.index.?\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            (vstd!view.View.view.?\n                              $\n                              (TYPE%alloc!vec.Vec.\n                                $\n                                (TYPE%alloc!vec.Vec.\n                                  $\n                                  CHAR\n                                  $\n                                  TYPE%alloc!alloc.Global.)\n                                $\n                                TYPE%alloc!alloc.Global.)\n                              (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                M!))\n                            i$))\n                :skolemid skolem_user_candidate__count_crosses_13\n                :qid user_candidate__count_crosses_13))))\n  (not a!1))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n  (not (has_type (I (%I a!3)) INT)))))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n(let ((a!4 (>= (%I (I (%I a!3))) 0)))\n  (not a!4)))))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (%%lambda%%0 $\n                        (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                        (vstd!view.View.view.?\n                          $\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (TYPE%alloc!vec.Vec.\n                              $\n                              CHAR\n                              $\n                              TYPE%alloc!alloc.Global.)\n                            $\n                            TYPE%alloc!alloc.Global.)\n                          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            M!))\n                        (%Poly%fun%1. a!1))))\n(let ((a!3 (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n             (%Poly%fun%1. (Poly%fun%1. (mk_fun a!2)))\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             INT)))\n(let ((a!4 (* (- 1) (%I (I (%I a!3))))))\n  (<= (+ n! a!4) 0)))))",
+                  "(let ((a!1 (vstd!view.View.view.?\n             $\n             (TYPE%alloc!vec.Vec.\n               $\n               (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n               $\n               TYPE%alloc!alloc.Global.)\n             (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n               M!)))\n      (a!2 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!3 (Poly%fun%1. (mk_fun (%%lambda%%0 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.)\n                                             a!1\n                                             (%Poly%fun%1. a!2))))))\n(let ((a!4 (I (%I (T%0!skolem_internal_crate__fun__1_constructor_inner_definition!0\n                    (%Poly%fun%1. a!3)\n                    (TYPE%vstd!seq.Seq. $ CHAR)\n                    INT)))))\n(let ((a!5 (vstd!seq.Seq.len.?\n             $\n             CHAR\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n               (vstd!seq.Seq.index.?\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 a!1\n                 a!4)))))\n  (= a!5 n!)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! Poly) (n! Poly) (row! Poly))\n  (! (let ((a!1 (not (has_type M!\n                               (TYPE%vstd!seq.Seq.\n                                 $\n                                 (TYPE%vstd!seq.Seq. $ CHAR))))))\n       (or a!1\n           (not (has_type n! INT))\n           (not (has_type row! INT))\n           (= (candidate!cross_count_from.? M! n! row!)\n              (candidate!rec%cross_count_from.?\n                M!\n                n!\n                row!\n                (succ fuel_nat%candidate!cross_count_from.)))))\n     :pattern ((candidate!cross_count_from.? M! n! row!))\n     :skolemid skolem_internal_candidate!cross_count_from.?_definition\n     :qid internal_candidate!cross_count_from.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (candidate!vec_to_seq.?\n    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n      M!)))",
+                  "(I n!)",
+                  "(I 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! Poly) (n! Poly) (row! Poly))\n             (! (let ((a!1 (not (has_type M!\n                                          (TYPE%vstd!seq.Seq.\n                                            $\n                                            (TYPE%vstd!seq.Seq. $ CHAR))))))\n                  (or a!1\n                      (not (has_type n! INT))\n                      (not (has_type row! INT))\n                      (= (candidate!cross_count_from.? M! n! row!)\n                         (candidate!rec%cross_count_from.?\n                           M!\n                           n!\n                           row!\n                           (succ fuel_nat%candidate!cross_count_from.)))))\n                :pattern ((candidate!cross_count_from.? M! n! row!))\n                :skolemid skolem_internal_candidate!cross_count_from.?_definition\n                :qid internal_candidate!cross_count_from.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (has_type (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                       (candidate!vec_to_seq.?\n                         (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                           M!)))\n                     (TYPE%vstd!seq.Seq. $ (TYPE%vstd!seq.Seq. $ CHAR)))))\n  (not a!1))",
+                  "(not (has_type (I n!) INT))",
+                  "(not (has_type (I 1) INT))",
+                  "(let ((a!1 (candidate!cross_count_from.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)\n             (I 1)))\n      (a!2 (candidate!rec%cross_count_from.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)\n             (I 1)\n             (succ fuel_nat%candidate!cross_count_from.))))\n  (= a!1 a!2))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! Poly))\n  (! (let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                                  (TYPE%alloc!vec.Vec.\n                                                    $\n                                                    CHAR\n                                                    $\n                                                    TYPE%alloc!alloc.Global.))))))\n     (let ((a!2 (vstd!seq_lib.impl&%0.map_values.?\n                  $\n                  (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                  $\n                  (TYPE%vstd!seq.Seq. $ CHAR)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec.\n                      $\n                      (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                      $\n                      TYPE%alloc!alloc.Global.)\n                    M!)\n                  a!1)))\n       (= (candidate!vec_to_seq.? M!)\n          (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!2))))\n     :pattern ((candidate!vec_to_seq.? M!))\n     :skolemid skolem_internal_candidate!vec_to_seq.?_definition\n     :qid internal_candidate!vec_to_seq.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n  M!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((M! Poly))\n       (! (let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                                       (TYPE%alloc!vec.Vec.\n                                                         $\n                                                         CHAR\n                                                         $\n                                                         TYPE%alloc!alloc.Global.))))))\n          (let ((a!2 (vstd!seq_lib.impl&%0.map_values.?\n                       $\n                       (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                       $\n                       (TYPE%vstd!seq.Seq. $ CHAR)\n                       (vstd!view.View.view.?\n                         $\n                         (TYPE%alloc!vec.Vec.\n                           $\n                           (TYPE%alloc!vec.Vec.\n                             $\n                             CHAR\n                             $\n                             TYPE%alloc!alloc.Global.)\n                           $\n                           TYPE%alloc!alloc.Global.)\n                         M!)\n                       a!1)))\n            (= (candidate!vec_to_seq.? M!)\n               (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!2))))\n          :pattern ((candidate!vec_to_seq.? M!))\n          :skolemid skolem_internal_candidate!vec_to_seq.?_definition\n          :qid internal_candidate!vec_to_seq.?_definition)))",
+                  "(let ((a!1 (Poly%fun%1. (mk_fun (%%lambda%%1 $\n                                             (TYPE%alloc!vec.Vec.\n                                               $\n                                               CHAR\n                                               $\n                                               TYPE%alloc!alloc.Global.))))))\n(let ((a!2 (vstd!seq_lib.impl&%0.map_values.?\n             $\n             (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec.\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 $\n                 TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                 M!))\n             a!1)))\n  (= (candidate!vec_to_seq.?\n       (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n         M!))\n     (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!2))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! Poly) (n! Poly) (a! Poly) (col! Poly))\n  (! (let ((a!1 (not (has_type M!\n                               (TYPE%vstd!seq.Seq.\n                                 $\n                                 (TYPE%vstd!seq.Seq. $ CHAR))))))\n       (or a!1\n           (not (has_type n! INT))\n           (not (has_type a! INT))\n           (not (has_type col! INT))\n           (= (candidate!cross_count_row.? M! n! a! col!)\n              (candidate!rec%cross_count_row.?\n                M!\n                n!\n                a!\n                col!\n                (succ fuel_nat%candidate!cross_count_row.)))))\n     :pattern ((candidate!cross_count_row.? M! n! a! col!))\n     :skolemid skolem_internal_candidate!cross_count_row.?_definition\n     :qid internal_candidate!cross_count_row.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (candidate!vec_to_seq.?\n    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n      M!)))",
+                  "(I n!)",
+                  "(I a@0)",
+                  "(I 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! Poly) (n! Poly) (a! Poly) (col! Poly))\n             (! (let ((a!1 (not (has_type M!\n                                          (TYPE%vstd!seq.Seq.\n                                            $\n                                            (TYPE%vstd!seq.Seq. $ CHAR))))))\n                  (or a!1\n                      (not (has_type n! INT))\n                      (not (has_type a! INT))\n                      (not (has_type col! INT))\n                      (= (candidate!cross_count_row.? M! n! a! col!)\n                         (candidate!rec%cross_count_row.?\n                           M!\n                           n!\n                           a!\n                           col!\n                           (succ fuel_nat%candidate!cross_count_row.)))))\n                :pattern ((candidate!cross_count_row.? M! n! a! col!))\n                :skolemid skolem_internal_candidate!cross_count_row.?_definition\n                :qid internal_candidate!cross_count_row.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (has_type (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                       (candidate!vec_to_seq.?\n                         (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                           M!)))\n                     (TYPE%vstd!seq.Seq. $ (TYPE%vstd!seq.Seq. $ CHAR)))))\n  (not a!1))",
+                  "(not (has_type (I n!) INT))",
+                  "(not (has_type (I a@0) INT))",
+                  "(not (has_type (I 1) INT))",
+                  "(let ((a!1 (candidate!cross_count_row.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)\n             (I a@0)\n             (I 1)))\n      (a!2 (candidate!rec%cross_count_row.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)\n             (I a@0)\n             (I 1)\n             (succ fuel_nat%candidate!cross_count_row.))))\n  (= a!1 a!2))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (a! Int) (col! Int))\n  (! (let ((a!1 (not (or (not %%global_location_label%%12)\n                         (candidate!valid_matrix.?\n                           (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                           (I n!)))))\n           (a!2 (<= (+ a! (* (- 1) (Sub n! 2))) 0)))\n     (let ((a!3 (not (or (not (>= a! 1)) (not a!2)))))\n     (let ((a!4 (or a!1\n                    (not (or (not %%global_location_label%%13) a!3))\n                    (not (or (not %%global_location_label%%14) (>= col! 1))))))\n       (not (= a!4 (req%candidate!lemma_cross_count_row_nonneg. M! n! a! col!))))))\n     :pattern ((req%candidate!lemma_cross_count_row_nonneg. M! n! a! col!))\n     :skolemid skolem_internal_req__candidate!lemma_cross_count_row_nonneg._definition\n     :qid internal_req__candidate!lemma_cross_count_row_nonneg._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!))))",
+                  "n!",
+                  "a@0",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.)\n                    (n! Int)\n                    (a! Int)\n                    (col! Int))\n             (! (let ((a!1 (not (or (not %%global_location_label%%12)\n                                    (candidate!valid_matrix.?\n                                      (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                                        M!)\n                                      (I n!)))))\n                      (a!2 (<= (+ a! (* (- 1) (Sub n! 2))) 0)))\n                (let ((a!3 (not (or (not (>= a! 1)) (not a!2)))))\n                (let ((a!4 (or a!1\n                               (not (or (not %%global_location_label%%13) a!3))\n                               (not (or (not %%global_location_label%%14)\n                                        (>= col! 1))))))\n                  (not (= a!4\n                          (req%candidate!lemma_cross_count_row_nonneg.\n                            M!\n                            n!\n                            a!\n                            col!))))))\n                :pattern ((req%candidate!lemma_cross_count_row_nonneg.\n                            M!\n                            n!\n                            a!\n                            col!))\n                :skolemid skolem_internal_req__candidate!lemma_cross_count_row_nonneg._definition\n                :qid internal_req__candidate!lemma_cross_count_row_nonneg._definition))))\n  (not a!1))",
+                  "(let ((a!1 (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))))\n      (a!3 (<= (+ a@0 (* (- 1) (Sub n! 2))) 0)))\n(let ((a!2 (not (or (not %%global_location_label%%12)\n                    (candidate!valid_matrix.?\n                      (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!1)\n                      (I n!)))))\n      (a!4 (not (or (not (>= a@0 1)) (not a!3)))))\n(let ((a!5 (or a!2 (not (or (not %%global_location_label%%13) a!4)))))\n  (not (= a!5 (req%candidate!lemma_cross_count_row_nonneg. a!1 n! a@0 1))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (a! Int) (col! Int))\n  (! (= (ens%candidate!lemma_cross_count_row_nonneg. M! n! a! col!)\n        (>= (candidate!cross_count_row.?\n              (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n              (I n!)\n              (I a!)\n              (I col!))\n            0))\n     :pattern ((ens%candidate!lemma_cross_count_row_nonneg. M! n! a! col!))\n     :skolemid skolem_internal_ens__candidate!lemma_cross_count_row_nonneg._definition\n     :qid internal_ens__candidate!lemma_cross_count_row_nonneg._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!))))",
+                  "n!",
+                  "a@0",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.)\n                    (n! Int)\n                    (a! Int)\n                    (col! Int))\n             (! (= (ens%candidate!lemma_cross_count_row_nonneg. M! n! a! col!)\n                   (>= (candidate!cross_count_row.?\n                         (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                         (I n!)\n                         (I a!)\n                         (I col!))\n                       0))\n                :pattern ((ens%candidate!lemma_cross_count_row_nonneg.\n                            M!\n                            n!\n                            a!\n                            col!))\n                :skolemid skolem_internal_ens__candidate!lemma_cross_count_row_nonneg._definition\n                :qid internal_ens__candidate!lemma_cross_count_row_nonneg._definition))))\n  (not a!1))",
+                  "(let ((a!1 (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!))))))\n  (= (ens%candidate!lemma_cross_count_row_nonneg. a!1 n! a@0 1)\n     (>= (candidate!cross_count_row.?\n           (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!1)\n           (I n!)\n           (I a@0)\n           (I 1))\n         0)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (a! Int) (col! Int))\n  (! (let ((a!1 (not (or (not %%global_location_label%%17)\n                         (candidate!valid_matrix.?\n                           (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                           (I n!)))))\n           (a!2 (<= (+ a! (* (- 1) (Sub n! 2))) 0)))\n     (let ((a!3 (not (or (not (>= a! 1)) (not a!2)))))\n     (let ((a!4 (or a!1\n                    (not (or (not %%global_location_label%%18) a!3))\n                    (not (or (not %%global_location_label%%19) (>= col! 1))))))\n       (not (= a!4 (req%candidate!lemma_cross_count_row_upper. M! n! a! col!))))))\n     :pattern ((req%candidate!lemma_cross_count_row_upper. M! n! a! col!))\n     :skolemid skolem_internal_req__candidate!lemma_cross_count_row_upper._definition\n     :qid internal_req__candidate!lemma_cross_count_row_upper._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!))))",
+                  "n!",
+                  "a@0",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.)\n                    (n! Int)\n                    (a! Int)\n                    (col! Int))\n             (! (let ((a!1 (not (or (not %%global_location_label%%17)\n                                    (candidate!valid_matrix.?\n                                      (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                                        M!)\n                                      (I n!)))))\n                      (a!2 (<= (+ a! (* (- 1) (Sub n! 2))) 0)))\n                (let ((a!3 (not (or (not (>= a! 1)) (not a!2)))))\n                (let ((a!4 (or a!1\n                               (not (or (not %%global_location_label%%18) a!3))\n                               (not (or (not %%global_location_label%%19)\n                                        (>= col! 1))))))\n                  (not (= a!4\n                          (req%candidate!lemma_cross_count_row_upper.\n                            M!\n                            n!\n                            a!\n                            col!))))))\n                :pattern ((req%candidate!lemma_cross_count_row_upper.\n                            M!\n                            n!\n                            a!\n                            col!))\n                :skolemid skolem_internal_req__candidate!lemma_cross_count_row_upper._definition\n                :qid internal_req__candidate!lemma_cross_count_row_upper._definition))))\n  (not a!1))",
+                  "(let ((a!1 (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))))\n      (a!3 (<= (+ a@0 (* (- 1) (Sub n! 2))) 0)))\n(let ((a!2 (not (or (not %%global_location_label%%17)\n                    (candidate!valid_matrix.?\n                      (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!1)\n                      (I n!)))))\n      (a!4 (not (or (not (>= a@0 1)) (not a!3)))))\n(let ((a!5 (or a!2 (not (or (not %%global_location_label%%18) a!4)))))\n  (not (= a!5 (req%candidate!lemma_cross_count_row_upper. a!1 n! a@0 1))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (a! Int) (col! Int))\n  (! (let ((a!1 (>= (+ col! (* (- 1) (Sub n! 1))) 0)))\n     (let ((a!2 (* (- 1) (ite a!1 0 (Sub (Sub n! 1) col!)))))\n     (let ((a!3 (<= (+ (candidate!cross_count_row.?\n                         (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                         (I n!)\n                         (I a!)\n                         (I col!))\n                       a!2)\n                    0)))\n       (= (ens%candidate!lemma_cross_count_row_upper. M! n! a! col!) a!3))))\n     :pattern ((ens%candidate!lemma_cross_count_row_upper. M! n! a! col!))\n     :skolemid skolem_internal_ens__candidate!lemma_cross_count_row_upper._definition\n     :qid internal_ens__candidate!lemma_cross_count_row_upper._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!))))",
+                  "n!",
+                  "a@0",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.)\n              (n! Int)\n              (a! Int)\n              (col! Int))\n       (! (let ((a!1 (>= (+ col! (* (- 1) (Sub n! 1))) 0)))\n          (let ((a!2 (* (- 1) (ite a!1 0 (Sub (Sub n! 1) col!)))))\n          (let ((a!3 (<= (+ (candidate!cross_count_row.?\n                              (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                              (I n!)\n                              (I a!)\n                              (I col!))\n                            a!2)\n                         0)))\n            (= (ens%candidate!lemma_cross_count_row_upper. M! n! a! col!) a!3))))\n          :pattern ((ens%candidate!lemma_cross_count_row_upper. M! n! a! col!))\n          :skolemid skolem_internal_ens__candidate!lemma_cross_count_row_upper._definition\n          :qid internal_ens__candidate!lemma_cross_count_row_upper._definition)))",
+                  "(let ((a!1 (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))))\n      (a!2 (* (- 1) (ite (<= (Sub n! 1) 1) 0 (Sub (Sub n! 1) 1)))))\n(let ((a!3 (<= (+ (candidate!cross_count_row.?\n                    (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!1)\n                    (I n!)\n                    (I a@0)\n                    (I 1))\n                  a!2)\n               0)))\n  (= (ens%candidate!lemma_cross_count_row_upper. a!1 n! a@0 1) a!3)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! Poly) (n! Poly) (a! Poly) (b! Poly))\n  (! (let ((a!1 (+ (%I a!) (* (- 1) (Sub (%I n!) 2))))\n           (a!2 (+ (%I b!) (* (- 1) (Sub (%I n!) 2))))\n           (a!3 (%I (vstd!seq.Seq.index.?\n                      $\n                      CHAR\n                      (vstd!seq.Seq.index.? $ (TYPE%vstd!seq.Seq. $ CHAR) M! a!)\n                      b!)))\n           (a!4 (vstd!seq.Seq.index.?\n                  $\n                  (TYPE%vstd!seq.Seq. $ CHAR)\n                  M!\n                  (I (Sub (%I a!) 1))))\n           (a!7 (vstd!seq.Seq.index.?\n                  $\n                  (TYPE%vstd!seq.Seq. $ CHAR)\n                  M!\n                  (I (Add (%I a!) 1)))))\n     (let ((a!5 (vstd!seq.Seq.index.? $ CHAR a!4 (I (Sub (%I b!) 1))))\n           (a!6 (vstd!seq.Seq.index.? $ CHAR a!4 (I (Add (%I b!) 1))))\n           (a!8 (vstd!seq.Seq.index.? $ CHAR a!7 (I (Sub (%I b!) 1))))\n           (a!9 (vstd!seq.Seq.index.? $ CHAR a!7 (I (Add (%I b!) 1)))))\n     (let ((a!10 (or (not (>= (%I a!) 1))\n                     (not (<= a!1 0))\n                     (not (>= (%I b!) 1))\n                     (not (<= a!2 0))\n                     (not (= a!3 88))\n                     (not (= (%I a!5) 88))\n                     (not (= (%I a!6) 88))\n                     (not (= (%I a!8) 88))\n                     (not (= (%I a!9) 88)))))\n       (not (= a!10 (candidate!is_cross_at.? M! n! a! b!))))))\n     :pattern ((candidate!is_cross_at.? M! n! a! b!))\n     :skolemid skolem_internal_candidate!is_cross_at.?_definition\n     :qid internal_candidate!is_cross_at.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (candidate!vec_to_seq.?\n    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n      M!)))",
+                  "(I n!)",
+                  "(I 1)",
+                  "(I 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! Poly) (n! Poly) (a! Poly) (b! Poly))\n             (! (let ((a!1 (+ (%I a!) (* (- 1) (Sub (%I n!) 2))))\n                      (a!2 (+ (%I b!) (* (- 1) (Sub (%I n!) 2))))\n                      (a!3 (%I (vstd!seq.Seq.index.?\n                                 $\n                                 CHAR\n                                 (vstd!seq.Seq.index.?\n                                   $\n                                   (TYPE%vstd!seq.Seq. $ CHAR)\n                                   M!\n                                   a!)\n                                 b!)))\n                      (a!4 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%vstd!seq.Seq. $ CHAR)\n                             M!\n                             (I (Sub (%I a!) 1))))\n                      (a!7 (vstd!seq.Seq.index.?\n                             $\n                             (TYPE%vstd!seq.Seq. $ CHAR)\n                             M!\n                             (I (Add (%I a!) 1)))))\n                (let ((a!5 (vstd!seq.Seq.index.? $ CHAR a!4 (I (Sub (%I b!) 1))))\n                      (a!6 (vstd!seq.Seq.index.? $ CHAR a!4 (I (Add (%I b!) 1))))\n                      (a!8 (vstd!seq.Seq.index.? $ CHAR a!7 (I (Sub (%I b!) 1))))\n                      (a!9 (vstd!seq.Seq.index.? $ CHAR a!7 (I (Add (%I b!) 1)))))\n                (let ((a!10 (or (not (>= (%I a!) 1))\n                                (not (<= a!1 0))\n                                (not (>= (%I b!) 1))\n                                (not (<= a!2 0))\n                                (not (= a!3 88))\n                                (not (= (%I a!5) 88))\n                                (not (= (%I a!6) 88))\n                                (not (= (%I a!8) 88))\n                                (not (= (%I a!9) 88)))))\n                  (not (= a!10 (candidate!is_cross_at.? M! n! a! b!))))))\n                :pattern ((candidate!is_cross_at.? M! n! a! b!))\n                :skolemid skolem_internal_candidate!is_cross_at.?_definition\n                :qid internal_candidate!is_cross_at.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (>= (%I (I 1)) 1)))\n      (a!2 (* (- 1) (Sub (%I (I n!)) 2)))\n      (a!4 (vstd!seq.Seq.index.?\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I 1)))\n      (a!6 (I (Sub (%I (I 1)) 1)))\n      (a!9 (I (Add (%I (I 1)) 1)))\n      (a!14 (candidate!is_cross_at.?\n              (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                (candidate!vec_to_seq.?\n                  (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                    M!)))\n              (I n!)\n              (I 1)\n              (I 1))))\n(let ((a!3 (<= (+ (%I (I 1)) a!2) 0))\n      (a!5 (= (%I (vstd!seq.Seq.index.? $ CHAR a!4 (I 1))) 88))\n      (a!7 (vstd!seq.Seq.index.?\n             $\n             (TYPE%vstd!seq.Seq. $ CHAR)\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             a!6))\n      (a!11 (vstd!seq.Seq.index.?\n              $\n              (TYPE%vstd!seq.Seq. $ CHAR)\n              (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                (candidate!vec_to_seq.?\n                  (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                    M!)))\n              a!9)))\n(let ((a!8 (not (= (%I (vstd!seq.Seq.index.? $ CHAR a!7 a!6)) 88)))\n      (a!10 (not (= (%I (vstd!seq.Seq.index.? $ CHAR a!7 a!9)) 88)))\n      (a!12 (not (= (%I (vstd!seq.Seq.index.? $ CHAR a!11 a!6)) 88)))\n      (a!13 (not (= (%I (vstd!seq.Seq.index.? $ CHAR a!11 a!9)) 88))))\n  (not (= (or a!1 (not a!3) (not a!5) a!8 a!10 a!12 a!13) a!14)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (row! Int))\n  (! (let ((a!1 (not (or (not %%global_location_label%%15)\n                         (candidate!valid_matrix.?\n                           (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                           (I n!))))))\n     (let ((a!2 (or a!1\n                    (not (or (not %%global_location_label%%16) (>= row! 1))))))\n       (not (= a!2 (req%candidate!lemma_cross_count_from_nonneg. M! n! row!)))))\n     :pattern ((req%candidate!lemma_cross_count_from_nonneg. M! n! row!))\n     :skolemid skolem_internal_req__candidate!lemma_cross_count_from_nonneg._definition\n     :qid internal_req__candidate!lemma_cross_count_from_nonneg._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!))))",
+                  "n!",
+                  "(Add a@0 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.)\n                    (n! Int)\n                    (row! Int))\n             (! (let ((a!1 (not (or (not %%global_location_label%%15)\n                                    (candidate!valid_matrix.?\n                                      (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                                        M!)\n                                      (I n!))))))\n                (let ((a!2 (or a!1\n                               (not (or (not %%global_location_label%%16)\n                                        (>= row! 1))))))\n                  (not (= a!2\n                          (req%candidate!lemma_cross_count_from_nonneg.\n                            M!\n                            n!\n                            row!)))))\n                :pattern ((req%candidate!lemma_cross_count_from_nonneg.\n                            M!\n                            n!\n                            row!))\n                :skolemid skolem_internal_req__candidate!lemma_cross_count_from_nonneg._definition\n                :qid internal_req__candidate!lemma_cross_count_from_nonneg._definition))))\n  (not a!1))",
+                  "(let ((a!1 (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))))\n      (a!3 (not (or (not %%global_location_label%%16) (>= (Add a@0 1) 1)))))\n(let ((a!2 (not (or (not %%global_location_label%%15)\n                    (candidate!valid_matrix.?\n                      (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!1)\n                      (I n!))))))\n  (not (= (or a!2 a!3)\n          (req%candidate!lemma_cross_count_from_nonneg. a!1 n! (Add a@0 1))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (row! Int))\n  (! (= (ens%candidate!lemma_cross_count_from_nonneg. M! n! row!)\n        (>= (candidate!cross_count_from.?\n              (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n              (I n!)\n              (I row!))\n            0))\n     :pattern ((ens%candidate!lemma_cross_count_from_nonneg. M! n! row!))\n     :skolemid skolem_internal_ens__candidate!lemma_cross_count_from_nonneg._definition\n     :qid internal_ens__candidate!lemma_cross_count_from_nonneg._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!))))",
+                  "n!",
+                  "(Add a@0 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.)\n                    (n! Int)\n                    (row! Int))\n             (! (= (ens%candidate!lemma_cross_count_from_nonneg. M! n! row!)\n                   (>= (candidate!cross_count_from.?\n                         (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                         (I n!)\n                         (I row!))\n                       0))\n                :pattern ((ens%candidate!lemma_cross_count_from_nonneg.\n                            M!\n                            n!\n                            row!))\n                :skolemid skolem_internal_ens__candidate!lemma_cross_count_from_nonneg._definition\n                :qid internal_ens__candidate!lemma_cross_count_from_nonneg._definition))))\n  (not a!1))",
+                  "(let ((a!1 (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!))))))\n(let ((a!2 (>= (candidate!cross_count_from.?\n                 (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. a!1)\n                 (I n!)\n                 (I (Add a@0 1)))\n               0)))\n  (= (ens%candidate!lemma_cross_count_from_nonneg. a!1 n! (Add a@0 1)) a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "n!",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ n! (* (- 1) (Sub n! 1))) 1)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul\n     :qid prelude_mul))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Sub n! 2)",
+                  "(Sub n! 2)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (Mul (Sub n! 2) (Sub n! 2)) (* (- 1) (Sub n! 2) (Sub n! 2))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Sub n! 2)",
+                  "(Sub n! 2)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= (Sub n! 2) 0))",
+                  "(>= (Mul (Sub n! 2) (Sub n! 2)) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y x (* (- 1) (Add x y))) 0)\n     :pattern ((Add x y))\n     :skolemid skolem_prelude_add\n     :qid prelude_add))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(candidate!cross_count_row.?\n  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n    (candidate!vec_to_seq.?\n      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n        M!)))\n  (I n!)\n  (I 1)\n  (I 1))",
+                  "(let ((a!1 (I (Add (%I (I 1)) 1))))\n  (candidate!rec%cross_count_from.?\n    (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n      (candidate!vec_to_seq.?\n        (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n          M!)))\n    (I n!)\n    a!1\n    fuel_nat%candidate!cross_count_from.))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(let ((a!1 (candidate!cross_count_row.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)\n             (I 1)\n             (I 1)))\n      (a!2 (I (Add (%I (I 1)) 1))))\n(let ((a!3 (candidate!rec%cross_count_from.?\n             (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n               (candidate!vec_to_seq.?\n                 (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                   M!)))\n             (I n!)\n             a!2\n             fuel_nat%candidate!cross_count_from.)))\n  (= (+ a!1 a!3 (* (- 1) (Add a!1 a!3))) 0)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Int))\n  (! (= x (%I (I x)))\n     :pattern ((I x))\n     :skolemid skolem_prelude_unbox_box_int\n     :qid prelude_unbox_box_int))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "n!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= n! (%I (I n!)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((deep Bool) (t Type) (x Poly) (y Poly))\n  (! (= (= x y) (ext_eq deep t x y))\n     :pattern ((ext_eq deep t x y))\n     :skolemid skolem_prelude_ext_eq\n     :qid prelude_ext_eq))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "false",
+                  "(TYPE%vstd!seq.Seq. $ (TYPE%vstd!seq.Seq. $ CHAR))",
+                  "(Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. m_spec@0)",
+                  "(Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n  (candidate!vec_to_seq.?\n    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n      M!)))"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((deep Bool) (t Type) (x Poly) (y Poly))\n       (! (= (= x y) (ext_eq deep t x y))\n          :pattern ((ext_eq deep t x y))\n          :skolemid skolem_prelude_ext_eq\n          :qid prelude_ext_eq)))",
+                  "(let ((a!1 (= (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. m_spec@0)\n              (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                (candidate!vec_to_seq.?\n                  (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                    M!)))))\n      (a!2 (ext_eq false\n                   (TYPE%vstd!seq.Seq. $ (TYPE%vstd!seq.Seq. $ CHAR))\n                   (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. m_spec@0)\n                   (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                     (candidate!vec_to_seq.?\n                       (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                         M!))))))\n  (= a!1 a!2))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((x alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.))\n  (! (= x\n        (%Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n          (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n            x)))\n     :pattern ((Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                 x))\n     :skolemid skolem_internal_alloc__vec__Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>_box_axiom_definition\n     :qid internal_alloc__vec__Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>_box_axiom_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "M!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.))\n             (! (= x\n                   (%Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                     (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                       x)))\n                :pattern ((Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                            x))\n                :skolemid skolem_internal_alloc__vec__Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>_box_axiom_definition\n                :qid internal_alloc__vec__Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>_box_axiom_definition))))\n  (not a!1))",
+                  "(= M!\n   (%Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n     (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n       M!)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((x vstd!seq.Seq<vstd!seq.Seq<char.>.>.))\n  (! (= x\n        (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n          (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. x)))\n     :pattern ((Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. x))\n     :skolemid skolem_internal_vstd__seq__Seq<vstd!seq.Seq<char.>.>_box_axiom_definition\n     :qid internal_vstd__seq__Seq<vstd!seq.Seq<char.>.>_box_axiom_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "m_spec@0"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x vstd!seq.Seq<vstd!seq.Seq<char.>.>.))\n             (! (= x\n                   (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                     (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. x)))\n                :pattern ((Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. x))\n                :skolemid skolem_internal_vstd__seq__Seq<vstd!seq.Seq<char.>.>_box_axiom_definition\n                :qid internal_vstd__seq__Seq<vstd!seq.Seq<char.>.>_box_axiom_definition))))\n  (not a!1))",
+                  "(= m_spec@0\n   (%Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n     (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. m_spec@0)))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0007",
+        "input_quantifiers_found": 189,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 109,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "b42a18164a9323bfdd1a0b75ac0e96b45c62a9a5bc24491e2aa7009857ed9ce7",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "56c2c6624cf7bba0de52e4a6eb2b90eec2226f1dbb0fd74f4b5efddfb36270a1",
+            "observed_exact_formula_events": 5,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "02bf8d08faff6a2bfa4b1323f29eba0165d10f06bc4576cbc659da8842011893",
+            "observed_exact_formula_events": 11,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "95feca919f7157e67e35025be5a266d70a0563af4548376cf70327933c32df96",
+            "observed_exact_formula_events": 4,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "04d13fb86583e9fca18b7b3b45a29a9704070fd3fb28ab02e096120fc073dbbf",
+            "observed_exact_formula_events": 5,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "a469f498fc1d585f6b80b7e72d7dd8b09822dcf2d72f2d583510a5e469c46b19",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "e79a649f9e0731fa3cfcc70cd214d29ba06d7c9b3a4c3826bfa0ac2f4e326142",
+            "observed_exact_formula_events": 11,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 7,
+            "formula_sha256": "ba47d30eb205bafdabf32872f3d7344534163e49e3b88cc43fc7f4110c2337b3",
+            "observed_exact_formula_events": 3,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 8,
+            "formula_sha256": "f126145d8ecb819ce909ac8f5e0f69ca196de59496bf30aac7926c4181c4c0d2",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 9,
+            "formula_sha256": "54cbde9f28b1ffe056b7402ffff3847ff437ea9a350961e44683e5ea8c19bf0a",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 10,
+            "formula_sha256": "14dccfa15dbc6eb4d5f126f141c964183b47da1594971e21999f3d1ccca135f8",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 11,
+            "formula_sha256": "1f0ffd5a1e5cc2f4a6b1bf38d27251db9f002a1931b96137fba29ae99219a3b2",
+            "observed_exact_formula_events": 8,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 12,
+            "formula_sha256": "ff6e449fb1649824e8e679cfa07fee3b43233268e6df408033915f384c202544",
+            "observed_exact_formula_events": 3,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 13,
+            "formula_sha256": "5332ce6ca5ddd9e1ab4e96e26670964e679d74b5abfc8b77d728b0b02b0b6f97",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 14,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 11,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 15,
+            "formula_sha256": "c878e8aa78dc7c6f748391cbbb6bd1bfb0de0e508f1eed4a381fa46d35549ca3",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 16,
+            "formula_sha256": "2cf8ba049fe00a86094a0d669e26c5a2a78b73bfb990b122bddba18f4c807a41",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 17,
+            "formula_sha256": "7fd9e9edab738de1ee627a63389510daa6330ca12ba90188d3f2c3c7bfb2719f",
+            "observed_exact_formula_events": 27,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 18,
+            "formula_sha256": "30d0ac5417ec66e04e3ff89a3f4f2c65128248cb77e78ebafe5e7618fdd75274",
+            "observed_exact_formula_events": 15,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 19,
+            "formula_sha256": "4167e710e14ea703c5dc906e9e7e6636b91a685766f6d586a197efe56a506fa2",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 20,
+            "formula_sha256": "0ffee96138796a16ceec9fa77a2169b17c39c88ed16aea592b2603013821c8af",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 21,
+            "formula_sha256": "70461097b2c92978be6d6b2bd3acd89a2ab32479692b801abe612522a241f9c4",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "a3e3a86a3b5511eb15e532f508b1c62518f321861df1e6625ba01af88b660adb",
+        "qid": "user_candidate__count_crosses_10",
+        "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (vstd!seq.Seq.index.?\n                  $\n                  (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec.\n                      $\n                      (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                      $\n                      TYPE%alloc!alloc.Global.)\n                    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                      (:var 1)))\n                  i$)))\n     (let ((a!2 (= (vstd!seq.Seq.len.?\n                     $\n                     CHAR\n                     (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                       a!1))\n                   (:var 2))))\n     (let ((a!3 (=> (and (<= 0 (%I i$)) (< (%I i$) (:var 2))) a!2)))\n       (=> (has_type i$ INT) a!3))))\n     :pattern ((vstd!seq.Seq.index.?\n                 $\n                 (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                 (vstd!view.View.view.?\n                   $\n                   (TYPE%alloc!vec.Vec.\n                     $\n                     (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                     $\n                     TYPE%alloc!alloc.Global.)\n                   (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                     (:var 1)))\n                 i$))\n     :skolemid skolem_user_candidate__count_crosses_10\n     :qid user_candidate__count_crosses_10))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "i$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!seq.Seq.index.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!seq.Seq.index.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "fc75f513497e8ea2992c47d2c6920d92c90a38413c4fdbaa33248725458a5088",
+        "qid": "internal_req__candidate!count_crosses._definition",
+        "quantifier_smt": "(forall ((n! Int)\n         (M! alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.))\n  (! (let ((a!1 (vstd!seq.Seq.len.?\n                  $\n                  (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec.\n                      $\n                      (TYPE%alloc!vec.Vec. $ CHAR $ TYPE%alloc!alloc.Global.)\n                      $\n                      TYPE%alloc!alloc.Global.)\n                    (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                      M!))))\n           (a!2 (=> %%global_location_label%%26\n                    (forall ((i$ Poly))\n                      (! (let ((a!1 (vstd!seq.Seq.index.?\n                                      $\n                                      (TYPE%alloc!vec.Vec.\n                                        $\n                                        CHAR\n                                        $\n                                        TYPE%alloc!alloc.Global.)\n                                      (vstd!view.View.view.?\n                                        $\n                                        (TYPE%alloc!vec.Vec.\n                                          $\n                                          (TYPE%alloc!vec.Vec.\n                                            $\n                                            CHAR\n                                            $\n                                            TYPE%alloc!alloc.Global.)\n                                          $\n                                          TYPE%alloc!alloc.Global.)\n                                        (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                          M!))\n                                      i$)))\n                         (let ((a!2 (= (vstd!seq.Seq.len.?\n                                         $\n                                         CHAR\n                                         (vstd!view.View.view.?\n                                           $\n                                           (TYPE%alloc!vec.Vec.\n                                             $\n                                             CHAR\n                                             $\n                                             TYPE%alloc!alloc.Global.)\n                                           a!1))\n                                       n!)))\n                         (let ((a!3 (=> (and (<= 0 (%I i$)) (< (%I i$) n!)) a!2)))\n                           (=> (has_type i$ INT) a!3))))\n                         :pattern ((vstd!seq.Seq.index.?\n                                     $\n                                     (TYPE%alloc!vec.Vec.\n                                       $\n                                       CHAR\n                                       $\n                                       TYPE%alloc!alloc.Global.)\n                                     (vstd!view.View.view.?\n                                       $\n                                       (TYPE%alloc!vec.Vec.\n                                         $\n                                         (TYPE%alloc!vec.Vec.\n                                           $\n                                           CHAR\n                                           $\n                                           TYPE%alloc!alloc.Global.)\n                                         $\n                                         TYPE%alloc!alloc.Global.)\n                                       (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                                         M!))\n                                     i$))\n                         :skolemid skolem_user_candidate__count_crosses_10\n                         :qid user_candidate__count_crosses_10)))))\n       (= (req%candidate!count_crosses. n! M!)\n          (and (=> %%global_location_label%%23 (>= n! 0))\n               (=> %%global_location_label%%24 (< n! 10000))\n               (=> %%global_location_label%%25 (= a!1 n!))\n               a!2)))\n     :pattern ((req%candidate!count_crosses. n! M!))\n     :skolemid skolem_internal_req__candidate!count_crosses._definition\n     :qid internal_req__candidate!count_crosses._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "M!",
+            "sort": "alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>."
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!count_crosses."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!count_crosses.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "563f03aebf73be7dee1fb12e744eaa8ccedc6201e7f07d9a6230bebb7be41530",
+        "qid": "internal_req__candidate!is_cross_at._definition",
+        "quantifier_smt": "(forall ((M! Poly) (n! Poly) (a! Poly) (b! Poly))\n  (! (let ((a!1 (=> %%global_location_label%%4\n                    (and (<= 0 (%I a!)) (< (%I a!) (%I n!)))))\n           (a!2 (=> %%global_location_label%%5\n                    (and (<= 0 (%I b!)) (< (%I b!) (%I n!))))))\n       (= (req%candidate!is_cross_at. M! n! a! b!)\n          (and (=> %%global_location_label%%3 (candidate!valid_matrix.? M! n!))\n               a!1\n               a!2)))\n     :pattern ((req%candidate!is_cross_at. M! n! a! b!))\n     :skolemid skolem_internal_req__candidate!is_cross_at._definition\n     :qid internal_req__candidate!is_cross_at._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          },
+          {
+            "name": "a!",
+            "sort": "Poly"
+          },
+          {
+            "name": "b!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!is_cross_at."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!is_cross_at.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "642591d8288fe3fdcd3ec4d00c746866cdd4143af6e8e267f795c7759c58ac42",
+        "qid": "internal_candidate!cross_count.?_definition",
+        "quantifier_smt": "(forall ((M! Poly) (n! Poly))\n  (! (= (candidate!cross_count.? M! n!)\n        (ite (< (%I n!) 3) 0 (candidate!cross_count_from.? M! n! (I 1))))\n     :pattern ((candidate!cross_count.? M! n!))\n     :skolemid skolem_internal_candidate!cross_count.?_definition\n     :qid internal_candidate!cross_count.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!cross_count.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!cross_count.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "819863d04b3d61f1eb17f16a9157fb268a0e941699e29c1a9de182c74ec78c80",
+        "qid": "internal_req__candidate!cross_count_from._definition",
+        "quantifier_smt": "(forall ((M! Poly) (n! Poly) (row! Poly))\n  (! (let ((a!1 (and (=> %%global_location_label%%9\n                         (candidate!valid_matrix.? M! n!))\n                     (=> %%global_location_label%%10 (<= 1 (%I row!))))))\n       (= (req%candidate!cross_count_from. M! n! row!) a!1))\n     :pattern ((req%candidate!cross_count_from. M! n! row!))\n     :skolemid skolem_internal_req__candidate!cross_count_from._definition\n     :qid internal_req__candidate!cross_count_from._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          },
+          {
+            "name": "row!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!cross_count_from."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!cross_count_from.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "8904b4f79b5b0e7ee18d2fd6efa08688fca3248dd1a37ebe0a782886a01788a2",
+        "qid": "internal_req__candidate!lemma_cross_count_from_upper._definition",
+        "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (row! Int))\n  (! (let ((a!1 (and (=> %%global_location_label%%20\n                         (candidate!valid_matrix.?\n                           (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                           (I n!)))\n                     (=> %%global_location_label%%21 (>= n! 3))\n                     (=> %%global_location_label%%22 (<= 1 row!)))))\n       (= (req%candidate!lemma_cross_count_from_upper. M! n! row!) a!1))\n     :pattern ((req%candidate!lemma_cross_count_from_upper. M! n! row!))\n     :skolemid skolem_internal_req__candidate!lemma_cross_count_from_upper._definition\n     :qid internal_req__candidate!lemma_cross_count_from_upper._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "vstd!seq.Seq<vstd!seq.Seq<char.>.>."
+          },
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "row!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!lemma_cross_count_from_upper."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!lemma_cross_count_from_upper.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "97fe3ff816ecfc761c68040d1cbcb258660b3b946dd610b9fa8b7ef359601227",
+        "qid": "internal_ens__candidate!lemma_cross_count_from_upper._definition",
+        "quantifier_smt": "(forall ((M! vstd!seq.Seq<vstd!seq.Seq<char.>.>.) (n! Int) (row! Int))\n  (! (let ((a!1 (ite (< row! (Sub n! 1))\n                     (Mul (Sub (Sub n! 1) row!) (Sub n! 2))\n                     0)))\n       (= (ens%candidate!lemma_cross_count_from_upper. M! n! row!)\n          (<= (candidate!cross_count_from.?\n                (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>. M!)\n                (I n!)\n                (I row!))\n              a!1)))\n     :pattern ((ens%candidate!lemma_cross_count_from_upper. M! n! row!))\n     :skolemid skolem_internal_ens__candidate!lemma_cross_count_from_upper._definition\n     :qid internal_ens__candidate!lemma_cross_count_from_upper._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "vstd!seq.Seq<vstd!seq.Seq<char.>.>."
+          },
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "row!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!lemma_cross_count_from_upper."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!lemma_cross_count_from_upper.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "c86aeb5ea07ab79632e1e3c6f7adde8e74cd22a29092b46563a351b277e461b9",
+        "qid": "internal_req__candidate!cross_count._definition",
+        "quantifier_smt": "(forall ((M! Poly) (n! Poly))\n  (! (= (req%candidate!cross_count. M! n!)\n        (=> %%global_location_label%%11 (candidate!valid_matrix.? M! n!)))\n     :pattern ((req%candidate!cross_count. M! n!))\n     :skolemid skolem_internal_req__candidate!cross_count._definition\n     :qid internal_req__candidate!cross_count._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!cross_count."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!cross_count.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "cf80052dc40cabe38bf89b2d5f485d32920d59516b225b6198e6c2d00564b59e",
+        "qid": "internal_req__candidate!cross_count_row._definition",
+        "quantifier_smt": "(forall ((M! Poly) (n! Poly) (a! Poly) (col! Poly))\n  (! (let ((a!1 (and (<= 1 (%I a!)) (<= (%I a!) (Sub (%I n!) 2)))))\n     (let ((a!2 (and (=> %%global_location_label%%6\n                         (candidate!valid_matrix.? M! n!))\n                     (=> %%global_location_label%%7 a!1)\n                     (=> %%global_location_label%%8 (<= 1 (%I col!))))))\n       (= (req%candidate!cross_count_row. M! n! a! col!) a!2)))\n     :pattern ((req%candidate!cross_count_row. M! n! a! col!))\n     :skolemid skolem_internal_req__candidate!cross_count_row._definition\n     :qid internal_req__candidate!cross_count_row._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "M!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          },
+          {
+            "name": "a!",
+            "sort": "Poly"
+          },
+          {
+            "name": "col!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!cross_count_row."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!cross_count_row.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "fa33679ad849381a38c3ebf3ce3430fbc211da2e99fcee9e545378bbb8891407",
+        "qid": "internal_ens__candidate!count_crosses._definition",
+        "quantifier_smt": "(forall ((n! Int)\n         (M! alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.)\n         (count! Int))\n  (! (let ((a!1 (candidate!cross_count.?\n                  (Poly%vstd!seq.Seq<vstd!seq.Seq<char.>.>.\n                    (candidate!vec_to_seq.?\n                      (Poly%alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>.\n                        M!)))\n                  (I n!))))\n       (= (ens%candidate!count_crosses. n! M! count!)\n          (and (iInv 64 count!) (= count! a!1))))\n     :pattern ((ens%candidate!count_crosses. n! M! count!))\n     :skolemid skolem_internal_ens__candidate!count_crosses._definition\n     :qid internal_ens__candidate!count_crosses._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "M!",
+            "sort": "alloc!vec.Vec<alloc!vec.Vec<char./alloc!alloc.Global.>./alloc!alloc.Global.>."
+          },
+          {
+            "name": "count!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!count_crosses."
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!count_crosses.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "45bfd729e8a485a6e0e4670221c4dd876bf4c7d6af8d4c7c1bafa17f0503ad08",
+        "qid": "prelude_rsub",
+        "quantifier_smt": "(forall ((x Real) (y Real))\n  (! (= (RSub x y) (- x y))\n     :pattern ((RSub x y))\n     :skolemid skolem_prelude_rsub\n     :qid prelude_rsub))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Real"
+          },
+          {
+            "name": "y",
+            "sort": "Real"
+          }
+        ],
+        "pattern_root_symbols": [
+          "RSub"
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "RSub",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "4a0b6e3fab95debbf39c649f0af6b5ac36b32c5076dde371e663488d1ff5306b",
+        "qid": "prelude_eucdiv",
+        "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (EucDiv x y) (div x y))\n     :pattern ((EucDiv x y))\n     :skolemid skolem_prelude_eucdiv\n     :qid prelude_eucdiv))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          },
+          {
+            "name": "y",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "EucDiv"
+        ],
+        "weight": 1,
+        "query_id": "query-0007",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "EucDiv",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 19,
+      "selected": 12,
+      "ambiguous_or_missing_qid": 26,
+      "budget_omissions": 0,
+      "limit_omissions": 7,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 33411,
+  "provenance": {
+    "donor_id": "V-97",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "ce8cdb198f4134f4af4b557e1a74d2906bb4e118289957b73a229a8d2f8b85b8"
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0000",
+        "query_sha256": "3fad5892e204c07a471b8492d6bc49d811f7c059633921761b928beeb4ee8a0f",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete quantifiers)",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 67,
+          "conflicts": 28,
+          "decisions": 34,
+          "propagations": 162,
+          "arith conflicts": 1,
+          "rlimit count": 32694,
+          "time": 0.106
+        },
+        "observed_instances": 67,
+        "saved_instances": 40,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s1! Poly) (s2! Poly))\n  (! (= (req%candidate!lemma_len_intersect. A&. A& s1! s2!)\n        (or (not %%global_location_label%%0)\n            (vstd!set.impl&%0.finite.? A&. A& s1!)))\n     :pattern ((req%candidate!lemma_len_intersect. A&. A& s1! s2!))\n     :skolemid skolem_internal_req__candidate!lemma_len_intersect._definition\n     :qid internal_req__candidate!lemma_len_intersect._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "(vstd!set.Set.remove.? A&. A& s1! a@)",
+                  "s2!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s1! Poly) (s2! Poly))\n             (! (= (req%candidate!lemma_len_intersect. A&. A& s1! s2!)\n                   (or (not %%global_location_label%%0)\n                       (vstd!set.impl&%0.finite.? A&. A& s1!)))\n                :pattern ((req%candidate!lemma_len_intersect. A&. A& s1! s2!))\n                :skolemid skolem_internal_req__candidate!lemma_len_intersect._definition\n                :qid internal_req__candidate!lemma_len_intersect._definition))))\n  (not a!1))",
+                  "(= (req%candidate!lemma_len_intersect.\n     A&.\n     A&\n     (vstd!set.Set.remove.? A&. A& s1! a@)\n     s2!)\n   (or (not %%global_location_label%%0)\n       (vstd!set.impl&%0.finite.? A&. A& (vstd!set.Set.remove.? A&. A& s1! a@))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s1! Poly) (s2! Poly))\n  (! (let ((a!1 (+ (vstd!set.impl&%0.len.? A&. A& s1!)\n                   (* (- 1)\n                      (vstd!set.impl&%0.len.?\n                        A&.\n                        A&\n                        (vstd!set.impl&%0.intersect.? A&. A& s1! s2!))))))\n       (= (ens%candidate!lemma_len_intersect. A&. A& s1! s2!) (>= a!1 0)))\n     :pattern ((ens%candidate!lemma_len_intersect. A&. A& s1! s2!))\n     :skolemid skolem_internal_ens__candidate!lemma_len_intersect._definition\n     :qid internal_ens__candidate!lemma_len_intersect._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "(vstd!set.Set.remove.? A&. A& s1! a@)",
+                  "s2!"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((A&. Dcr) (A& Type) (s1! Poly) (s2! Poly))\n       (! (let ((a!1 (+ (vstd!set.impl&%0.len.? A&. A& s1!)\n                        (* (- 1)\n                           (vstd!set.impl&%0.len.?\n                             A&.\n                             A&\n                             (vstd!set.impl&%0.intersect.? A&. A& s1! s2!))))))\n            (= (ens%candidate!lemma_len_intersect. A&. A& s1! s2!) (>= a!1 0)))\n          :pattern ((ens%candidate!lemma_len_intersect. A&. A& s1! s2!))\n          :skolemid skolem_internal_ens__candidate!lemma_len_intersect._definition\n          :qid internal_ens__candidate!lemma_len_intersect._definition)))",
+                  "(let ((a!1 (* (- 1)\n              (vstd!set.impl&%0.len.?\n                A&.\n                A&\n                (vstd!set.impl&%0.intersect.?\n                  A&.\n                  A&\n                  (vstd!set.Set.remove.? A&. A& s1! a@)\n                  s2!)))))\n(let ((a!2 (>= (+ (vstd!set.impl&%0.len.?\n                    A&.\n                    A&\n                    (vstd!set.Set.remove.? A&. A& s1! a@))\n                  a!1)\n               0)))\n  (= (ens%candidate!lemma_len_intersect.\n       A&.\n       A&\n       (vstd!set.Set.remove.? A&. A& s1! a@)\n       s2!)\n     a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (self! Poly))\n  (! (or (not (has_type self! (TYPE%vstd!set.Set. A&. A&)))\n         (>= (vstd!set.impl&%0.len.? A&. A& self!) 0))\n     :pattern ((vstd!set.impl&%0.len.? A&. A& self!))\n     :skolemid skolem_internal_vstd!set.impl&__0.len.?_pre_post_definition\n     :qid internal_vstd!set.impl&__0.len.?_pre_post_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "s1!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (self! Poly))\n             (! (or (not (has_type self! (TYPE%vstd!set.Set. A&. A&)))\n                    (>= (vstd!set.impl&%0.len.? A&. A& self!) 0))\n                :pattern ((vstd!set.impl&%0.len.? A&. A& self!))\n                :skolemid skolem_internal_vstd!set.impl&__0.len.?_pre_post_definition\n                :qid internal_vstd!set.impl&__0.len.?_pre_post_definition))))\n  (not a!1))",
+                  "(not (has_type s1! (TYPE%vstd!set.Set. A&. A&)))",
+                  "(>= (vstd!set.impl&%0.len.? A&. A& s1!) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "(vstd!set.Set.remove.? A&. A& s1! a@)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (self! Poly))\n             (! (or (not (has_type self! (TYPE%vstd!set.Set. A&. A&)))\n                    (>= (vstd!set.impl&%0.len.? A&. A& self!) 0))\n                :pattern ((vstd!set.impl&%0.len.? A&. A& self!))\n                :skolemid skolem_internal_vstd!set.impl&__0.len.?_pre_post_definition\n                :qid internal_vstd!set.impl&__0.len.?_pre_post_definition))))\n  (not a!1))",
+                  "(not (has_type (vstd!set.Set.remove.? A&. A& s1! a@)\n               (TYPE%vstd!set.Set. A&. A&)))",
+                  "(>= (vstd!set.impl&%0.len.? A&. A& (vstd!set.Set.remove.? A&. A& s1! a@)) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "(vstd!set.impl&%0.intersect.? A&. A& s1! s2!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (self! Poly))\n             (! (or (not (has_type self! (TYPE%vstd!set.Set. A&. A&)))\n                    (>= (vstd!set.impl&%0.len.? A&. A& self!) 0))\n                :pattern ((vstd!set.impl&%0.len.? A&. A& self!))\n                :skolemid skolem_internal_vstd!set.impl&__0.len.?_pre_post_definition\n                :qid internal_vstd!set.impl&__0.len.?_pre_post_definition))))\n  (not a!1))",
+                  "(not (has_type (vstd!set.impl&%0.intersect.? A&. A& s1! s2!)\n               (TYPE%vstd!set.Set. A&. A&)))",
+                  "(>= (vstd!set.impl&%0.len.?\n      A&.\n      A&\n      (vstd!set.impl&%0.intersect.? A&. A& s1! s2!))\n    0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly))\n  (! (let ((a!1 (or (not (vstd!set.impl&%0.finite.? A&. A& s!))\n                    (not (= (vstd!set.impl&%0.len.? A&. A& s!) 0)))))\n       (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n           (not (sized A&.))\n           (not (= a!1 (vstd!set_lib.impl&%0.is_empty.? A&. A& s!)))))\n     :pattern ((vstd!set_lib.impl&%0.is_empty.? A&. A& s!))\n     :skolemid skolem_user_vstd__set_lib__axiom_is_empty_len0_23\n     :qid user_vstd__set_lib__axiom_is_empty_len0_23))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "s1!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s! Poly))\n             (! (let ((a!1 (or (not (vstd!set.impl&%0.finite.? A&. A& s!))\n                               (not (= (vstd!set.impl&%0.len.? A&. A& s!) 0)))))\n                  (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n                      (not (sized A&.))\n                      (not (= a!1 (vstd!set_lib.impl&%0.is_empty.? A&. A& s!)))))\n                :pattern ((vstd!set_lib.impl&%0.is_empty.? A&. A& s!))\n                :skolemid skolem_user_vstd__set_lib__axiom_is_empty_len0_23\n                :qid user_vstd__set_lib__axiom_is_empty_len0_23))))\n  (not a!1))",
+                  "(not (has_type s1! (TYPE%vstd!set.Set. A&. A&)))",
+                  "(not (sized A&.))",
+                  "(let ((a!1 (or (not (vstd!set.impl&%0.finite.? A&. A& s1!))\n               (not (= (vstd!set.impl&%0.len.? A&. A& s1!) 0)))))\n  (not (= a!1 (vstd!set_lib.impl&%0.is_empty.? A&. A& s1!))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly) (a! Poly))\n  (! (let ((a!1 (= (vstd!set.impl&%0.len.? A&. A& s!)\n                   (Add (vstd!set.impl&%0.len.?\n                          A&.\n                          A&\n                          (vstd!set.Set.remove.? A&. A& s! a!))\n                        (ite (vstd!set.Set.contains.? A&. A& s! a!) 1 0)))))\n       (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n           (not (has_type a! A&))\n           (not (sized A&.))\n           (not (vstd!set.impl&%0.finite.? A&. A& s!))\n           a!1))\n     :pattern ((vstd!set.impl&%0.len.?\n                 A&.\n                 A&\n                 (vstd!set.Set.remove.? A&. A& s! a!)))\n     :skolemid skolem_user_vstd__set__axiom_set_remove_len_18\n     :qid user_vstd__set__axiom_set_remove_len_18))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "s1!",
+                  "(vstd!set.impl&%0.choose.? A&. A& s1!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s! Poly) (a! Poly))\n             (! (let ((a!1 (= (vstd!set.impl&%0.len.? A&. A& s!)\n                              (Add (vstd!set.impl&%0.len.?\n                                     A&.\n                                     A&\n                                     (vstd!set.Set.remove.? A&. A& s! a!))\n                                   (ite (vstd!set.Set.contains.? A&. A& s! a!)\n                                        1\n                                        0)))))\n                  (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n                      (not (has_type a! A&))\n                      (not (sized A&.))\n                      (not (vstd!set.impl&%0.finite.? A&. A& s!))\n                      a!1))\n                :pattern ((vstd!set.impl&%0.len.?\n                            A&.\n                            A&\n                            (vstd!set.Set.remove.? A&. A& s! a!)))\n                :skolemid skolem_user_vstd__set__axiom_set_remove_len_18\n                :qid user_vstd__set__axiom_set_remove_len_18))))\n  (not a!1))",
+                  "(not (has_type s1! (TYPE%vstd!set.Set. A&. A&)))",
+                  "(not (has_type (vstd!set.impl&%0.choose.? A&. A& s1!) A&))",
+                  "(not (sized A&.))",
+                  "(not (vstd!set.impl&%0.finite.? A&. A& s1!))",
+                  "(let ((a!1 (Add (vstd!set.impl&%0.len.?\n                  A&.\n                  A&\n                  (vstd!set.Set.remove.?\n                    A&.\n                    A&\n                    s1!\n                    (vstd!set.impl&%0.choose.? A&. A& s1!)))\n                (ite (vstd!set.Set.contains.?\n                       A&.\n                       A&\n                       s1!\n                       (vstd!set.impl&%0.choose.? A&. A& s1!))\n                     1\n                     0))))\n  (= (vstd!set.impl&%0.len.? A&. A& s1!) a!1))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly))\n  (! (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n         (not (sized A&.))\n         (not (vstd!set.impl&%0.finite.? A&. A& s!))\n         (= (vstd!set.impl&%0.len.? A&. A& s!) 0)\n         (vstd!set.Set.contains.?\n           A&.\n           A&\n           s!\n           (vstd!set.impl&%0.choose.? A&. A& s!)))\n     :pattern ((vstd!set.impl&%0.len.? A&. A& s!)\n               (vstd!set.Set.contains.?\n                 A&.\n                 A&\n                 s!\n                 (vstd!set.impl&%0.choose.? A&. A& s!)))\n     :skolemid skolem_user_vstd__set__axiom_set_choose_len_20\n     :qid user_vstd__set__axiom_set_choose_len_20))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "s1!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s! Poly))\n             (! (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n                    (not (sized A&.))\n                    (not (vstd!set.impl&%0.finite.? A&. A& s!))\n                    (= (vstd!set.impl&%0.len.? A&. A& s!) 0)\n                    (vstd!set.Set.contains.?\n                      A&.\n                      A&\n                      s!\n                      (vstd!set.impl&%0.choose.? A&. A& s!)))\n                :pattern ((vstd!set.impl&%0.len.? A&. A& s!)\n                          (vstd!set.Set.contains.?\n                            A&.\n                            A&\n                            s!\n                            (vstd!set.impl&%0.choose.? A&. A& s!)))\n                :skolemid skolem_user_vstd__set__axiom_set_choose_len_20\n                :qid user_vstd__set__axiom_set_choose_len_20))))\n  (not a!1))",
+                  "(not (has_type s1! (TYPE%vstd!set.Set. A&. A&)))",
+                  "(not (sized A&.))",
+                  "(not (vstd!set.impl&%0.finite.? A&. A& s1!))",
+                  "(= (vstd!set.impl&%0.len.? A&. A& s1!) 0)",
+                  "(vstd!set.Set.contains.? A&. A& s1! (vstd!set.impl&%0.choose.? A&. A& s1!))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly) (a! Poly))\n  (! (let ((a!1 (= (vstd!set.impl&%0.len.?\n                     A&.\n                     A&\n                     (vstd!set.Set.insert.? A&. A& s! a!))\n                   (Add (vstd!set.impl&%0.len.? A&. A& s!)\n                        (ite (vstd!set.Set.contains.? A&. A& s! a!) 0 1)))))\n       (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n           (not (has_type a! A&))\n           (not (sized A&.))\n           (not (vstd!set.impl&%0.finite.? A&. A& s!))\n           a!1))\n     :pattern ((vstd!set.impl&%0.len.?\n                 A&.\n                 A&\n                 (vstd!set.Set.insert.? A&. A& s! a!)))\n     :skolemid skolem_user_vstd__set__axiom_set_insert_len_17\n     :qid user_vstd__set__axiom_set_insert_len_17))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "(vstd!set.Set.remove.? A&. A& s1! a@)",
+                  "(vstd!set.impl&%0.choose.? A&. A& s1!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s! Poly) (a! Poly))\n             (! (let ((a!1 (= (vstd!set.impl&%0.len.?\n                                A&.\n                                A&\n                                (vstd!set.Set.insert.? A&. A& s! a!))\n                              (Add (vstd!set.impl&%0.len.? A&. A& s!)\n                                   (ite (vstd!set.Set.contains.? A&. A& s! a!)\n                                        0\n                                        1)))))\n                  (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n                      (not (has_type a! A&))\n                      (not (sized A&.))\n                      (not (vstd!set.impl&%0.finite.? A&. A& s!))\n                      a!1))\n                :pattern ((vstd!set.impl&%0.len.?\n                            A&.\n                            A&\n                            (vstd!set.Set.insert.? A&. A& s! a!)))\n                :skolemid skolem_user_vstd__set__axiom_set_insert_len_17\n                :qid user_vstd__set__axiom_set_insert_len_17))))\n  (not a!1))",
+                  "(not (has_type (vstd!set.Set.remove.? A&. A& s1! a@)\n               (TYPE%vstd!set.Set. A&. A&)))",
+                  "(not (has_type (vstd!set.impl&%0.choose.? A&. A& s1!) A&))",
+                  "(not (sized A&.))",
+                  "(not (vstd!set.impl&%0.finite.? A&. A& (vstd!set.Set.remove.? A&. A& s1! a@)))",
+                  "(let ((a!1 (Add (vstd!set.impl&%0.len.?\n                  A&.\n                  A&\n                  (vstd!set.Set.remove.? A&. A& s1! a@))\n                (ite (vstd!set.Set.contains.?\n                       A&.\n                       A&\n                       (vstd!set.Set.remove.? A&. A& s1! a@)\n                       (vstd!set.impl&%0.choose.? A&. A& s1!))\n                     0\n                     1))))\n  (= (vstd!set.impl&%0.len.?\n       A&.\n       A&\n       (vstd!set.Set.insert.?\n         A&.\n         A&\n         (vstd!set.Set.remove.? A&. A& s1! a@)\n         (vstd!set.impl&%0.choose.? A&. A& s1!)))\n     a!1))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly) (a! Poly))\n  (! (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n         (not (has_type a! A&))\n         (not (sized A&.))\n         (not (vstd!set.impl&%0.finite.? A&. A& s!))\n         (not (vstd!set.Set.contains.? A&. A& s! a!))\n         (not (= (vstd!set.impl&%0.len.? A&. A& s!) 0)))\n     :pattern ((vstd!set.Set.contains.? A&. A& s! a!)\n               (vstd!set.impl&%0.len.? A&. A& s!))\n     :skolemid skolem_user_vstd__set__axiom_set_contains_len_19\n     :qid user_vstd__set__axiom_set_contains_len_19))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "(vstd!set.Set.remove.? A&. A& s1! a@)",
+                  "(vstd!set.impl&%0.choose.? A&. A& s1!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s! Poly) (a! Poly))\n             (! (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n                    (not (has_type a! A&))\n                    (not (sized A&.))\n                    (not (vstd!set.impl&%0.finite.? A&. A& s!))\n                    (not (vstd!set.Set.contains.? A&. A& s! a!))\n                    (not (= (vstd!set.impl&%0.len.? A&. A& s!) 0)))\n                :pattern ((vstd!set.Set.contains.? A&. A& s! a!)\n                          (vstd!set.impl&%0.len.? A&. A& s!))\n                :skolemid skolem_user_vstd__set__axiom_set_contains_len_19\n                :qid user_vstd__set__axiom_set_contains_len_19))))\n  (not a!1))",
+                  "(not (has_type (vstd!set.Set.remove.? A&. A& s1! a@)\n               (TYPE%vstd!set.Set. A&. A&)))",
+                  "(not (has_type (vstd!set.impl&%0.choose.? A&. A& s1!) A&))",
+                  "(not (sized A&.))",
+                  "(not (vstd!set.impl&%0.finite.? A&. A& (vstd!set.Set.remove.? A&. A& s1! a@)))",
+                  "(not (vstd!set.Set.contains.?\n       A&.\n       A&\n       (vstd!set.Set.remove.? A&. A& s1! a@)\n       (vstd!set.impl&%0.choose.? A&. A& s1!)))",
+                  "(not (= (vstd!set.impl&%0.len.? A&. A& (vstd!set.Set.remove.? A&. A& s1! a@)) 0))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (self! Poly))\n  (! (= (vstd!set_lib.impl&%0.is_empty.? A&. A& self!)\n        (ext_eq false\n                (TYPE%vstd!set.Set. A&. A&)\n                self!\n                (vstd!set.Set.empty.? A&. A&)))\n     :pattern ((vstd!set_lib.impl&%0.is_empty.? A&. A& self!))\n     :skolemid skolem_internal_vstd!set_lib.impl&__0.is_empty.?_definition\n     :qid internal_vstd!set_lib.impl&__0.is_empty.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "s1!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (self! Poly))\n             (! (= (vstd!set_lib.impl&%0.is_empty.? A&. A& self!)\n                   (ext_eq false\n                           (TYPE%vstd!set.Set. A&. A&)\n                           self!\n                           (vstd!set.Set.empty.? A&. A&)))\n                :pattern ((vstd!set_lib.impl&%0.is_empty.? A&. A& self!))\n                :skolemid skolem_internal_vstd!set_lib.impl&__0.is_empty.?_definition\n                :qid internal_vstd!set_lib.impl&__0.is_empty.?_definition))))\n  (not a!1))",
+                  "(= (vstd!set_lib.impl&%0.is_empty.? A&. A& s1!)\n   (ext_eq false (TYPE%vstd!set.Set. A&. A&) s1! (vstd!set.Set.empty.? A&. A&)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly))\n  (! (let ((a!1 (or (not (has_type (a$!skolem_user_vstd__set_lib__axiom_is_empty_21!2\n                                     s!\n                                     A&\n                                     A&.)\n                                   A&))\n                    (not (vstd!set.Set.contains.?\n                           A&.\n                           A&\n                           s!\n                           (a$!skolem_user_vstd__set_lib__axiom_is_empty_21!2\n                             s!\n                             A&\n                             A&.))))))\n       (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n           (not (sized A&.))\n           (vstd!set_lib.impl&%0.is_empty.? A&. A& s!)\n           (not a!1)))\n     :pattern ((vstd!set_lib.impl&%0.is_empty.? A&. A& s!))\n     :skolemid skolem_user_vstd__set_lib__axiom_is_empty_22\n     :qid user_vstd__set_lib__axiom_is_empty_22))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "A&.",
+                  "A&",
+                  "s1!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((A&. Dcr) (A& Type) (s! Poly))\n             (! (let ((a!1 (or (not (has_type (a$!skolem_user_vstd__set_lib__axiom_is_empty_21!2\n                                                s!\n                                                A&\n                                                A&.)\n                                              A&))\n                               (not (vstd!set.Set.contains.?\n                                      A&.\n                                      A&\n                                      s!\n                                      (a$!skolem_user_vstd__set_lib__axiom_is_empty_21!2\n                                        s!\n                                        A&\n                                        A&.))))))\n                  (or (not (has_type s! (TYPE%vstd!set.Set. A&. A&)))\n                      (not (sized A&.))\n                      (vstd!set_lib.impl&%0.is_empty.? A&. A& s!)\n                      (not a!1)))\n                :pattern ((vstd!set_lib.impl&%0.is_empty.? A&. A& s!))\n                :skolemid skolem_user_vstd__set_lib__axiom_is_empty_22\n                :qid user_vstd__set_lib__axiom_is_empty_22))))\n  (not a!1))",
+                  "(not (has_type s1! (TYPE%vstd!set.Set. A&. A&)))",
+                  "(not (sized A&.))",
+                  "(vstd!set_lib.impl&%0.is_empty.? A&. A& s1!)",
+                  "(let ((a!1 (or (not (has_type (a$!skolem_user_vstd__set_lib__axiom_is_empty_21!2\n                                s1!\n                                A&\n                                A&.)\n                              A&))\n               (not (vstd!set.Set.contains.?\n                      A&.\n                      A&\n                      s1!\n                      (a$!skolem_user_vstd__set_lib__axiom_is_empty_21!2\n                        s1!\n                        A&\n                        A&.))))))\n  (not a!1))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!set.axiom_set_empty."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!set.axiom_set_empty.)\n   (fuel_bool_default fuel%vstd!set.axiom_set_empty.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!set.axiom_set_insert_same."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!set.axiom_set_insert_same.)\n   (fuel_bool_default fuel%vstd!set.axiom_set_insert_same.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!set.axiom_set_insert_different."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!set.axiom_set_insert_different.)\n   (fuel_bool_default fuel%vstd!set.axiom_set_insert_different.))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0000",
+        "input_quantifiers_found": 120,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 84,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "3bd30edcd673177e54f389fe2e860d7bf9d68a51de000d4e75a4c1c72b006aba",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "7f93c365f3b58d96ea90ec3afd8ba31352d78fa377ace7c89ef00928dc0d5850",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "a2a8feef8a7451e8baf1b681d089de374093d0d5ccd37c08b3de0ef9e506502f",
+            "observed_exact_formula_events": 5,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "27d1807b14a1b79394a14182f3e7711aa4c1f0b607b6d84993d843c3cc5ee720",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "da5f26d03d2a850b430229da1bb32833e89c934b903e8643ad1f00211e54c211",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "840383010cac9d8a891a165f916395a4386b4088bb3694c9cfaf2ab8a30440f7",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "d321b17b6592bfdbda138a1954c824740c3675bd3f07a357198a708e5c830c79",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 7,
+            "formula_sha256": "2200b1f219c7848614d43278e3320369edd00b15668fa0abf9718b6cfb50f060",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 8,
+            "formula_sha256": "a0883275935a72ce8a66e36396a37073470c380b5ba37117bd449dd1658a569e",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 9,
+            "formula_sha256": "87526e440c5700ad4db0d683577f897ee0d7e006a71bed8e33f2eed588291ded",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 10,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 23,
+            "saved_instances_exposed_in_base": 3
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "3d412d3a7ced0762dc062a0785f2e9c138a4b399c9996519fd41295d1f5d52e2",
+        "qid": "prelude_mut_ref_update_current_future",
+        "quantifier_smt": "(forall ((m Poly) (arg Poly))\n  (! (= (mut_ref_future% (mut_ref_update_current% m arg)) (mut_ref_future% m))\n     :pattern ((mut_ref_update_current% m arg))\n     :skolemid skolem_prelude_mut_ref_update_current_future\n     :qid prelude_mut_ref_update_current_future))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "m",
+            "sort": "Poly"
+          },
+          {
+            "name": "arg",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "mut_ref_update_current%"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "mut_ref_update_current%",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "8147dc4c61d26143ed168b6edd460ae8cd1d84ef0f23c167a1fcfcf39194d878",
+        "qid": "user_vstd__set__axiom_set_empty_len_16",
+        "quantifier_smt": "(forall ((A&. Dcr) (A& Type))\n  (! (=> (sized A&.)\n         (= (vstd!set.impl&%0.len.? A&. A& (vstd!set.Set.empty.? A&. A&)) 0))\n     :pattern ((vstd!set.impl&%0.len.? A&. A& (vstd!set.Set.empty.? A&. A&)))\n     :skolemid skolem_user_vstd__set__axiom_set_empty_len_16\n     :qid user_vstd__set__axiom_set_empty_len_16))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "A&.",
+            "sort": "Dcr"
+          },
+          {
+            "name": "A&",
+            "sort": "Type"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!set.impl&%0.len.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!set.impl&%0.len.?",
+            "ground_terms_in_input_count": 3,
+            "examples_smt": [
+              "(vstd!set.impl&%0.len.? A&. A& s1!)",
+              "(vstd!set.impl&%0.len.? A&. A& (vstd!set.impl&%0.intersect.? A&. A& s1! s2!))"
+            ]
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 3,
+      "selected": 2,
+      "ambiguous_or_missing_qid": 8,
+      "budget_omissions": 0,
+      "limit_omissions": 1,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 10814,
+  "provenance": {
+    "donor_id": "VB-69",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "b6d174de018740dfbcc84ee79f10d48f7308a4340398ffef7cf4f4ec12bf9ea6"
+  }
+}

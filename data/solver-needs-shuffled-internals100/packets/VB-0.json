@@ -1,0 +1,425 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0000",
+        "query_sha256": "7f03bed98f05a13e76e7e38b57b9d83076622e0d81177e8be3d2ae58b45523fc",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete (theory arithmetic))",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 10,
+          "conflicts": 3,
+          "decisions": 6,
+          "propagations": 63,
+          "arith conflicts": 1,
+          "rlimit count": 22617,
+          "time": 0.036
+        },
+        "observed_instances": 10,
+        "saved_instances": 10,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((candidate! Poly))\n  (! (let ((a!1 (forall ((factor$ Poly))\n                  (! (let ((a!1 (>= (+ (%I factor$) (* (- 1) (%I candidate!)))\n                                    0)))\n                       (or (not (has_type factor$ NAT))\n                           (<= (%I factor$) 1)\n                           a!1\n                           (not (candidate!divides.? factor$ candidate!))))\n                     :pattern ((candidate!divides.? factor$ candidate!))\n                     :skolemid skolem_user_candidate__is_prime_0\n                     :qid user_candidate__is_prime_0)))\n           (a!4 (+ (%I candidate!)\n                   (* (- 1)\n                      (%I (factor$!skolem_user_candidate__is_prime_0!0\n                            candidate!))))))\n     (let ((a!2 (not (or (<= (%I candidate!) 1) (not a!1))))\n           (a!5 (or (not (has_type (factor$!skolem_user_candidate__is_prime_0!0\n                                     candidate!)\n                                   NAT))\n                    (<= (%I (factor$!skolem_user_candidate__is_prime_0!0\n                              candidate!))\n                        1)\n                    (<= a!4 0)\n                    (not (candidate!divides.?\n                           (factor$!skolem_user_candidate__is_prime_0!0\n                             candidate!)\n                           candidate!)))))\n     (let ((a!3 (not (or (not (candidate!is_prime.? candidate!)) a!2)))\n           (a!6 (not (or (candidate!is_prime.? candidate!)\n                         (<= (%I candidate!) 1)\n                         (not a!5)))))\n       (not (or a!3 a!6)))))\n     :pattern ((candidate!is_prime.? candidate!))\n     :skolemid skolem_internal_candidate!is_prime.?_definition\n     :qid internal_candidate!is_prime.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I candidate!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((candidate! Poly))\n       (! (let ((a!1 (forall ((factor$ Poly))\n                       (! (let ((a!1 (>= (+ (%I factor$)\n                                            (* (- 1) (%I candidate!)))\n                                         0)))\n                            (or (not (has_type factor$ NAT))\n                                (<= (%I factor$) 1)\n                                a!1\n                                (not (candidate!divides.? factor$ candidate!))))\n                          :pattern ((candidate!divides.? factor$ candidate!))\n                          :skolemid skolem_user_candidate__is_prime_0\n                          :qid user_candidate__is_prime_0)))\n                (a!4 (+ (%I candidate!)\n                        (* (- 1)\n                           (%I (factor$!skolem_user_candidate__is_prime_0!0\n                                 candidate!))))))\n          (let ((a!2 (not (or (<= (%I candidate!) 1) (not a!1))))\n                (a!5 (or (not (has_type (factor$!skolem_user_candidate__is_prime_0!0\n                                          candidate!)\n                                        NAT))\n                         (<= (%I (factor$!skolem_user_candidate__is_prime_0!0\n                                   candidate!))\n                             1)\n                         (<= a!4 0)\n                         (not (candidate!divides.?\n                                (factor$!skolem_user_candidate__is_prime_0!0\n                                  candidate!)\n                                candidate!)))))\n          (let ((a!3 (not (or (not (candidate!is_prime.? candidate!)) a!2)))\n                (a!6 (not (or (candidate!is_prime.? candidate!)\n                              (<= (%I candidate!) 1)\n                              (not a!5)))))\n            (not (or a!3 a!6)))))\n          :pattern ((candidate!is_prime.? candidate!))\n          :skolemid skolem_internal_candidate!is_prime.?_definition\n          :qid internal_candidate!is_prime.?_definition)))",
+                  "(let ((a!1 (forall ((factor$ Poly))\n             (! (let ((a!1 (+ (%I factor$) (* (- 1) (%I (I candidate!))))))\n                  (or (not (has_type factor$ NAT))\n                      (<= (%I factor$) 1)\n                      (>= a!1 0)\n                      (not (candidate!divides.? factor$ (I candidate!)))))\n                :pattern ((candidate!divides.? factor$ (I candidate!)))\n                :skolemid skolem_user_candidate__is_prime_0\n                :qid user_candidate__is_prime_0)))\n      (a!4 (not (has_type (factor$!skolem_user_candidate__is_prime_0!0\n                            (I candidate!))\n                          NAT)))\n      (a!5 (<= (%I (factor$!skolem_user_candidate__is_prime_0!0 (I candidate!)))\n               1))\n      (a!6 (+ (%I (factor$!skolem_user_candidate__is_prime_0!0 (I candidate!)))\n              (* (- 1) (%I (I candidate!)))))\n      (a!7 (not (candidate!divides.?\n                  (factor$!skolem_user_candidate__is_prime_0!0 (I candidate!))\n                  (I candidate!)))))\n(let ((a!2 (or (<= (%I (I candidate!)) 1) (not a!1)))\n      (a!8 (or (candidate!is_prime.? (I candidate!))\n               (<= (%I (I candidate!)) 1)\n               (not (or a!4 a!5 (>= a!6 0) a!7)))))\n(let ((a!3 (or (not (candidate!is_prime.? (I candidate!))) (not a!2))))\n  (not (or (not a!3) (not a!8))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "candidate!",
+                  "factor@0"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ candidate! (* (- 1) factor@0) (* (- 1) (Sub candidate! factor@0))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (EucMod x y) (* (- 1) (mod x y))) 0)\n     :pattern ((EucMod x y))\n     :skolemid skolem_prelude_eucmod\n     :qid prelude_eucmod))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "candidate!",
+                  "factor@0"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (EucMod x y) (* (- 1) (mod x y))) 0)\n                :pattern ((EucMod x y))\n                :skolemid skolem_prelude_eucmod\n                :qid prelude_eucmod))))\n  (not a!1))",
+                  "(= (+ (EucMod candidate! factor@0) (* (- 1) (mod candidate! factor@0))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (let ((a!1 (<= (+ y (* (- 1) (EucMod x y))) 0)))\n     (let ((a!2 (or (not (>= (EucMod x y) 0)) a!1)))\n       (or (not (>= x 0)) (<= y 0) (not a!2))))\n     :pattern ((EucMod x y))\n     :skolemid skolem_prelude_mod_unsigned_in_bounds\n     :qid prelude_mod_unsigned_in_bounds))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "candidate!",
+                  "factor@0"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (let ((a!1 (<= (+ y (* (- 1) (EucMod x y))) 0)))\n                (let ((a!2 (or (not (>= (EucMod x y) 0)) a!1)))\n                  (or (not (>= x 0)) (<= y 0) (not a!2))))\n                :pattern ((EucMod x y))\n                :skolemid skolem_prelude_mod_unsigned_in_bounds\n                :qid prelude_mod_unsigned_in_bounds))))\n  (not a!1))",
+                  "(not (>= candidate! 0))",
+                  "(<= factor@0 0)",
+                  "(let ((a!1 (<= (+ factor@0 (* (- 1) (EucMod candidate! factor@0))) 0)))\n(let ((a!2 (or (not (>= (EucMod candidate! factor@0) 0)) a!1)))\n  (not a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((bits Int) (i Int))\n  (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n     (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n       (not a!2)))\n     :pattern ((uInv bits i))\n     :skolemid skolem_prelude_u_inv\n     :qid prelude_u_inv))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "candidate!"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((bits Int) (i Int))\n       (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n          (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n            (not a!2)))\n          :pattern ((uInv bits i))\n          :skolemid skolem_prelude_u_inv\n          :qid prelude_u_inv)))",
+                  "(let ((a!1 (or (not (>= candidate! 0)) (<= (+ (uHi 64) (* (- 1) candidate!)) 0))))\n  (not (= a!1 (uInv 64 candidate!))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "factor@0"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((bits Int) (i Int))\n       (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n          (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n            (not a!2)))\n          :pattern ((uInv bits i))\n          :skolemid skolem_prelude_u_inv\n          :qid prelude_u_inv)))",
+                  "(let ((a!1 (or (not (>= factor@0 0)) (<= (+ (uHi 64) (* (- 1) factor@0)) 0))))\n  (not (= a!1 (uInv 64 factor@0))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Int))\n  (! (= x (%I (I x)))\n     :pattern ((I x))\n     :skolemid skolem_prelude_unbox_box_int\n     :qid prelude_unbox_box_int))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "candidate!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= candidate! (%I (I candidate!)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!divides."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!divides.)\n   (fuel_bool_default fuel%candidate!divides.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!is_prime."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!is_prime.)\n   (fuel_bool_default fuel%candidate!is_prime.))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0000",
+        "input_quantifiers_found": 91,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 73,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "ad757d40b9e1a1f3a862bb103fd2ee58076586f9ef9d9810c50d4e160f142e7d",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "1f3e1e60cd7c005c59b4517573fd76653a7d79f98bc09f557fb0dcfc8e0d92a4",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "2b83ab71e412d1be8c6b45803a538f46648701a102ad0781f1bfc00716fb9e68",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "9dca9ecfacb04b9099f5b1951d12727b5f07627bc2e94a6d121398e62808fffc",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "30d0ac5417ec66e04e3ff89a3f4f2c65128248cb77e78ebafe5e7618fdd75274",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "db30c0d065f2242ab212a9ade58298d518166ebdf2b7592e2793ae762271b3b9",
+        "qid": "user_candidate__is_prime_0",
+        "quantifier_smt": "(forall ((factor$ Poly))\n  (! (let ((a!1 (=> (and (< 1 (%I factor$)) (< (%I factor$) (%I (:var 1))))\n                    (not (candidate!divides.? factor$ (:var 1))))))\n       (=> (has_type factor$ NAT) a!1))\n     :pattern ((candidate!divides.? factor$ (:var 1)))\n     :skolemid skolem_user_candidate__is_prime_0\n     :qid user_candidate__is_prime_0))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "factor$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!divides.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!divides.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "5c856903ef8bac04dd1e28f5e9df52761095cd6963e8e76c9a9c28f68711511d",
+        "qid": "internal_ens__candidate!test_prime._definition",
+        "quantifier_smt": "(forall ((candidate! Int) (result! Bool))\n  (! (= (ens%candidate!test_prime. candidate! result!)\n        (= result! (candidate!is_prime.? (I candidate!))))\n     :pattern ((ens%candidate!test_prime. candidate! result!))\n     :skolemid skolem_internal_ens__candidate!test_prime._definition\n     :qid internal_ens__candidate!test_prime._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "candidate!",
+            "sort": "Int"
+          },
+          {
+            "name": "result!",
+            "sort": "Bool"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!test_prime."
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!test_prime.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "c56aabf25d638781ab4fb929080fd2eb029241cf51f499b972d0697475cf99c8",
+        "qid": "internal_req__candidate!test_prime._definition",
+        "quantifier_smt": "(forall ((candidate! Int))\n  (! (= (req%candidate!test_prime. candidate!)\n        (=> %%global_location_label%%0 (< 1 candidate!)))\n     :pattern ((req%candidate!test_prime. candidate!))\n     :skolemid skolem_internal_req__candidate!test_prime._definition\n     :qid internal_req__candidate!test_prime._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "candidate!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!test_prime."
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!test_prime.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "cc5f580829aed6c2ed86c172e250f0674d46e57e287ea4601f5b0a33b15121cc",
+        "qid": "internal_candidate!divides.?_definition",
+        "quantifier_smt": "(forall ((factor! Poly) (candidate! Poly))\n  (! (= (candidate!divides.? factor! candidate!)\n        (= (EucMod (%I candidate!) (%I factor!)) 0))\n     :pattern ((candidate!divides.? factor! candidate!))\n     :skolemid skolem_internal_candidate!divides.?_definition\n     :qid internal_candidate!divides.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "factor!",
+            "sort": "Poly"
+          },
+          {
+            "name": "candidate!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!divides.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!divides.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "11dffc95299d3fe20c96ad5987b1b2e0ac6913224539a6fa7245d0574c3a92ab",
+        "qid": "prelude_mul_nats",
+        "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (=> (and (<= 0 x) (<= 0 y)) (<= 0 (Mul x y)))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          },
+          {
+            "name": "y",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "Mul"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "Mul",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "45bfd729e8a485a6e0e4670221c4dd876bf4c7d6af8d4c7c1bafa17f0503ad08",
+        "qid": "prelude_rsub",
+        "quantifier_smt": "(forall ((x Real) (y Real))\n  (! (= (RSub x y) (- x y))\n     :pattern ((RSub x y))\n     :skolemid skolem_prelude_rsub\n     :qid prelude_rsub))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Real"
+          },
+          {
+            "name": "y",
+            "sort": "Real"
+          }
+        ],
+        "pattern_root_symbols": [
+          "RSub"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "RSub",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 14,
+      "selected": 6,
+      "ambiguous_or_missing_qid": 10,
+      "budget_omissions": 0,
+      "limit_omissions": 8,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 6779,
+  "provenance": {
+    "donor_id": "VB-0",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "1b11c5857ef250395ac558aa89b6334d73a117a5d1716b42d46357548eac88be"
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0000",
+        "query_sha256": "e63ddf83d4c56816772470d3a738542794928405fab3ab1c4f5c78c592c987fa",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete quantifiers)",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 24,
+          "conflicts": 8,
+          "decisions": 14,
+          "propagations": 64,
+          "arith conflicts": null,
+          "rlimit count": 33351,
+          "time": 0.045
+        },
+        "observed_instances": 24,
+        "saved_instances": 20,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((len! Poly) (a! Poly) (b! Poly) (c! Poly))\n  (! (let ((a!1 (or (not (>= (%I a!) 0))\n                    (not (>= (%I b!) 0))\n                    (not (>= (%I c!) 0))\n                    (not (has_type (pa$!skolem_user_candidate__achievable_length_7!6\n                                     c!\n                                     b!\n                                     a!\n                                     len!)\n                                   INT))\n                    (not (has_type (pb$!skolem_user_candidate__achievable_length_7!5\n                                     c!\n                                     b!\n                                     a!\n                                     len!)\n                                   INT))\n                    (not (has_type (pc$!skolem_user_candidate__achievable_length_7!4\n                                     c!\n                                     b!\n                                     a!\n                                     len!)\n                                   INT))\n                    (not (candidate!valid_selection.?\n                           (pa$!skolem_user_candidate__achievable_length_7!6\n                             c!\n                             b!\n                             a!\n                             len!)\n                           (pb$!skolem_user_candidate__achievable_length_7!5\n                             c!\n                             b!\n                             a!\n                             len!)\n                           (pc$!skolem_user_candidate__achievable_length_7!4\n                             c!\n                             b!\n                             a!\n                             len!)\n                           len!\n                           a!\n                           b!\n                           c!))))\n           (a!3 (forall ((pa$ Poly) (pb$ Poly) (pc$ Poly))\n                  (! (or (not (has_type pa$ INT))\n                         (not (has_type pb$ INT))\n                         (not (has_type pc$ INT))\n                         (not (candidate!valid_selection.?\n                                pa$\n                                pb$\n                                pc$\n                                len!\n                                a!\n                                b!\n                                c!)))\n                     :pattern ((candidate!valid_selection.?\n                                 pa$\n                                 pb$\n                                 pc$\n                                 len!\n                                 a!\n                                 b!\n                                 c!))\n                     :skolemid skolem_user_candidate__achievable_length_7\n                     :qid user_candidate__achievable_length_7))))\n     (let ((a!2 (not (or (not (candidate!achievable_length.? len! a! b! c!))\n                         (not a!1))))\n           (a!4 (or (candidate!achievable_length.? len! a! b! c!)\n                    (not (>= (%I a!) 0))\n                    (not (>= (%I b!) 0))\n                    (not (>= (%I c!) 0))\n                    a!3)))\n       (not (or a!2 (not a!4)))))\n     :pattern ((candidate!achievable_length.? len! a! b! c!))\n     :skolemid skolem_internal_candidate!achievable_length.?_definition\n     :qid internal_candidate!achievable_length.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I len!)",
+                  "(I a!)",
+                  "(I b!)",
+                  "(I c!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((len! Poly) (a! Poly) (b! Poly) (c! Poly))\n             (! (let ((a!1 (or (not (>= (%I a!) 0))\n                               (not (>= (%I b!) 0))\n                               (not (>= (%I c!) 0))\n                               (not (has_type (pa$!skolem_user_candidate__achievable_length_7!6\n                                                c!\n                                                b!\n                                                a!\n                                                len!)\n                                              INT))\n                               (not (has_type (pb$!skolem_user_candidate__achievable_length_7!5\n                                                c!\n                                                b!\n                                                a!\n                                                len!)\n                                              INT))\n                               (not (has_type (pc$!skolem_user_candidate__achievable_length_7!4\n                                                c!\n                                                b!\n                                                a!\n                                                len!)\n                                              INT))\n                               (not (candidate!valid_selection.?\n                                      (pa$!skolem_user_candidate__achievable_length_7!6\n                                        c!\n                                        b!\n                                        a!\n                                        len!)\n                                      (pb$!skolem_user_candidate__achievable_length_7!5\n                                        c!\n                                        b!\n                                        a!\n                                        len!)\n                                      (pc$!skolem_user_candidate__achievable_length_7!4\n                                        c!\n                                        b!\n                                        a!\n                                        len!)\n                                      len!\n                                      a!\n                                      b!\n                                      c!))))\n                      (a!3 (forall ((pa$ Poly) (pb$ Poly) (pc$ Poly))\n                             (! (or (not (has_type pa$ INT))\n                                    (not (has_type pb$ INT))\n                                    (not (has_type pc$ INT))\n                                    (not (candidate!valid_selection.?\n                                           pa$\n                                           pb$\n                                           pc$\n                                           len!\n                                           a!\n                                           b!\n                                           c!)))\n                                :pattern ((candidate!valid_selection.?\n                                            pa$\n                                            pb$\n                                            pc$\n                                            len!\n                                            a!\n                                            b!\n                                            c!))\n                                :skolemid skolem_user_candidate__achievable_length_7\n                                :qid user_candidate__achievable_length_7))))\n                (let ((a!2 (not (or (not (candidate!achievable_length.?\n                                           len!\n                                           a!\n                                           b!\n                                           c!))\n                                    (not a!1))))\n                      (a!4 (or (candidate!achievable_length.? len! a! b! c!)\n                               (not (>= (%I a!) 0))\n                               (not (>= (%I b!) 0))\n                               (not (>= (%I c!) 0))\n                               a!3)))\n                  (not (or a!2 (not a!4)))))\n                :pattern ((candidate!achievable_length.? len! a! b! c!))\n                :skolemid skolem_internal_candidate!achievable_length.?_definition\n                :qid internal_candidate!achievable_length.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (>= (%I (I a!)) 0)))\n      (a!2 (not (>= (%I (I b!)) 0)))\n      (a!3 (not (>= (%I (I c!)) 0)))\n      (a!4 (not (has_type (pa$!skolem_user_candidate__achievable_length_7!6\n                            (I c!)\n                            (I b!)\n                            (I a!)\n                            (I len!))\n                          INT)))\n      (a!5 (not (has_type (pb$!skolem_user_candidate__achievable_length_7!5\n                            (I c!)\n                            (I b!)\n                            (I a!)\n                            (I len!))\n                          INT)))\n      (a!6 (not (has_type (pc$!skolem_user_candidate__achievable_length_7!4\n                            (I c!)\n                            (I b!)\n                            (I a!)\n                            (I len!))\n                          INT)))\n      (a!7 (not (candidate!valid_selection.?\n                  (pa$!skolem_user_candidate__achievable_length_7!6\n                    (I c!)\n                    (I b!)\n                    (I a!)\n                    (I len!))\n                  (pb$!skolem_user_candidate__achievable_length_7!5\n                    (I c!)\n                    (I b!)\n                    (I a!)\n                    (I len!))\n                  (pc$!skolem_user_candidate__achievable_length_7!4\n                    (I c!)\n                    (I b!)\n                    (I a!)\n                    (I len!))\n                  (I len!)\n                  (I a!)\n                  (I b!)\n                  (I c!))))\n      (a!9 (forall ((pa$ Poly) (pb$ Poly) (pc$ Poly))\n             (! (or (not (has_type pa$ INT))\n                    (not (has_type pb$ INT))\n                    (not (has_type pc$ INT))\n                    (not (candidate!valid_selection.?\n                           pa$\n                           pb$\n                           pc$\n                           (I len!)\n                           (I a!)\n                           (I b!)\n                           (I c!))))\n                :pattern ((candidate!valid_selection.?\n                            pa$\n                            pb$\n                            pc$\n                            (I len!)\n                            (I a!)\n                            (I b!)\n                            (I c!)))\n                :skolemid skolem_user_candidate__achievable_length_7\n                :qid user_candidate__achievable_length_7))))\n(let ((a!8 (or (not (candidate!achievable_length.?\n                      (I len!)\n                      (I a!)\n                      (I b!)\n                      (I c!)))\n               (not (or a!1 a!2 a!3 a!4 a!5 a!6 a!7))))\n      (a!10 (not (or (candidate!achievable_length.?\n                       (I len!)\n                       (I a!)\n                       (I b!)\n                       (I c!))\n                     a!1\n                     a!2\n                     a!3\n                     a!9))))\n  (not (or (not a!8) a!10))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((na! Poly) (nb! Poly))\n  (! (let ((a!1 (not (<= (Sub (%I na!) (%I nb!)) 1)))\n           (a!2 (not (<= (Sub (%I nb!) (%I na!)) 1))))\n     (let ((a!3 (or (not (>= (%I na!) 0)) (not (>= (%I nb!) 0)) a!1 a!2)))\n       (not (= a!3 (candidate!good_string_with_counts.? na! nb!)))))\n     :pattern ((candidate!good_string_with_counts.? na! nb!))\n     :skolemid skolem_internal_candidate!good_string_with_counts.?_definition\n     :qid internal_candidate!good_string_with_counts.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I (Add pa! pc!))",
+                  "(I (Add pb! pc!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((na! Poly) (nb! Poly))\n             (! (let ((a!1 (not (<= (Sub (%I na!) (%I nb!)) 1)))\n                      (a!2 (not (<= (Sub (%I nb!) (%I na!)) 1))))\n                (let ((a!3 (or (not (>= (%I na!) 0))\n                               (not (>= (%I nb!) 0))\n                               a!1\n                               a!2)))\n                  (not (= a!3 (candidate!good_string_with_counts.? na! nb!)))))\n                :pattern ((candidate!good_string_with_counts.? na! nb!))\n                :skolemid skolem_internal_candidate!good_string_with_counts.?_definition\n                :qid internal_candidate!good_string_with_counts.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (>= (%I (I (Add pa! pc!))) 0))\n      (a!2 (>= (%I (I (Add pb! pc!))) 0))\n      (a!3 (Sub (%I (I (Add pa! pc!))) (%I (I (Add pb! pc!)))))\n      (a!4 (Sub (%I (I (Add pb! pc!))) (%I (I (Add pa! pc!))))))\n(let ((a!5 (= (or (not a!1) (not a!2) (not (<= a!3 1)) (not (<= a!4 1)))\n              (candidate!good_string_with_counts.?\n                (I (Add pa! pc!))\n                (I (Add pb! pc!))))))\n  (not a!5)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y x (* (- 1) (Add x y))) 0)\n     :pattern ((Add x y))\n     :skolemid skolem_prelude_add\n     :qid prelude_add))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "pa!",
+                  "pc!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (+ pa! pc! (* (- 1) (Add pa! pc!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "pb!",
+                  "pc!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (+ pb! pc! (* (- 1) (Add pb! pc!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "pa!",
+                  "pb!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (+ pa! pb! (* (- 1) (Add pa! pb!))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul\n     :qid prelude_mul))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "2",
+                  "pc!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (* 2 pc!) (* (- 1) (Mul 2 pc!))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "2",
+                  "pc!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= pc! 0))",
+                  "(>= (Mul 2 pc!) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I (Add pb! pc!)))",
+                  "(%I (I (Add pa! pc!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(let ((a!1 (* (- 1) (%I (I (Add pb! pc!)))))\n      (a!2 (Sub (%I (I (Add pb! pc!))) (%I (I (Add pa! pc!))))))\n(let ((a!3 (+ (%I (I (Add pa! pc!))) a!1 a!2)))\n  (= a!3 0)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I (Add pa! pc!)))",
+                  "(%I (I (Add pb! pc!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(let ((a!1 (* (- 1) (%I (I (Add pb! pc!)))))\n      (a!2 (Sub (%I (I (Add pa! pc!))) (%I (I (Add pb! pc!))))))\n(let ((a!3 (+ (%I (I (Add pa! pc!))) a!1 (* (- 1) a!2))))\n  (= a!3 0)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Int))\n  (! (= x (%I (I x)))\n     :pattern ((I x))\n     :skolemid skolem_prelude_unbox_box_int\n     :qid prelude_unbox_box_int))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(Add pa! pc!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= (Add pa! pc!) (%I (I (Add pa! pc!))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(Add pb! pc!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= (Add pb! pc!) (%I (I (Add pb! pc!))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "len!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= len! (%I (I len!)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!seq.impl&%0.spec_index."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!seq.impl&%0.spec_index.)\n   (fuel_bool_default fuel%vstd!seq.impl&%0.spec_index.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!seq.axiom_seq_index_decreases."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!seq.axiom_seq_index_decreases.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_index_decreases.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!seq.axiom_seq_ext_equal."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!seq.axiom_seq_ext_equal.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_ext_equal.))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0000",
+        "input_quantifiers_found": 120,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 104,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "eb1e8bb5cd4e11a70afbcdade78139d4b8e28bef58521432b2170ff4a27af70a",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "d0ef91459a66eea36294a4956e822bb6c9a800887ffbe00dc33043bd7d37cf85",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "7fd9e9edab738de1ee627a63389510daa6330ca12ba90188d3f2c3c7bfb2719f",
+            "observed_exact_formula_events": 4,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "c878e8aa78dc7c6f748391cbbb6bd1bfb0de0e508f1eed4a381fa46d35549ca3",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "2cf8ba049fe00a86094a0d669e26c5a2a78b73bfb990b122bddba18f4c807a41",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "30d0ac5417ec66e04e3ff89a3f4f2c65128248cb77e78ebafe5e7618fdd75274",
+            "observed_exact_formula_events": 6,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 7,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 8,
+            "saved_instances_exposed_in_base": 3
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "0844a395062e9af012827d2e51f8b3f602e6ee32bd8171f8b09a59ed64a9796f",
+        "qid": "user_candidate__achievable_length_7",
+        "quantifier_smt": "(exists ((pa$ Poly) (pb$ Poly) (pc$ Poly))\n  (! (and (has_type pa$ INT)\n          (has_type pb$ INT)\n          (has_type pc$ INT)\n          (candidate!valid_selection.?\n            pa$\n            pb$\n            pc$\n            (:var 6)\n            (:var 5)\n            (:var 4)\n            (:var 3)))\n     :pattern ((candidate!valid_selection.?\n                 pa$\n                 pb$\n                 pc$\n                 (:var 6)\n                 (:var 5)\n                 (:var 4)\n                 (:var 3)))\n     :skolemid skolem_user_candidate__achievable_length_7\n     :qid user_candidate__achievable_length_7))",
+        "formula_omitted": false,
+        "kind": "exists",
+        "bound_variables": [
+          {
+            "name": "pa$",
+            "sort": "Poly"
+          },
+          {
+            "name": "pb$",
+            "sort": "Poly"
+          },
+          {
+            "name": "pc$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!valid_selection.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!valid_selection.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "563aa8e305c4592d622d4aa1492274cb5dba6e1d64536819e6520abad4e3356b",
+        "qid": "user_candidate__is_good_string_5",
+        "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (or (= (%I (vstd!seq.Seq.index.? $ CHAR (:var 1) i$)) 97)\n                    (= (%I (vstd!seq.Seq.index.? $ CHAR (:var 1) i$)) 98))))\n     (let ((a!2 (=> (and (<= 0 (%I i$))\n                         (< (%I i$) (vstd!seq.Seq.len.? $ CHAR (:var 1))))\n                    a!1)))\n       (=> (has_type i$ INT) a!2)))\n     :pattern ((vstd!seq.Seq.index.? $ CHAR (:var 1) i$))\n     :skolemid skolem_user_candidate__is_good_string_5\n     :qid user_candidate__is_good_string_5))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "i$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!seq.Seq.index.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!seq.Seq.index.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "5c87c4700c15dc77aa389349382d1431e21a5b0d4f0a8c9411c60be5a8d9c4cc",
+        "qid": "internal_candidate!is_good_string.?_definition",
+        "quantifier_smt": "(forall ((s! Poly))\n  (! (let ((a!1 (and (forall ((i$ Poly))\n                       (! (let ((a!1 (or (= (%I (vstd!seq.Seq.index.?\n                                                  $\n                                                  CHAR\n                                                  s!\n                                                  i$))\n                                            97)\n                                         (= (%I (vstd!seq.Seq.index.?\n                                                  $\n                                                  CHAR\n                                                  s!\n                                                  i$))\n                                            98))))\n                          (let ((a!2 (=> (and (<= 0 (%I i$))\n                                              (< (%I i$)\n                                                 (vstd!seq.Seq.len.? $ CHAR s!)))\n                                         a!1)))\n                            (=> (has_type i$ INT) a!2)))\n                          :pattern ((vstd!seq.Seq.index.? $ CHAR s! i$))\n                          :skolemid skolem_user_candidate__is_good_string_5\n                          :qid user_candidate__is_good_string_5))\n                     (forall ((i$ Poly))\n                       (! (let ((a!1 (and (<= 0 (%I i$))\n                                          (< (%I i$)\n                                             (Sub (vstd!seq.Seq.len.? $ CHAR s!)\n                                                  1))))\n                                (a!2 (vstd!seq.Seq.index.?\n                                       $\n                                       CHAR\n                                       s!\n                                       (I (Add (%I i$) 1)))))\n                          (let ((a!3 (=> a!1\n                                         (not (= (vstd!seq.Seq.index.?\n                                                   $\n                                                   CHAR\n                                                   s!\n                                                   i$)\n                                                 a!2)))))\n                            (=> (has_type i$ INT) a!3)))\n                          :pattern ((vstd!seq.Seq.index.? $ CHAR s! i$)\n                                    (vstd!seq.Seq.index.?\n                                      $\n                                      CHAR\n                                      s!\n                                      (I (Add (%I i$) 1))))\n                          :skolemid skolem_user_candidate__is_good_string_6\n                          :qid user_candidate__is_good_string_6)))))\n       (= (candidate!is_good_string.? s!) a!1))\n     :pattern ((candidate!is_good_string.? s!))\n     :skolemid skolem_internal_candidate!is_good_string.?_definition\n     :qid internal_candidate!is_good_string.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "s!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!is_good_string.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!is_good_string.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "b0489c1fd57e70946a32f45bc970b3520f6e2fb34f56b0cd48649715df79400a",
+        "qid": "user_candidate__is_good_string_6",
+        "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (and (<= 0 (%I i$))\n                     (< (%I i$) (Sub (vstd!seq.Seq.len.? $ CHAR (:var 1)) 1))))\n           (a!2 (vstd!seq.Seq.index.? $ CHAR (:var 1) (I (Add (%I i$) 1)))))\n     (let ((a!3 (=> a!1 (not (= (vstd!seq.Seq.index.? $ CHAR (:var 1) i$) a!2)))))\n       (=> (has_type i$ INT) a!3)))\n     :pattern ((vstd!seq.Seq.index.? $ CHAR (:var 1) i$)\n               (vstd!seq.Seq.index.? $ CHAR (:var 1) (I (Add (%I i$) 1))))\n     :skolemid skolem_user_candidate__is_good_string_6\n     :qid user_candidate__is_good_string_6))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "i$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!seq.Seq.index.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!seq.Seq.index.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "05b3755b791e872ddb52a9fa38422584aecabf2e6a096772a7dccfc11e22b610",
+        "qid": "internal_req__candidate!achievable_witness._definition",
+        "quantifier_smt": "(forall ((len! Int) (a! Int) (b! Int) (c! Int) (pa! Int) (pb! Int) (pc! Int))\n  (! (let ((a!1 (=> %%global_location_label%%4\n                    (candidate!good_string_with_counts.?\n                      (I (Add pa! pc!))\n                      (I (Add pb! pc!)))))\n           (a!2 (=> %%global_location_label%%5\n                    (= (Add (Add pa! pb!) (Mul 2 pc!)) len!))))\n     (let ((a!3 (and (=> %%global_location_label%%2\n                         (and (>= a! 0) (>= b! 0) (>= c! 0)))\n                     (=> %%global_location_label%%3\n                         (and (<= 0 pa!)\n                              (<= pa! a!)\n                              (<= 0 pb!)\n                              (<= pb! b!)\n                              (<= 0 pc!)\n                              (<= pc! c!)))\n                     a!1\n                     a!2)))\n       (= (req%candidate!achievable_witness. len! a! b! c! pa! pb! pc!) a!3)))\n     :pattern ((req%candidate!achievable_witness. len! a! b! c! pa! pb! pc!))\n     :skolemid skolem_internal_req__candidate!achievable_witness._definition\n     :qid internal_req__candidate!achievable_witness._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "len!",
+            "sort": "Int"
+          },
+          {
+            "name": "a!",
+            "sort": "Int"
+          },
+          {
+            "name": "b!",
+            "sort": "Int"
+          },
+          {
+            "name": "c!",
+            "sort": "Int"
+          },
+          {
+            "name": "pa!",
+            "sort": "Int"
+          },
+          {
+            "name": "pb!",
+            "sort": "Int"
+          },
+          {
+            "name": "pc!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!achievable_witness."
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!achievable_witness.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "a06b8f143bdc7617cb9ebbc1d39efd15c9dbcc17585d9670fa11086290617e7f",
+        "qid": "internal_candidate!valid_selection.?_definition",
+        "quantifier_smt": "(forall ((pa! Poly)\n         (pb! Poly)\n         (pc! Poly)\n         (len! Poly)\n         (a! Poly)\n         (b! Poly)\n         (c! Poly))\n  (! (let ((a!1 (candidate!good_string_with_counts.?\n                  (I (Add (%I pa!) (%I pc!)))\n                  (I (Add (%I pb!) (%I pc!)))))\n           (a!2 (= (Add (Add (%I pa!) (%I pb!)) (Mul 2 (%I pc!))) (%I len!))))\n       (= (candidate!valid_selection.? pa! pb! pc! len! a! b! c!)\n          (and (<= 0 (%I pa!))\n               (<= (%I pa!) (%I a!))\n               (<= 0 (%I pb!))\n               (<= (%I pb!) (%I b!))\n               (<= 0 (%I pc!))\n               (<= (%I pc!) (%I c!))\n               a!1\n               a!2)))\n     :pattern ((candidate!valid_selection.? pa! pb! pc! len! a! b! c!))\n     :skolemid skolem_internal_candidate!valid_selection.?_definition\n     :qid internal_candidate!valid_selection.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "pa!",
+            "sort": "Poly"
+          },
+          {
+            "name": "pb!",
+            "sort": "Poly"
+          },
+          {
+            "name": "pc!",
+            "sort": "Poly"
+          },
+          {
+            "name": "len!",
+            "sort": "Poly"
+          },
+          {
+            "name": "a!",
+            "sort": "Poly"
+          },
+          {
+            "name": "b!",
+            "sort": "Poly"
+          },
+          {
+            "name": "c!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!valid_selection.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!valid_selection.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "d190edf218dd6ca732eb3c282d8877401dfb295c4674d5e6ec8efbc28fbd5207",
+        "qid": "internal_ens__candidate!achievable_witness._definition",
+        "quantifier_smt": "(forall ((len! Int) (a! Int) (b! Int) (c! Int) (pa! Int) (pb! Int) (pc! Int))\n  (! (= (ens%candidate!achievable_witness. len! a! b! c! pa! pb! pc!)\n        (candidate!achievable_length.? (I len!) (I a!) (I b!) (I c!)))\n     :pattern ((ens%candidate!achievable_witness. len! a! b! c! pa! pb! pc!))\n     :skolemid skolem_internal_ens__candidate!achievable_witness._definition\n     :qid internal_ens__candidate!achievable_witness._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "len!",
+            "sort": "Int"
+          },
+          {
+            "name": "a!",
+            "sort": "Int"
+          },
+          {
+            "name": "b!",
+            "sort": "Int"
+          },
+          {
+            "name": "c!",
+            "sort": "Int"
+          },
+          {
+            "name": "pa!",
+            "sort": "Int"
+          },
+          {
+            "name": "pb!",
+            "sort": "Int"
+          },
+          {
+            "name": "pc!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!achievable_witness."
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!achievable_witness.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "45bfd729e8a485a6e0e4670221c4dd876bf4c7d6af8d4c7c1bafa17f0503ad08",
+        "qid": "prelude_rsub",
+        "quantifier_smt": "(forall ((x Real) (y Real))\n  (! (= (RSub x y) (- x y))\n     :pattern ((RSub x y))\n     :skolemid skolem_prelude_rsub\n     :qid prelude_rsub))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Real"
+          },
+          {
+            "name": "y",
+            "sort": "Real"
+          }
+        ],
+        "pattern_root_symbols": [
+          "RSub"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "RSub",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "4a0b6e3fab95debbf39c649f0af6b5ac36b32c5076dde371e663488d1ff5306b",
+        "qid": "prelude_eucdiv",
+        "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (EucDiv x y) (div x y))\n     :pattern ((EucDiv x y))\n     :skolemid skolem_prelude_eucdiv\n     :qid prelude_eucdiv))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          },
+          {
+            "name": "y",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "EucDiv"
+        ],
+        "weight": 1,
+        "query_id": "query-0000",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "EucDiv",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 16,
+      "selected": 9,
+      "ambiguous_or_missing_qid": 8,
+      "budget_omissions": 0,
+      "limit_omissions": 7,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 11519,
+  "provenance": {
+    "donor_id": "V-139",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "ea64af72e592a63d80afd7c4f71d8d95a501d5e3472b1be02d4adcdb744cc790"
+  }
+}

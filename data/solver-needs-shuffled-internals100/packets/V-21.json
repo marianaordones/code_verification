@@ -1,0 +1,1324 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 2,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0004",
+        "query_sha256": "afd5ff4ba24b8c2e19c75865ed405ee98db2317a57242df16fafd60f92946045",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete (theory arithmetic))",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 46,
+          "conflicts": 22,
+          "decisions": 34,
+          "propagations": 295,
+          "arith conflicts": 12,
+          "rlimit count": 38106,
+          "time": 0.111
+        },
+        "observed_instances": 46,
+        "saved_instances": 27,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly))\n  (! (let ((a!1 (<= (+ (%I b!) (* (- 1) (%I a!))) 0)))\n       (= (candidate!floor_distance.? a! b!)\n          (ite a!1 (Sub (%I a!) (%I b!)) (Sub (%I b!) (%I a!)))))\n     :pattern ((candidate!floor_distance.? a! b!))\n     :skolemid skolem_internal_candidate!floor_distance.?_definition\n     :qid internal_candidate!floor_distance.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I x!)",
+                  "(I y!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly))\n             (! (let ((a!1 (<= (+ (%I b!) (* (- 1) (%I a!))) 0)))\n                  (= (candidate!floor_distance.? a! b!)\n                     (ite a!1 (Sub (%I a!) (%I b!)) (Sub (%I b!) (%I a!)))))\n                :pattern ((candidate!floor_distance.? a! b!))\n                :skolemid skolem_internal_candidate!floor_distance.?_definition\n                :qid internal_candidate!floor_distance.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I y!)) (* (- 1) (%I (I x!))))))\n(let ((a!2 (ite (<= a!1 0)\n                (Sub (%I (I x!)) (%I (I y!)))\n                (Sub (%I (I y!)) (%I (I x!))))))\n  (= (candidate!floor_distance.? (I x!) (I y!)) a!2)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I z!)",
+                  "(I x!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly))\n             (! (let ((a!1 (<= (+ (%I b!) (* (- 1) (%I a!))) 0)))\n                  (= (candidate!floor_distance.? a! b!)\n                     (ite a!1 (Sub (%I a!) (%I b!)) (Sub (%I b!) (%I a!)))))\n                :pattern ((candidate!floor_distance.? a! b!))\n                :skolemid skolem_internal_candidate!floor_distance.?_definition\n                :qid internal_candidate!floor_distance.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I x!)) (* (- 1) (%I (I z!))))))\n(let ((a!2 (ite (<= a!1 0)\n                (Sub (%I (I z!)) (%I (I x!)))\n                (Sub (%I (I x!)) (%I (I z!))))))\n  (= (candidate!floor_distance.? (I z!) (I x!)) a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "x!",
+                  "y!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ x! (* (- 1) y!) (* (- 1) (Sub x! y!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "x!",
+                  "z!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ x! (* (- 1) z!) (* (- 1) (Sub x! z!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "z!",
+                  "x!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ x! (* (- 1) z!) (Sub z! x!)) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul\n     :qid prelude_mul))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "t1!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (Mul t1! tmp%1) (* (- 1) t1! tmp%1)) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "t2!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (Mul t2! tmp%1) (* (- 1) t2! tmp%1)) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "t1!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= t1! 0))",
+                  "(not (>= tmp%1 0))",
+                  "(>= (Mul t1! tmp%1) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "t2!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= t2! 0))",
+                  "(not (>= tmp%1 0))",
+                  "(>= (Mul t2! tmp%1) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((bits Int) (i Int))\n  (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n           (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n       (not (= (or (not a!1) a!2) (iInv bits i))))\n     :pattern ((iInv bits i))\n     :skolemid skolem_prelude_i_inv\n     :qid prelude_i_inv))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "x!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) x!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) x!)) 0))))\n  (not (= a!2 (iInv 64 x!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "y!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) y!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) y!)) 0))))\n  (not (= a!2 (iInv 64 y!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "z!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) z!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) z!)) 0))))\n  (not (= a!2 (iInv 64 z!)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((bits Int) (i Int))\n  (! (let ((a!1 (<= (+ (iLo bits) (* (- 1) (iClip bits i))) 0))\n           (a!2 (>= (+ (iClip bits i) (* (- 1) (iHi bits))) 0))\n           (a!3 (>= (+ i (* (- 1) (iLo bits))) 0))\n           (a!4 (>= (+ i (* (- 1) (iHi bits))) 0)))\n     (let ((a!5 (not (or (not a!3) a!4 (= i (iClip bits i))))))\n       (not (or (not a!1) a!2 a!5))))\n     :pattern ((iClip bits i))\n     :skolemid skolem_prelude_i_clip\n     :qid prelude_i_clip))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "(Sub x! y!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (<= (+ (iLo bits) (* (- 1) (iClip bits i))) 0))\n                      (a!2 (>= (+ (iClip bits i) (* (- 1) (iHi bits))) 0))\n                      (a!3 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!4 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                (let ((a!5 (not (or (not a!3) a!4 (= i (iClip bits i))))))\n                  (not (or (not a!1) a!2 a!5))))\n                :pattern ((iClip bits i))\n                :skolemid skolem_prelude_i_clip\n                :qid prelude_i_clip))))\n  (not a!1))",
+                  "(let ((a!1 (+ (iLo 64) (* (- 1) (iClip 64 (Sub x! y!)))))\n      (a!2 (+ (iHi 64) (* (- 1) (iClip 64 (Sub x! y!)))))\n      (a!3 (<= (+ (iLo 64) (* (- 1) (Sub x! y!))) 0))\n      (a!4 (<= (+ (iHi 64) (* (- 1) (Sub x! y!))) 0)))\n(let ((a!5 (or (not a!3) a!4 (= (Sub x! y!) (iClip 64 (Sub x! y!))))))\n  (not (or (not (<= a!1 0)) (<= a!2 0) (not a!5)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "(Sub (%I (I x!)) (%I (I z!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (<= (+ (iLo bits) (* (- 1) (iClip bits i))) 0))\n                      (a!2 (>= (+ (iClip bits i) (* (- 1) (iHi bits))) 0))\n                      (a!3 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!4 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                (let ((a!5 (not (or (not a!3) a!4 (= i (iClip bits i))))))\n                  (not (or (not a!1) a!2 a!5))))\n                :pattern ((iClip bits i))\n                :skolemid skolem_prelude_i_clip\n                :qid prelude_i_clip))))\n  (not a!1))",
+                  "(let ((a!1 (iClip 64 (Sub (%I (I x!)) (%I (I z!)))))\n      (a!3 (* (- 1) (Sub (%I (I x!)) (%I (I z!))))))\n(let ((a!2 (not (<= (+ (iLo 64) (* (- 1) a!1)) 0)))\n      (a!4 (not (<= (+ (iLo 64) a!3) 0)))\n      (a!5 (= (Sub (%I (I x!)) (%I (I z!))) a!1)))\n(let ((a!6 (or a!4 (<= (+ (iHi 64) a!3) 0) a!5)))\n(let ((a!7 (or a!2 (<= (+ (iHi 64) (* (- 1) a!1)) 0) (not a!6))))\n  (not a!7)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "(Mul t1! dxy@)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (<= (+ (iLo bits) (* (- 1) (iClip bits i))) 0))\n                      (a!2 (>= (+ (iClip bits i) (* (- 1) (iHi bits))) 0))\n                      (a!3 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!4 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                (let ((a!5 (not (or (not a!3) a!4 (= i (iClip bits i))))))\n                  (not (or (not a!1) a!2 a!5))))\n                :pattern ((iClip bits i))\n                :skolemid skolem_prelude_i_clip\n                :qid prelude_i_clip))))\n  (not a!1))",
+                  "(let ((a!1 (+ (iLo 64) (* (- 1) (iClip 64 (Mul t1! dxy@)))))\n      (a!2 (+ (iHi 64) (* (- 1) (iClip 64 (Mul t1! dxy@)))))\n      (a!3 (<= (+ (iLo 64) (* (- 1) (Mul t1! dxy@))) 0))\n      (a!4 (<= (+ (iHi 64) (* (- 1) (Mul t1! dxy@))) 0)))\n(let ((a!5 (or (not a!3) a!4 (= (Mul t1! dxy@) (iClip 64 (Mul t1! dxy@))))))\n  (not (or (not (<= a!1 0)) (<= a!2 0) (not a!5)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!floor_distance."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!floor_distance.)\n   (fuel_bool_default fuel%candidate!floor_distance.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!stairs_time."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!stairs_time.)\n   (fuel_bool_default fuel%candidate!stairs_time.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!elevator_approach_time."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!elevator_approach_time.)\n   (fuel_bool_default fuel%candidate!elevator_approach_time.))"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "query-0005",
+        "query_sha256": "ac5858a3a3bb6e62fcb004f5b3845c06e3b939b31c118dda5e91d173b1f621da",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete (theory arithmetic))",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 59,
+          "conflicts": 26,
+          "decisions": 38,
+          "propagations": 355,
+          "arith conflicts": 13,
+          "rlimit count": 39247,
+          "time": 0.119
+        },
+        "observed_instances": 59,
+        "saved_instances": 33,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((a! Poly) (b! Poly))\n  (! (let ((a!1 (<= (+ (%I b!) (* (- 1) (%I a!))) 0)))\n       (= (candidate!floor_distance.? a! b!)\n          (ite a!1 (Sub (%I a!) (%I b!)) (Sub (%I b!) (%I a!)))))\n     :pattern ((candidate!floor_distance.? a! b!))\n     :skolemid skolem_internal_candidate!floor_distance.?_definition\n     :qid internal_candidate!floor_distance.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I x!)",
+                  "(I y!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly))\n             (! (let ((a!1 (<= (+ (%I b!) (* (- 1) (%I a!))) 0)))\n                  (= (candidate!floor_distance.? a! b!)\n                     (ite a!1 (Sub (%I a!) (%I b!)) (Sub (%I b!) (%I a!)))))\n                :pattern ((candidate!floor_distance.? a! b!))\n                :skolemid skolem_internal_candidate!floor_distance.?_definition\n                :qid internal_candidate!floor_distance.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I y!)) (* (- 1) (%I (I x!))))))\n(let ((a!2 (ite (<= a!1 0)\n                (Sub (%I (I x!)) (%I (I y!)))\n                (Sub (%I (I y!)) (%I (I x!))))))\n  (= (candidate!floor_distance.? (I x!) (I y!)) a!2)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I z!)",
+                  "(I x!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((a! Poly) (b! Poly))\n             (! (let ((a!1 (<= (+ (%I b!) (* (- 1) (%I a!))) 0)))\n                  (= (candidate!floor_distance.? a! b!)\n                     (ite a!1 (Sub (%I a!) (%I b!)) (Sub (%I b!) (%I a!)))))\n                :pattern ((candidate!floor_distance.? a! b!))\n                :skolemid skolem_internal_candidate!floor_distance.?_definition\n                :qid internal_candidate!floor_distance.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I (I x!)) (* (- 1) (%I (I z!))))))\n(let ((a!2 (ite (<= a!1 0)\n                (Sub (%I (I z!)) (%I (I x!)))\n                (Sub (%I (I x!)) (%I (I z!))))))\n  (= (candidate!floor_distance.? (I z!) (I x!)) a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "x!",
+                  "y!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ x! (* (- 1) y!) (* (- 1) (Sub x! y!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "x!",
+                  "z!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ x! (* (- 1) z!) (* (- 1) (Sub x! z!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "z!",
+                  "x!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ x! (* (- 1) z!) (Sub z! x!)) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul\n     :qid prelude_mul))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "t1!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (Mul t1! tmp%1) (* (- 1) t1! tmp%1)) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "t2!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (Mul t2! tmp%1) (* (- 1) t2! tmp%1)) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "t2!",
+                  "(iClip 64 (Sub x! z!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(let ((a!1 (+ (Mul t2! (iClip 64 (Sub x! z!)))\n              (* (- 1) t2! (iClip 64 (Sub x! z!))))))\n  (= a!1 0))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "t1!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= t1! 0))",
+                  "(not (>= tmp%1 0))",
+                  "(>= (Mul t1! tmp%1) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "t2!",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= t2! 0))",
+                  "(not (>= tmp%1 0))",
+                  "(>= (Mul t2! tmp%1) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "t2!",
+                  "(iClip 64 (Sub x! z!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= t2! 0))",
+                  "(not (>= (iClip 64 (Sub x! z!)) 0))",
+                  "(>= (Mul t2! (iClip 64 (Sub x! z!))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!floor_distance."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!floor_distance.)\n   (fuel_bool_default fuel%candidate!floor_distance.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!stairs_time."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!stairs_time.)\n   (fuel_bool_default fuel%candidate!stairs_time.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%candidate!elevator_approach_time."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%candidate!elevator_approach_time.)\n   (fuel_bool_default fuel%candidate!elevator_approach_time.))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0004",
+        "input_quantifiers_found": 93,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 77,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "c0ed283c99b79c770b504e4380c0c8fc4912b07c37e4279c252372bdd331085f",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 10,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "c878e8aa78dc7c6f748391cbbb6bd1bfb0de0e508f1eed4a381fa46d35549ca3",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "2cf8ba049fe00a86094a0d669e26c5a2a78b73bfb990b122bddba18f4c807a41",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "d1aa2de1dc37d6d101b88071d63689ce1ef66a8beb0fc435cf6c065eb058598f",
+            "observed_exact_formula_events": 15,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "c20d04c84eb2dc4978be5b8d16a6ee1c2cc8ca107801ff2eacb1d168d1336a56",
+            "observed_exact_formula_events": 5,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 7,
+            "saved_instances_exposed_in_base": 3
+          }
+        ]
+      },
+      {
+        "id": "query-0005",
+        "input_quantifiers_found": 93,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 77,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "c0ed283c99b79c770b504e4380c0c8fc4912b07c37e4279c252372bdd331085f",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 10,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "c878e8aa78dc7c6f748391cbbb6bd1bfb0de0e508f1eed4a381fa46d35549ca3",
+            "observed_exact_formula_events": 4,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "2cf8ba049fe00a86094a0d669e26c5a2a78b73bfb990b122bddba18f4c807a41",
+            "observed_exact_formula_events": 4,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 7,
+            "saved_instances_exposed_in_base": 3
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "29639031ece425f91f4d2a00e7fea074e52afa21d0af93e659845cf37f7ee241",
+        "qid": "internal_candidate!should_use_elevator.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (z! Poly) (t1! Poly) (t2! Poly) (t3! Poly))\n  (! (= (candidate!should_use_elevator.? x! y! z! t1! t2! t3!)\n        (>= (candidate!stairs_time.? x! y! t1!)\n            (candidate!elevator_total_time.? x! y! z! t2! t3!)))\n     :pattern ((candidate!should_use_elevator.? x! y! z! t1! t2! t3!))\n     :skolemid skolem_internal_candidate!should_use_elevator.?_definition\n     :qid internal_candidate!should_use_elevator.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "z!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t1!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t3!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!should_use_elevator.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!should_use_elevator.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!should_use_elevator.? (I x!) (I y!) (I z!) (I t1!) (I t2!) (I t3!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "48b1c7cee9cc2ca8356f972462c8cebf7e2517cf2b5ac54632f02b06be9d61a8",
+        "qid": "internal_candidate!door_ops_time.?_definition",
+        "quantifier_smt": "(forall ((t3! Poly))\n  (! (= (candidate!door_ops_time.? t3!) (Mul 3 (%I t3!)))\n     :pattern ((candidate!door_ops_time.? t3!))\n     :skolemid skolem_internal_candidate!door_ops_time.?_definition\n     :qid internal_candidate!door_ops_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "t3!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!door_ops_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!door_ops_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!door_ops_time.? (I t3!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "49b12876164b39fdb88704117b70f5974c1cbb9fa61d0c7342febccc098b90e8",
+        "qid": "internal_candidate!stairs_time.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (t1! Poly))\n  (! (= (candidate!stairs_time.? x! y! t1!)\n        (Mul (%I t1!) (candidate!floor_distance.? x! y!)))\n     :pattern ((candidate!stairs_time.? x! y! t1!))\n     :skolemid skolem_internal_candidate!stairs_time.?_definition\n     :qid internal_candidate!stairs_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t1!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!stairs_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!stairs_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!stairs_time.? (I x!) (I y!) (I t1!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "5fe213cd7e955b0170ae84995fe009a329695b9224791ff302aed99c78644b33",
+        "qid": "internal_candidate!elevator_total_time.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (z! Poly) (t2! Poly) (t3! Poly))\n  (! (= (candidate!elevator_total_time.? x! y! z! t2! t3!)\n        (Add (Add (candidate!elevator_approach_time.? z! x! t2!)\n                  (candidate!elevator_ride_time.? x! y! t2!))\n             (candidate!door_ops_time.? t3!)))\n     :pattern ((candidate!elevator_total_time.? x! y! z! t2! t3!))\n     :skolemid skolem_internal_candidate!elevator_total_time.?_definition\n     :qid internal_candidate!elevator_total_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "z!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t3!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!elevator_total_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!elevator_total_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!elevator_total_time.? (I x!) (I y!) (I z!) (I t2!) (I t3!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "8dbd4211eaec760d0dbdbe007aef756bbc1822b123029b8d88cb4472b6d4307d",
+        "qid": "internal_req__candidate!elevator_or_stairs._definition",
+        "quantifier_smt": "(forall ((x! Int) (y! Int) (z! Int) (t1! Int) (t2! Int) (t3! Int))\n  (! (let ((a!1 (and (=> %%global_location_label%%0\n                         (and (>= x! 1) (>= y! 1) (>= z! 1)))\n                     (=> %%global_location_label%%1 (not (= x! y!)))\n                     (=> %%global_location_label%%2\n                         (and (>= t1! 1) (>= t2! 1) (>= t3! 1)))\n                     (=> %%global_location_label%%3\n                         (and (<= x! 1000000) (<= y! 1000000) (<= z! 1000000)))\n                     (=> %%global_location_label%%4\n                         (and (<= t1! 1000000)\n                              (<= t2! 1000000)\n                              (<= t3! 1000000))))))\n       (= (req%candidate!elevator_or_stairs. x! y! z! t1! t2! t3!) a!1))\n     :pattern ((req%candidate!elevator_or_stairs. x! y! z! t1! t2! t3!))\n     :skolemid skolem_internal_req__candidate!elevator_or_stairs._definition\n     :qid internal_req__candidate!elevator_or_stairs._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Int"
+          },
+          {
+            "name": "y!",
+            "sort": "Int"
+          },
+          {
+            "name": "z!",
+            "sort": "Int"
+          },
+          {
+            "name": "t1!",
+            "sort": "Int"
+          },
+          {
+            "name": "t2!",
+            "sort": "Int"
+          },
+          {
+            "name": "t3!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!elevator_or_stairs."
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!elevator_or_stairs.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "a3e2ea32d4954bfb0a94847022d0d5da9388eec627d978b46e5d226c9d994298",
+        "qid": "internal_ens__candidate!elevator_or_stairs._definition",
+        "quantifier_smt": "(forall ((x! Int)\n         (y! Int)\n         (z! Int)\n         (t1! Int)\n         (t2! Int)\n         (t3! Int)\n         (result! Bool))\n  (! (= (ens%candidate!elevator_or_stairs. x! y! z! t1! t2! t3! result!)\n        (= result!\n           (candidate!should_use_elevator.?\n             (I x!)\n             (I y!)\n             (I z!)\n             (I t1!)\n             (I t2!)\n             (I t3!))))\n     :pattern ((ens%candidate!elevator_or_stairs. x! y! z! t1! t2! t3! result!))\n     :skolemid skolem_internal_ens__candidate!elevator_or_stairs._definition\n     :qid internal_ens__candidate!elevator_or_stairs._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Int"
+          },
+          {
+            "name": "y!",
+            "sort": "Int"
+          },
+          {
+            "name": "z!",
+            "sort": "Int"
+          },
+          {
+            "name": "t1!",
+            "sort": "Int"
+          },
+          {
+            "name": "t2!",
+            "sort": "Int"
+          },
+          {
+            "name": "t3!",
+            "sort": "Int"
+          },
+          {
+            "name": "result!",
+            "sort": "Bool"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!elevator_or_stairs."
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!elevator_or_stairs.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "de25f483b3c29afc7aafb72529cb37c9dffdd74d50d4fbd9a2ff1d436796677d",
+        "qid": "internal_candidate!elevator_approach_time.?_definition",
+        "quantifier_smt": "(forall ((z! Poly) (x! Poly) (t2! Poly))\n  (! (= (candidate!elevator_approach_time.? z! x! t2!)\n        (Mul (%I t2!) (candidate!floor_distance.? z! x!)))\n     :pattern ((candidate!elevator_approach_time.? z! x! t2!))\n     :skolemid skolem_internal_candidate!elevator_approach_time.?_definition\n     :qid internal_candidate!elevator_approach_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "z!",
+            "sort": "Poly"
+          },
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!elevator_approach_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!elevator_approach_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!elevator_approach_time.? (I z!) (I x!) (I t2!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "fc90794eaac9d46827515beb220b35f0f878fc37818614e2b1059f211a9965e0",
+        "qid": "internal_candidate!elevator_ride_time.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (t2! Poly))\n  (! (= (candidate!elevator_ride_time.? x! y! t2!)\n        (Mul (%I t2!) (candidate!floor_distance.? x! y!)))\n     :pattern ((candidate!elevator_ride_time.? x! y! t2!))\n     :skolemid skolem_internal_candidate!elevator_ride_time.?_definition\n     :qid internal_candidate!elevator_ride_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!elevator_ride_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!elevator_ride_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!elevator_ride_time.? (I x!) (I y!) (I t2!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "29639031ece425f91f4d2a00e7fea074e52afa21d0af93e659845cf37f7ee241",
+        "qid": "internal_candidate!should_use_elevator.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (z! Poly) (t1! Poly) (t2! Poly) (t3! Poly))\n  (! (= (candidate!should_use_elevator.? x! y! z! t1! t2! t3!)\n        (>= (candidate!stairs_time.? x! y! t1!)\n            (candidate!elevator_total_time.? x! y! z! t2! t3!)))\n     :pattern ((candidate!should_use_elevator.? x! y! z! t1! t2! t3!))\n     :skolemid skolem_internal_candidate!should_use_elevator.?_definition\n     :qid internal_candidate!should_use_elevator.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "z!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t1!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t3!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!should_use_elevator.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!should_use_elevator.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!should_use_elevator.? (I x!) (I y!) (I z!) (I t1!) (I t2!) (I t3!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "48b1c7cee9cc2ca8356f972462c8cebf7e2517cf2b5ac54632f02b06be9d61a8",
+        "qid": "internal_candidate!door_ops_time.?_definition",
+        "quantifier_smt": "(forall ((t3! Poly))\n  (! (= (candidate!door_ops_time.? t3!) (Mul 3 (%I t3!)))\n     :pattern ((candidate!door_ops_time.? t3!))\n     :skolemid skolem_internal_candidate!door_ops_time.?_definition\n     :qid internal_candidate!door_ops_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "t3!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!door_ops_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!door_ops_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!door_ops_time.? (I t3!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "49b12876164b39fdb88704117b70f5974c1cbb9fa61d0c7342febccc098b90e8",
+        "qid": "internal_candidate!stairs_time.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (t1! Poly))\n  (! (= (candidate!stairs_time.? x! y! t1!)\n        (Mul (%I t1!) (candidate!floor_distance.? x! y!)))\n     :pattern ((candidate!stairs_time.? x! y! t1!))\n     :skolemid skolem_internal_candidate!stairs_time.?_definition\n     :qid internal_candidate!stairs_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t1!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!stairs_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!stairs_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!stairs_time.? (I x!) (I y!) (I t1!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "5fe213cd7e955b0170ae84995fe009a329695b9224791ff302aed99c78644b33",
+        "qid": "internal_candidate!elevator_total_time.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (z! Poly) (t2! Poly) (t3! Poly))\n  (! (= (candidate!elevator_total_time.? x! y! z! t2! t3!)\n        (Add (Add (candidate!elevator_approach_time.? z! x! t2!)\n                  (candidate!elevator_ride_time.? x! y! t2!))\n             (candidate!door_ops_time.? t3!)))\n     :pattern ((candidate!elevator_total_time.? x! y! z! t2! t3!))\n     :skolemid skolem_internal_candidate!elevator_total_time.?_definition\n     :qid internal_candidate!elevator_total_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "z!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t3!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!elevator_total_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!elevator_total_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!elevator_total_time.? (I x!) (I y!) (I z!) (I t2!) (I t3!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "8dbd4211eaec760d0dbdbe007aef756bbc1822b123029b8d88cb4472b6d4307d",
+        "qid": "internal_req__candidate!elevator_or_stairs._definition",
+        "quantifier_smt": "(forall ((x! Int) (y! Int) (z! Int) (t1! Int) (t2! Int) (t3! Int))\n  (! (let ((a!1 (and (=> %%global_location_label%%0\n                         (and (>= x! 1) (>= y! 1) (>= z! 1)))\n                     (=> %%global_location_label%%1 (not (= x! y!)))\n                     (=> %%global_location_label%%2\n                         (and (>= t1! 1) (>= t2! 1) (>= t3! 1)))\n                     (=> %%global_location_label%%3\n                         (and (<= x! 1000000) (<= y! 1000000) (<= z! 1000000)))\n                     (=> %%global_location_label%%4\n                         (and (<= t1! 1000000)\n                              (<= t2! 1000000)\n                              (<= t3! 1000000))))))\n       (= (req%candidate!elevator_or_stairs. x! y! z! t1! t2! t3!) a!1))\n     :pattern ((req%candidate!elevator_or_stairs. x! y! z! t1! t2! t3!))\n     :skolemid skolem_internal_req__candidate!elevator_or_stairs._definition\n     :qid internal_req__candidate!elevator_or_stairs._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Int"
+          },
+          {
+            "name": "y!",
+            "sort": "Int"
+          },
+          {
+            "name": "z!",
+            "sort": "Int"
+          },
+          {
+            "name": "t1!",
+            "sort": "Int"
+          },
+          {
+            "name": "t2!",
+            "sort": "Int"
+          },
+          {
+            "name": "t3!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!elevator_or_stairs."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!elevator_or_stairs.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "a3e2ea32d4954bfb0a94847022d0d5da9388eec627d978b46e5d226c9d994298",
+        "qid": "internal_ens__candidate!elevator_or_stairs._definition",
+        "quantifier_smt": "(forall ((x! Int)\n         (y! Int)\n         (z! Int)\n         (t1! Int)\n         (t2! Int)\n         (t3! Int)\n         (result! Bool))\n  (! (= (ens%candidate!elevator_or_stairs. x! y! z! t1! t2! t3! result!)\n        (= result!\n           (candidate!should_use_elevator.?\n             (I x!)\n             (I y!)\n             (I z!)\n             (I t1!)\n             (I t2!)\n             (I t3!))))\n     :pattern ((ens%candidate!elevator_or_stairs. x! y! z! t1! t2! t3! result!))\n     :skolemid skolem_internal_ens__candidate!elevator_or_stairs._definition\n     :qid internal_ens__candidate!elevator_or_stairs._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Int"
+          },
+          {
+            "name": "y!",
+            "sort": "Int"
+          },
+          {
+            "name": "z!",
+            "sort": "Int"
+          },
+          {
+            "name": "t1!",
+            "sort": "Int"
+          },
+          {
+            "name": "t2!",
+            "sort": "Int"
+          },
+          {
+            "name": "t3!",
+            "sort": "Int"
+          },
+          {
+            "name": "result!",
+            "sort": "Bool"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!elevator_or_stairs."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!elevator_or_stairs.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "de25f483b3c29afc7aafb72529cb37c9dffdd74d50d4fbd9a2ff1d436796677d",
+        "qid": "internal_candidate!elevator_approach_time.?_definition",
+        "quantifier_smt": "(forall ((z! Poly) (x! Poly) (t2! Poly))\n  (! (= (candidate!elevator_approach_time.? z! x! t2!)\n        (Mul (%I t2!) (candidate!floor_distance.? z! x!)))\n     :pattern ((candidate!elevator_approach_time.? z! x! t2!))\n     :skolemid skolem_internal_candidate!elevator_approach_time.?_definition\n     :qid internal_candidate!elevator_approach_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "z!",
+            "sort": "Poly"
+          },
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!elevator_approach_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!elevator_approach_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!elevator_approach_time.? (I z!) (I x!) (I t2!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "fc90794eaac9d46827515beb220b35f0f878fc37818614e2b1059f211a9965e0",
+        "qid": "internal_candidate!elevator_ride_time.?_definition",
+        "quantifier_smt": "(forall ((x! Poly) (y! Poly) (t2! Poly))\n  (! (= (candidate!elevator_ride_time.? x! y! t2!)\n        (Mul (%I t2!) (candidate!floor_distance.? x! y!)))\n     :pattern ((candidate!elevator_ride_time.? x! y! t2!))\n     :skolemid skolem_internal_candidate!elevator_ride_time.?_definition\n     :qid internal_candidate!elevator_ride_time.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          },
+          {
+            "name": "y!",
+            "sort": "Poly"
+          },
+          {
+            "name": "t2!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!elevator_ride_time.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!elevator_ride_time.?",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(candidate!elevator_ride_time.? (I x!) (I y!) (I t2!))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "45bfd729e8a485a6e0e4670221c4dd876bf4c7d6af8d4c7c1bafa17f0503ad08",
+        "qid": "prelude_rsub",
+        "quantifier_smt": "(forall ((x Real) (y Real))\n  (! (= (RSub x y) (- x y))\n     :pattern ((RSub x y))\n     :skolemid skolem_prelude_rsub\n     :qid prelude_rsub))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Real"
+          },
+          {
+            "name": "y",
+            "sort": "Real"
+          }
+        ],
+        "pattern_root_symbols": [
+          "RSub"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "RSub",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "4a0b6e3fab95debbf39c649f0af6b5ac36b32c5076dde371e663488d1ff5306b",
+        "qid": "prelude_eucdiv",
+        "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (EucDiv x y) (div x y))\n     :pattern ((EucDiv x y))\n     :skolemid skolem_prelude_eucdiv\n     :qid prelude_eucdiv))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          },
+          {
+            "name": "y",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "EucDiv"
+        ],
+        "weight": 1,
+        "query_id": "query-0004",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "EucDiv",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 36,
+      "selected": 18,
+      "ambiguous_or_missing_qid": 16,
+      "budget_omissions": 0,
+      "limit_omissions": 18,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 18833,
+  "provenance": {
+    "donor_id": "V-21",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "6035dfafb83f6902160510da4b500561c1dbc469e86c371c4174c83a0c798473"
+  }
+}

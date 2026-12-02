@@ -1,0 +1,1015 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0005",
+        "query_sha256": "d74587f41cbfaf7717336399cceb5958eece2c6869f6dc68cfe26548c07d5740",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete quantifiers)",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 154,
+          "conflicts": 24,
+          "decisions": 44,
+          "propagations": 195,
+          "arith conflicts": 5,
+          "rlimit count": 46448,
+          "time": 0.357
+        },
+        "observed_instances": 154,
+        "saved_instances": 58,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((n! Poly) (m! Poly) (ti! Poly) (tj! Poly) (t! Poly))\n  (! (let ((a!1 (forall ((i$ Poly) (j$ Poly))\n                  (! (let ((a!1 (<= (+ (%I i$) (* (- 1) (%I n!))) 0))\n                           (a!2 (<= (+ (%I j$) (* (- 1) (%I m!))) 0)))\n                       (or (not (has_type i$ INT))\n                           (not (has_type j$ INT))\n                           (not (>= (%I i$) 1))\n                           (not a!1)\n                           (not (>= (%I j$) 1))\n                           (not a!2)\n                           (vstd!set.Set.contains.?\n                             (DST $)\n                             (TYPE%tuple%2. $ INT $ INT)\n                             (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                               (candidate!reachable_within.? n! m! ti! tj! t!))\n                             (Poly%tuple%2. (tuple%2./tuple%2 i$ j$)))))\n                     :pattern ((vstd!set.Set.contains.?\n                                 (DST $)\n                                 (TYPE%tuple%2. $ INT $ INT)\n                                 (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                                   (candidate!reachable_within.?\n                                     n!\n                                     m!\n                                     ti!\n                                     tj!\n                                     t!))\n                                 (Poly%tuple%2. (tuple%2./tuple%2 i$ j$))))\n                     :skolemid skolem_user_candidate__all_reach_within_7\n                     :qid user_candidate__all_reach_within_7)))\n           (a!3 (not (>= (%I (i$!skolem_user_candidate__all_reach_within_7!4\n                               t!\n                               tj!\n                               ti!\n                               m!\n                               n!))\n                         1)))\n           (a!4 (+ (%I n!)\n                   (* (- 1)\n                      (%I (i$!skolem_user_candidate__all_reach_within_7!4\n                            t!\n                            tj!\n                            ti!\n                            m!\n                            n!)))))\n           (a!5 (not (>= (%I (j$!skolem_user_candidate__all_reach_within_7!3\n                               t!\n                               tj!\n                               ti!\n                               m!\n                               n!))\n                         1)))\n           (a!6 (+ (%I m!)\n                   (* (- 1)\n                      (%I (j$!skolem_user_candidate__all_reach_within_7!3\n                            t!\n                            tj!\n                            ti!\n                            m!\n                            n!)))))\n           (a!7 (vstd!set.Set.contains.?\n                  (DST $)\n                  (TYPE%tuple%2. $ INT $ INT)\n                  (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                    (candidate!reachable_within.? n! m! ti! tj! t!))\n                  (Poly%tuple%2. (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                                                     t!\n                                                     tj!\n                                                     ti!\n                                                     m!\n                                                     n!)\n                                                   (j$!skolem_user_candidate__all_reach_within_7!3\n                                                     t!\n                                                     tj!\n                                                     ti!\n                                                     m!\n                                                     n!))))))\n     (let ((a!2 (not (or (not (candidate!all_reach_within.? n! m! ti! tj! t!))\n                         a!1)))\n           (a!8 (or (not (has_type (i$!skolem_user_candidate__all_reach_within_7!4\n                                     t!\n                                     tj!\n                                     ti!\n                                     m!\n                                     n!)\n                                   INT))\n                    (not (has_type (j$!skolem_user_candidate__all_reach_within_7!3\n                                     t!\n                                     tj!\n                                     ti!\n                                     m!\n                                     n!)\n                                   INT))\n                    a!3\n                    (not (>= a!4 0))\n                    a!5\n                    (not (>= a!6 0))\n                    a!7)))\n     (let ((a!9 (or a!2\n                    (not (or (candidate!all_reach_within.? n! m! ti! tj! t!)\n                             (not a!8))))))\n       (not a!9))))\n     :pattern ((candidate!all_reach_within.? n! m! ti! tj! t!))\n     :skolemid skolem_internal_candidate!all_reach_within.?_definition\n     :qid internal_candidate!all_reach_within.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I n!)",
+                  "(I m!)",
+                  "(I r!)",
+                  "(I c!)",
+                  "(I time!)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((n! Poly) (m! Poly) (ti! Poly) (tj! Poly) (t! Poly))\n       (! (let ((a!1 (forall ((i$ Poly) (j$ Poly))\n                       (! (let ((a!1 (<= (+ (%I i$) (* (- 1) (%I n!))) 0))\n                                (a!2 (<= (+ (%I j$) (* (- 1) (%I m!))) 0)))\n                            (or (not (has_type i$ INT))\n                                (not (has_type j$ INT))\n                                (not (>= (%I i$) 1))\n                                (not a!1)\n                                (not (>= (%I j$) 1))\n                                (not a!2)\n                                (vstd!set.Set.contains.?\n                                  (DST $)\n                                  (TYPE%tuple%2. $ INT $ INT)\n                                  (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                                    (candidate!reachable_within.?\n                                      n!\n                                      m!\n                                      ti!\n                                      tj!\n                                      t!))\n                                  (Poly%tuple%2. (tuple%2./tuple%2 i$ j$)))))\n                          :pattern ((vstd!set.Set.contains.?\n                                      (DST $)\n                                      (TYPE%tuple%2. $ INT $ INT)\n                                      (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                                        (candidate!reachable_within.?\n                                          n!\n                                          m!\n                                          ti!\n                                          tj!\n                                          t!))\n                                      (Poly%tuple%2. (tuple%2./tuple%2 i$ j$))))\n                          :skolemid skolem_user_candidate__all_reach_within_7\n                          :qid user_candidate__all_reach_within_7)))\n                (a!3 (not (>= (%I (i$!skolem_user_candidate__all_reach_within_7!4\n                                    t!\n                                    tj!\n                                    ti!\n                                    m!\n                                    n!))\n                              1)))\n                (a!4 (+ (%I n!)\n                        (* (- 1)\n                           (%I (i$!skolem_user_candidate__all_reach_within_7!4\n                                 t!\n                                 tj!\n                                 ti!\n                                 m!\n                                 n!)))))\n                (a!5 (not (>= (%I (j$!skolem_user_candidate__all_reach_within_7!3\n                                    t!\n                                    tj!\n                                    ti!\n                                    m!\n                                    n!))\n                              1)))\n                (a!6 (+ (%I m!)\n                        (* (- 1)\n                           (%I (j$!skolem_user_candidate__all_reach_within_7!3\n                                 t!\n                                 tj!\n                                 ti!\n                                 m!\n                                 n!)))))\n                (a!7 (vstd!set.Set.contains.?\n                       (DST $)\n                       (TYPE%tuple%2. $ INT $ INT)\n                       (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                         (candidate!reachable_within.? n! m! ti! tj! t!))\n                       (Poly%tuple%2. (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                                                          t!\n                                                          tj!\n                                                          ti!\n                                                          m!\n                                                          n!)\n                                                        (j$!skolem_user_candidate__all_reach_within_7!3\n                                                          t!\n                                                          tj!\n                                                          ti!\n                                                          m!\n                                                          n!))))))\n          (let ((a!2 (not (or (not (candidate!all_reach_within.?\n                                     n!\n                                     m!\n                                     ti!\n                                     tj!\n                                     t!))\n                              a!1)))\n                (a!8 (or (not (has_type (i$!skolem_user_candidate__all_reach_within_7!4\n                                          t!\n                                          tj!\n                                          ti!\n                                          m!\n                                          n!)\n                                        INT))\n                         (not (has_type (j$!skolem_user_candidate__all_reach_within_7!3\n                                          t!\n                                          tj!\n                                          ti!\n                                          m!\n                                          n!)\n                                        INT))\n                         a!3\n                         (not (>= a!4 0))\n                         a!5\n                         (not (>= a!6 0))\n                         a!7)))\n          (let ((a!9 (or a!2\n                         (not (or (candidate!all_reach_within.?\n                                    n!\n                                    m!\n                                    ti!\n                                    tj!\n                                    t!)\n                                  (not a!8))))))\n            (not a!9))))\n          :pattern ((candidate!all_reach_within.? n! m! ti! tj! t!))\n          :skolemid skolem_internal_candidate!all_reach_within.?_definition\n          :qid internal_candidate!all_reach_within.?_definition)))",
+                  "(let ((a!1 (candidate!all_reach_within.? (I n!) (I m!) (I r!) (I c!) (I time!)))\n      (a!2 (forall ((i$ Poly) (j$ Poly))\n             (! (let ((a!1 (+ (%I i$) (* (- 1) (%I (I n!)))))\n                      (a!2 (+ (%I j$) (* (- 1) (%I (I m!)))))\n                      (a!3 (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                             (candidate!reachable_within.?\n                               (I n!)\n                               (I m!)\n                               (I r!)\n                               (I c!)\n                               (I time!)))))\n                  (or (not (has_type i$ INT))\n                      (not (has_type j$ INT))\n                      (not (>= (%I i$) 1))\n                      (not (<= a!1 0))\n                      (not (>= (%I j$) 1))\n                      (not (<= a!2 0))\n                      (vstd!set.Set.contains.?\n                        (DST $)\n                        (TYPE%tuple%2. $ INT $ INT)\n                        a!3\n                        (Poly%tuple%2. (tuple%2./tuple%2 i$ j$)))))\n                :pattern ((vstd!set.Set.contains.?\n                            (DST $)\n                            (TYPE%tuple%2. $ INT $ INT)\n                            (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                              (candidate!reachable_within.?\n                                (I n!)\n                                (I m!)\n                                (I r!)\n                                (I c!)\n                                (I time!)))\n                            (Poly%tuple%2. (tuple%2./tuple%2 i$ j$))))\n                :skolemid skolem_user_candidate__all_reach_within_7\n                :qid user_candidate__all_reach_within_7)))\n      (a!3 (i$!skolem_user_candidate__all_reach_within_7!4\n             (I time!)\n             (I c!)\n             (I r!)\n             (I m!)\n             (I n!)))\n      (a!4 (j$!skolem_user_candidate__all_reach_within_7!3\n             (I time!)\n             (I c!)\n             (I r!)\n             (I m!)\n             (I n!)))\n      (a!7 (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n             (candidate!reachable_within.?\n               (I n!)\n               (I m!)\n               (I r!)\n               (I c!)\n               (I time!)))))\n(let ((a!5 (>= (+ (%I (I n!)) (* (- 1) (%I a!3))) 0))\n      (a!6 (>= (+ (%I (I m!)) (* (- 1) (%I a!4))) 0)))\n(let ((a!8 (or (not (has_type a!3 INT))\n               (not (has_type a!4 INT))\n               (not (>= (%I a!3) 1))\n               (not a!5)\n               (not (>= (%I a!4) 1))\n               (not a!6)\n               (vstd!set.Set.contains.?\n                 (DST $)\n                 (TYPE%tuple%2. $ INT $ INT)\n                 a!7\n                 (Poly%tuple%2. (tuple%2./tuple%2 a!3 a!4))))))\n(let ((a!9 (or (not (or (not a!1) a!2)) (not (or a!1 (not a!8))))))\n  (not a!9)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((n! Poly) (m! Poly) (i! Poly) (j! Poly))\n  (! (let ((a!1 (<= (+ (%I i!) (* (- 1) (%I n!))) 0))\n           (a!2 (<= (+ (%I j!) (* (- 1) (%I m!))) 0)))\n     (let ((a!3 (or (not (>= (%I i!) 1))\n                    (not a!1)\n                    (not (>= (%I j!) 1))\n                    (not a!2))))\n       (not (= a!3 (candidate!in_grid.? n! m! i! j!)))))\n     :pattern ((candidate!in_grid.? n! m! i! j!))\n     :skolemid skolem_internal_candidate!in_grid.?_definition\n     :qid internal_candidate!in_grid.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I n!)",
+                  "(I m!)",
+                  "(I r!)",
+                  "(I c!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((n! Poly) (m! Poly) (i! Poly) (j! Poly))\n             (! (let ((a!1 (<= (+ (%I i!) (* (- 1) (%I n!))) 0))\n                      (a!2 (<= (+ (%I j!) (* (- 1) (%I m!))) 0)))\n                (let ((a!3 (or (not (>= (%I i!) 1))\n                               (not a!1)\n                               (not (>= (%I j!) 1))\n                               (not a!2))))\n                  (not (= a!3 (candidate!in_grid.? n! m! i! j!)))))\n                :pattern ((candidate!in_grid.? n! m! i! j!))\n                :skolemid skolem_internal_candidate!in_grid.?_definition\n                :qid internal_candidate!in_grid.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (>= (%I (I r!)) 1)))\n      (a!2 (+ (%I (I r!)) (* (- 1) (%I (I n!)))))\n      (a!3 (not (>= (%I (I c!)) 1)))\n      (a!4 (+ (%I (I m!)) (* (- 1) (%I (I c!))))))\n(let ((a!5 (= (or a!1 (not (<= a!2 0)) a!3 (not (>= a!4 0)))\n              (candidate!in_grid.? (I n!) (I m!) (I r!) (I c!)))))\n  (not a!5)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((n! Poly) (m! Poly) (ti! Poly) (tj! Poly) (t! Poly))\n  (! (or (not (has_type n! INT))\n         (not (has_type m! INT))\n         (not (has_type ti! INT))\n         (not (has_type tj! INT))\n         (not (has_type t! NAT))\n         (= (candidate!reachable_within.? n! m! ti! tj! t!)\n            (candidate!rec%reachable_within.?\n              n!\n              m!\n              ti!\n              tj!\n              t!\n              (succ fuel_nat%candidate!reachable_within.))))\n     :pattern ((candidate!reachable_within.? n! m! ti! tj! t!))\n     :skolemid skolem_internal_candidate!reachable_within.?_definition\n     :qid internal_candidate!reachable_within.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I n!)",
+                  "(I m!)",
+                  "(I r!)",
+                  "(I c!)",
+                  "(I time!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((n! Poly) (m! Poly) (ti! Poly) (tj! Poly) (t! Poly))\n             (! (or (not (has_type n! INT))\n                    (not (has_type m! INT))\n                    (not (has_type ti! INT))\n                    (not (has_type tj! INT))\n                    (not (has_type t! NAT))\n                    (= (candidate!reachable_within.? n! m! ti! tj! t!)\n                       (candidate!rec%reachable_within.?\n                         n!\n                         m!\n                         ti!\n                         tj!\n                         t!\n                         (succ fuel_nat%candidate!reachable_within.))))\n                :pattern ((candidate!reachable_within.? n! m! ti! tj! t!))\n                :skolemid skolem_internal_candidate!reachable_within.?_definition\n                :qid internal_candidate!reachable_within.?_definition))))\n  (not a!1))",
+                  "(not (has_type (I n!) INT))",
+                  "(not (has_type (I m!) INT))",
+                  "(not (has_type (I r!) INT))",
+                  "(not (has_type (I c!) INT))",
+                  "(not (has_type (I time!) NAT))",
+                  "(= (candidate!reachable_within.? (I n!) (I m!) (I r!) (I c!) (I time!))\n   (candidate!rec%reachable_within.?\n     (I n!)\n     (I m!)\n     (I r!)\n     (I c!)\n     (I time!)\n     (succ fuel_nat%candidate!reachable_within.)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y x (* (- 1) (Add x y))) 0)\n     :pattern ((Add x y))\n     :skolemid skolem_prelude_add\n     :qid prelude_add))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "dr!",
+                  "dc!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (+ dr! dc! (* (- 1) (Add dr! dc!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (Poly%tuple%2. (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                                              (I time!)\n                                              (I c!)\n                                              (I r!)\n                                              (I m!)\n                                              (I n!))\n                                            (j$!skolem_user_candidate__all_reach_within_7!3\n                                              (I time!)\n                                              (I c!)\n                                              (I r!)\n                                              (I m!)\n                                              (I n!))))))\n  (%I (tuple%2./tuple%2/1 (%Poly%tuple%2. a!1))))",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(let ((a!1 (Poly%tuple%2. (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                                              (I time!)\n                                              (I c!)\n                                              (I r!)\n                                              (I m!)\n                                              (I n!))\n                                            (j$!skolem_user_candidate__all_reach_within_7!3\n                                              (I time!)\n                                              (I c!)\n                                              (I r!)\n                                              (I m!)\n                                              (I n!))))))\n(let ((a!2 (Add (%I (tuple%2./tuple%2/1 (%Poly%tuple%2. a!1))) 1))\n      (a!3 (* (- 1) (%I (tuple%2./tuple%2/1 (%Poly%tuple%2. a!1))))))\n  (= (+ a!2 a!3) 1)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I (i$!skolem_user_candidate__all_reach_within_7!4\n      (I time!)\n      (I c!)\n      (I r!)\n      (I m!)\n      (I n!)))",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(let ((a!1 (%I (i$!skolem_user_candidate__all_reach_within_7!4\n                 (I time!)\n                 (I c!)\n                 (I r!)\n                 (I m!)\n                 (I n!)))))\n  (= (+ a!1 (* (- 1) (Add a!1 1))) (- 1)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "r!",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ r! (* (- 1) (Sub r! 1))) 1)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "n!",
+                  "r!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ n! (* (- 1) r!) (* (- 1) (Sub n! r!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "c!",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ c! (* (- 1) (Sub c! 1))) 1)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Int))\n  (! (= x (%I (I x)))\n     :pattern ((I x))\n     :skolemid skolem_prelude_unbox_box_int\n     :qid prelude_unbox_box_int))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "n!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= n! (%I (I n!)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "m!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= m! (%I (I m!)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "r!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+                  "(= r! (%I (I r!)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Poly))\n  (! (or (not (has_type x INT)) (= x (I (%I x))))\n     :pattern ((has_type x INT))\n     :skolemid skolem_prelude_box_unbox_int\n     :qid prelude_box_unbox_int))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(tuple%2./tuple%2/?1\n  (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                      (I time!)\n                      (I c!)\n                      (I r!)\n                      (I m!)\n                      (I n!))\n                    (j$!skolem_user_candidate__all_reach_within_7!3\n                      (I time!)\n                      (I c!)\n                      (I r!)\n                      (I m!)\n                      (I n!))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Poly))\n             (! (or (not (has_type x INT)) (= x (I (%I x))))\n                :pattern ((has_type x INT))\n                :skolemid skolem_prelude_box_unbox_int\n                :qid prelude_box_unbox_int))))\n  (not a!1))",
+                  "(not (has_type (j$!skolem_user_candidate__all_reach_within_7!3\n                 (I time!)\n                 (I c!)\n                 (I r!)\n                 (I m!)\n                 (I n!))\n               INT))",
+                  "(let ((a!1 (j$!skolem_user_candidate__all_reach_within_7!3\n             (I time!)\n             (I c!)\n             (I r!)\n             (I m!)\n             (I n!))))\n  (= a!1 (I (%I a!1))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(tuple%2./tuple%2/?0\n  (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                      (I time!)\n                      (I c!)\n                      (I r!)\n                      (I m!)\n                      (I n!))\n                    (j$!skolem_user_candidate__all_reach_within_7!3\n                      (I time!)\n                      (I c!)\n                      (I r!)\n                      (I m!)\n                      (I n!))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Poly))\n             (! (or (not (has_type x INT)) (= x (I (%I x))))\n                :pattern ((has_type x INT))\n                :skolemid skolem_prelude_box_unbox_int\n                :qid prelude_box_unbox_int))))\n  (not a!1))",
+                  "(not (has_type (i$!skolem_user_candidate__all_reach_within_7!4\n                 (I time!)\n                 (I c!)\n                 (I r!)\n                 (I m!)\n                 (I n!))\n               INT))",
+                  "(let ((a!1 (i$!skolem_user_candidate__all_reach_within_7!4\n             (I time!)\n             (I c!)\n             (I r!)\n             (I m!)\n             (I n!))))\n  (= a!1 (I (%I a!1))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!set.axiom_set_empty."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!set.axiom_set_empty.)\n   (fuel_bool_default fuel%vstd!set.axiom_set_empty.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!set.axiom_set_new."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!set.axiom_set_new.)\n   (fuel_bool_default fuel%vstd!set.axiom_set_new.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!set.axiom_set_insert_same."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!set.axiom_set_insert_same.)\n   (fuel_bool_default fuel%vstd!set.axiom_set_insert_same.))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((x tuple%2.))\n  (! (= x (%Poly%tuple%2. (Poly%tuple%2. x)))\n     :pattern ((Poly%tuple%2. x))\n     :skolemid skolem_internal_crate__tuple__2_box_axiom_definition\n     :qid internal_crate__tuple__2_box_axiom_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                    (I time!)\n                    (I c!)\n                    (I r!)\n                    (I m!)\n                    (I n!))\n                  (j$!skolem_user_candidate__all_reach_within_7!3\n                    (I time!)\n                    (I c!)\n                    (I r!)\n                    (I m!)\n                    (I n!)))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x tuple%2.))\n             (! (= x (%Poly%tuple%2. (Poly%tuple%2. x)))\n                :pattern ((Poly%tuple%2. x))\n                :skolemid skolem_internal_crate__tuple__2_box_axiom_definition\n                :qid internal_crate__tuple__2_box_axiom_definition))))\n  (not a!1))",
+                  "(let ((a!1 (tuple%2./tuple%2 (i$!skolem_user_candidate__all_reach_within_7!4\n                               (I time!)\n                               (I c!)\n                               (I r!)\n                               (I m!)\n                               (I n!))\n                             (j$!skolem_user_candidate__all_reach_within_7!3\n                               (I time!)\n                               (I c!)\n                               (I r!)\n                               (I m!)\n                               (I n!)))))\n  (= a!1 (%Poly%tuple%2. (Poly%tuple%2. a!1))))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0005",
+        "input_quantifiers_found": 133,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 92,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "101d1fd0228babdba3bfb6e2449689edae67036796f4b43ef0f24ecb7c78f15f",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "2492e523c8c3a3ea30d8e06408ef7d687b8c8b5eedcbdb64ee45b6f3c8e316bf",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "ac0a514883af922d5e45732b1c7cf60b1bad167919f9de007a85345167d73de7",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "7fd9e9edab738de1ee627a63389510daa6330ca12ba90188d3f2c3c7bfb2719f",
+            "observed_exact_formula_events": 9,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 17,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "30d0ac5417ec66e04e3ff89a3f4f2c65128248cb77e78ebafe5e7618fdd75274",
+            "observed_exact_formula_events": 29,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "ec40325e27ea6fc34da32b1705310fbb73ca2a39837ebc3b525176eaf934fdb1",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 7,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 10,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 8,
+            "formula_sha256": "f0e985764022b9c8a8f287ebac1014c6a5d6894c126c35a29c04c10aba7e3031",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "c6637c72b37246c91b39d8ef1ba65925eccd0b4a229c86c366b649f028e8618d",
+        "qid": "user_candidate__all_reach_within_7",
+        "quantifier_smt": "(forall ((i$ Poly) (j$ Poly))\n  (! (let ((a!1 (=> (and (<= 1 (%I i$))\n                         (<= (%I i$) (%I (:var 6)))\n                         (<= 1 (%I j$))\n                         (<= (%I j$) (%I (:var 5))))\n                    (vstd!set.Set.contains.?\n                      (DST $)\n                      (TYPE%tuple%2. $ INT $ INT)\n                      (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                        (candidate!reachable_within.?\n                          (:var 6)\n                          (:var 5)\n                          (:var 4)\n                          (:var 3)\n                          (:var 2)))\n                      (Poly%tuple%2. (tuple%2./tuple%2 i$ j$))))))\n       (=> (and (has_type i$ INT) (has_type j$ INT)) a!1))\n     :pattern ((vstd!set.Set.contains.?\n                 (DST $)\n                 (TYPE%tuple%2. $ INT $ INT)\n                 (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                   (candidate!reachable_within.?\n                     (:var 6)\n                     (:var 5)\n                     (:var 4)\n                     (:var 3)\n                     (:var 2)))\n                 (Poly%tuple%2. (tuple%2./tuple%2 i$ j$))))\n     :skolemid skolem_user_candidate__all_reach_within_7\n     :qid user_candidate__all_reach_within_7))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "i$",
+            "sort": "Poly"
+          },
+          {
+            "name": "j$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!set.Set.contains.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!set.Set.contains.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "6e12160c4f87c42d49f49afea76d9a5f8137996c5e3f3c263c4b55973ce5e242",
+        "qid": "internal_ens__candidate!reachable_soundness._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (Add (candidate!abs_val.? (I (Sub i! ti!)))\n                     (candidate!abs_val.? (I (Sub j! tj!))))))\n       (= (ens%candidate!reachable_soundness. n! m! ti! tj! t! i! j!)\n          (<= a!1 t!)))\n     :pattern ((ens%candidate!reachable_soundness. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_ens__candidate!reachable_soundness._definition\n     :qid internal_ens__candidate!reachable_soundness._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!reachable_soundness."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!reachable_soundness.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "745540d3860f23281262350bd132bd23d8d11481162a1f24ff2bea440d084111",
+        "qid": "internal_candidate!abs_val.?_definition",
+        "quantifier_smt": "(forall ((x! Poly))\n  (! (= (candidate!abs_val.? x!) (ite (>= (%I x!) 0) (%I x!) (Sub 0 (%I x!))))\n     :pattern ((candidate!abs_val.? x!))\n     :skolemid skolem_internal_candidate!abs_val.?_definition\n     :qid internal_candidate!abs_val.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!abs_val.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!abs_val.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "8cc1bebc182d25386cadddf84713f4f7d32788a685f08e614cc437b2392e5454",
+        "qid": "internal_req__candidate!reachable_soundness._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (=> %%global_location_label%%7\n                    (and (>= n! 1)\n                         (>= m! 1)\n                         (candidate!in_grid.? (I n!) (I m!) (I ti!) (I tj!))\n                         (>= t! 0))))\n           (a!2 (vstd!set.Set.contains.?\n                  (DST $)\n                  (TYPE%tuple%2. $ INT $ INT)\n                  (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                    (candidate!reachable_within.?\n                      (I n!)\n                      (I m!)\n                      (I ti!)\n                      (I tj!)\n                      (I t!)))\n                  (Poly%tuple%2. (tuple%2./tuple%2 (I i!) (I j!))))))\n       (= (req%candidate!reachable_soundness. n! m! ti! tj! t! i! j!)\n          (and a!1 (=> %%global_location_label%%8 a!2))))\n     :pattern ((req%candidate!reachable_soundness. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_req__candidate!reachable_soundness._definition\n     :qid internal_req__candidate!reachable_soundness._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!reachable_soundness."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!reachable_soundness.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "965ec619519671a69a826aa8aca26c5f4c7c4ae6f66a32212573b0ba2ecb2ea5",
+        "qid": "internal_ens__candidate!reachable_in_grid._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (= (ens%candidate!reachable_in_grid. n! m! ti! tj! t! i! j!)\n        (candidate!in_grid.? (I n!) (I m!) (I i!) (I j!)))\n     :pattern ((ens%candidate!reachable_in_grid. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_ens__candidate!reachable_in_grid._definition\n     :qid internal_ens__candidate!reachable_in_grid._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!reachable_in_grid."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!reachable_in_grid.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "a52f253e23c509a8b731b2676f4cc4b2c4fda66dc8c7740a20ceb7682cce791e",
+        "qid": "internal_req__candidate!reachable_in_grid._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (=> %%global_location_label%%0\n                    (and (>= n! 1)\n                         (>= m! 1)\n                         (candidate!in_grid.? (I n!) (I m!) (I ti!) (I tj!)))))\n           (a!2 (vstd!set.Set.contains.?\n                  (DST $)\n                  (TYPE%tuple%2. $ INT $ INT)\n                  (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                    (candidate!reachable_within.?\n                      (I n!)\n                      (I m!)\n                      (I ti!)\n                      (I tj!)\n                      (I t!)))\n                  (Poly%tuple%2. (tuple%2./tuple%2 (I i!) (I j!))))))\n       (= (req%candidate!reachable_in_grid. n! m! ti! tj! t! i! j!)\n          (and a!1 (=> %%global_location_label%%1 a!2))))\n     :pattern ((req%candidate!reachable_in_grid. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_req__candidate!reachable_in_grid._definition\n     :qid internal_req__candidate!reachable_in_grid._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!reachable_in_grid."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!reachable_in_grid.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "ac1da4dbcb6614fd7364cc7c231aafc4dfbf978ece60ffc9ca623d7c968a1f99",
+        "qid": "internal_ens__candidate!reachable_complete._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (vstd!set.Set.contains.?\n                  (DST $)\n                  (TYPE%tuple%2. $ INT $ INT)\n                  (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                    (candidate!reachable_within.?\n                      (I n!)\n                      (I m!)\n                      (I ti!)\n                      (I tj!)\n                      (I t!)))\n                  (Poly%tuple%2. (tuple%2./tuple%2 (I i!) (I j!))))))\n       (= (ens%candidate!reachable_complete. n! m! ti! tj! t! i! j!) a!1))\n     :pattern ((ens%candidate!reachable_complete. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_ens__candidate!reachable_complete._definition\n     :qid internal_ens__candidate!reachable_complete._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!reachable_complete."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!reachable_complete.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "b203639e28a4e1bae57d6336cafd3af332d9494948d75bb6a6c6573f81669e98",
+        "qid": "internal_req__candidate!all_reach_helper._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (r! Int) (c! Int) (dr! Int) (dc! Int) (time! Int))\n  (! (let ((a!1 (=> %%global_location_label%%9\n                    (and (>= n! 1)\n                         (>= m! 1)\n                         (candidate!in_grid.? (I n!) (I m!) (I r!) (I c!)))))\n           (a!2 (=> %%global_location_label%%10\n                    (and (>= dr! (Sub r! 1)) (>= dr! (Sub n! r!)))))\n           (a!3 (=> %%global_location_label%%11\n                    (and (>= dc! (Sub c! 1)) (>= dc! (Sub m! c!))))))\n     (let ((a!4 (and a!1\n                     a!2\n                     a!3\n                     (=> %%global_location_label%%12 (= time! (Add dr! dc!))))))\n       (= (req%candidate!all_reach_helper. n! m! r! c! dr! dc! time!) a!4)))\n     :pattern ((req%candidate!all_reach_helper. n! m! r! c! dr! dc! time!))\n     :skolemid skolem_internal_req__candidate!all_reach_helper._definition\n     :qid internal_req__candidate!all_reach_helper._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "r!",
+            "sort": "Int"
+          },
+          {
+            "name": "c!",
+            "sort": "Int"
+          },
+          {
+            "name": "dr!",
+            "sort": "Int"
+          },
+          {
+            "name": "dc!",
+            "sort": "Int"
+          },
+          {
+            "name": "time!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!all_reach_helper."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!all_reach_helper.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "c416ac30a0ed4c340a4ef253b7eace04221f4c8574bc8a92e9bb3c8332a5eb2b",
+        "qid": "internal_ens__candidate!all_reach_helper._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (r! Int) (c! Int) (dr! Int) (dc! Int) (time! Int))\n  (! (= (ens%candidate!all_reach_helper. n! m! r! c! dr! dc! time!)\n        (candidate!all_reach_within.? (I n!) (I m!) (I r!) (I c!) (I time!)))\n     :pattern ((ens%candidate!all_reach_helper. n! m! r! c! dr! dc! time!))\n     :skolemid skolem_internal_ens__candidate!all_reach_helper._definition\n     :qid internal_ens__candidate!all_reach_helper._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "r!",
+            "sort": "Int"
+          },
+          {
+            "name": "c!",
+            "sort": "Int"
+          },
+          {
+            "name": "dr!",
+            "sort": "Int"
+          },
+          {
+            "name": "dc!",
+            "sort": "Int"
+          },
+          {
+            "name": "time!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!all_reach_helper."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!all_reach_helper.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "da39288cf5c86993696b09c64a3226c13672df848dc2ce40d29db1ecda5cbca5",
+        "qid": "internal_req__candidate!reachable_monotone._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (=> %%global_location_label%%2\n                    (and (>= n! 1)\n                         (>= m! 1)\n                         (candidate!in_grid.? (I n!) (I m!) (I ti!) (I tj!))\n                         (>= t! 1))))\n           (a!2 (candidate!reachable_within.?\n                  (I n!)\n                  (I m!)\n                  (I ti!)\n                  (I tj!)\n                  (I (nClip (Sub t! 1))))))\n     (let ((a!3 (vstd!set.Set.contains.?\n                  (DST $)\n                  (TYPE%tuple%2. $ INT $ INT)\n                  (Poly%vstd!set.Set<tuple%2<int./int.>.>. a!2)\n                  (Poly%tuple%2. (tuple%2./tuple%2 (I i!) (I j!))))))\n       (= (req%candidate!reachable_monotone. n! m! ti! tj! t! i! j!)\n          (and a!1 (=> %%global_location_label%%3 a!3)))))\n     :pattern ((req%candidate!reachable_monotone. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_req__candidate!reachable_monotone._definition\n     :qid internal_req__candidate!reachable_monotone._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!reachable_monotone."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!reachable_monotone.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "e3fd5eacd1ba6468d8c2e02efa7a91fdc6facca40828789161914f0dd8c40a9d",
+        "qid": "internal_req__candidate!reachable_complete._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (=> %%global_location_label%%4\n                    (and (>= n! 1)\n                         (>= m! 1)\n                         (candidate!in_grid.? (I n!) (I m!) (I ti!) (I tj!)))))\n           (a!2 (=> %%global_location_label%%5\n                    (and (candidate!in_grid.? (I n!) (I m!) (I i!) (I j!))\n                         (>= t! 0))))\n           (a!3 (Add (candidate!abs_val.? (I (Sub i! ti!)))\n                     (candidate!abs_val.? (I (Sub j! tj!))))))\n       (= (req%candidate!reachable_complete. n! m! ti! tj! t! i! j!)\n          (and a!1 a!2 (=> %%global_location_label%%6 (<= a!3 t!)))))\n     :pattern ((req%candidate!reachable_complete. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_req__candidate!reachable_complete._definition\n     :qid internal_req__candidate!reachable_complete._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!reachable_complete."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!reachable_complete.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "ee9bb580ce01304115e0871f38a206252ddb2ceaacbaadc924af6abc6453498c",
+        "qid": "internal_ens__candidate!reachable_monotone._definition",
+        "quantifier_smt": "(forall ((n! Int) (m! Int) (ti! Int) (tj! Int) (t! Int) (i! Int) (j! Int))\n  (! (let ((a!1 (vstd!set.Set.contains.?\n                  (DST $)\n                  (TYPE%tuple%2. $ INT $ INT)\n                  (Poly%vstd!set.Set<tuple%2<int./int.>.>.\n                    (candidate!reachable_within.?\n                      (I n!)\n                      (I m!)\n                      (I ti!)\n                      (I tj!)\n                      (I t!)))\n                  (Poly%tuple%2. (tuple%2./tuple%2 (I i!) (I j!))))))\n       (= (ens%candidate!reachable_monotone. n! m! ti! tj! t! i! j!) a!1))\n     :pattern ((ens%candidate!reachable_monotone. n! m! ti! tj! t! i! j!))\n     :skolemid skolem_internal_ens__candidate!reachable_monotone._definition\n     :qid internal_ens__candidate!reachable_monotone._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "m!",
+            "sort": "Int"
+          },
+          {
+            "name": "ti!",
+            "sort": "Int"
+          },
+          {
+            "name": "tj!",
+            "sort": "Int"
+          },
+          {
+            "name": "t!",
+            "sort": "Int"
+          },
+          {
+            "name": "i!",
+            "sort": "Int"
+          },
+          {
+            "name": "j!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!reachable_monotone."
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!reachable_monotone.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "11dffc95299d3fe20c96ad5987b1b2e0ac6913224539a6fa7245d0574c3a92ab",
+        "qid": "prelude_mul_nats",
+        "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (=> (and (<= 0 x) (<= 0 y)) (<= 0 (Mul x y)))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          },
+          {
+            "name": "y",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "Mul"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "Mul",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "45bfd729e8a485a6e0e4670221c4dd876bf4c7d6af8d4c7c1bafa17f0503ad08",
+        "qid": "prelude_rsub",
+        "quantifier_smt": "(forall ((x Real) (y Real))\n  (! (= (RSub x y) (- x y))\n     :pattern ((RSub x y))\n     :skolemid skolem_prelude_rsub\n     :qid prelude_rsub))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Real"
+          },
+          {
+            "name": "y",
+            "sort": "Real"
+          }
+        ],
+        "pattern_root_symbols": [
+          "RSub"
+        ],
+        "weight": 1,
+        "query_id": "query-0005",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "RSub",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 23,
+      "selected": 14,
+      "ambiguous_or_missing_qid": 8,
+      "budget_omissions": 0,
+      "limit_omissions": 9,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 17888,
+  "provenance": {
+    "donor_id": "V-273",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "c8e1fcacd089d23f89d4c1106c5783a791368b5387a606f0af503650c9c75edf"
+  }
+}

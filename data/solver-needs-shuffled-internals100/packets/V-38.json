@@ -1,0 +1,1182 @@
+{
+  "base": {
+    "scope": "diagnostic_replays_not_original_search",
+    "query_to_source_alignment": "not established",
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0001",
+        "query_sha256": "bb0a1c95491e856eb2ed800020462ef83c7f96a45f0f3fcc7fb8bda64ed57d08",
+        "original_result": "unknown",
+        "replay_result": "unknown",
+        "reason_unknown": "(incomplete (theory arithmetic))",
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "quant instantiations": 104,
+          "conflicts": 39,
+          "decisions": 59,
+          "propagations": 379,
+          "arith conflicts": 13,
+          "rlimit count": 64962,
+          "time": 0.149
+        },
+        "observed_instances": 104,
+        "saved_instances": 62,
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((k! Poly) (n! Poly) (S! Poly))\n  (! (let ((a!1 (>= (+ (%I S!) (* (- 1) (%I k!))) 0))\n           (a!2 (+ (%I S!) (* (- 1) (Mul (%I k!) (%I n!))))))\n     (let ((a!3 (or (not (>= (%I k!) 1))\n                    (not (>= (%I n!) 1))\n                    (not a!1)\n                    (not (<= a!2 0)))))\n       (not (= a!3 (candidate!Achievable.? k! n! S!)))))\n     :pattern ((candidate!Achievable.? k! n! S!))\n     :skolemid skolem_internal_candidate!Achievable.?_definition\n     :qid internal_candidate!Achievable.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I (%I k@))",
+                  "(I n!)",
+                  "(I S!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((k! Poly) (n! Poly) (S! Poly))\n             (! (let ((a!1 (>= (+ (%I S!) (* (- 1) (%I k!))) 0))\n                      (a!2 (+ (%I S!) (* (- 1) (Mul (%I k!) (%I n!))))))\n                (let ((a!3 (or (not (>= (%I k!) 1))\n                               (not (>= (%I n!) 1))\n                               (not a!1)\n                               (not (<= a!2 0)))))\n                  (not (= a!3 (candidate!Achievable.? k! n! S!)))))\n                :pattern ((candidate!Achievable.? k! n! S!))\n                :skolemid skolem_internal_candidate!Achievable.?_definition\n                :qid internal_candidate!Achievable.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (>= (%I (I (%I k@))) 1))\n      (a!2 (not (>= (%I (I n!)) 1)))\n      (a!3 (+ (%I (I (%I k@))) (* (- 1) (%I (I S!)))))\n      (a!4 (Mul (%I (I (%I k@))) (%I (I n!)))))\n(let ((a!5 (<= (+ (%I (I S!)) (* (- 1) a!4)) 0)))\n(let ((a!6 (= (or (not a!1) a!2 (not (<= a!3 0)) (not a!5))\n              (candidate!Achievable.? (I (%I k@)) (I n!) (I S!)))))\n  (not a!6))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(I min_coins!)",
+                  "(I n!)",
+                  "(I S!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((k! Poly) (n! Poly) (S! Poly))\n             (! (let ((a!1 (>= (+ (%I S!) (* (- 1) (%I k!))) 0))\n                      (a!2 (+ (%I S!) (* (- 1) (Mul (%I k!) (%I n!))))))\n                (let ((a!3 (or (not (>= (%I k!) 1))\n                               (not (>= (%I n!) 1))\n                               (not a!1)\n                               (not (<= a!2 0)))))\n                  (not (= a!3 (candidate!Achievable.? k! n! S!)))))\n                :pattern ((candidate!Achievable.? k! n! S!))\n                :skolemid skolem_internal_candidate!Achievable.?_definition\n                :qid internal_candidate!Achievable.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (>= (%I (I min_coins!)) 1)))\n      (a!2 (not (>= (%I (I n!)) 1)))\n      (a!3 (+ (%I (I min_coins!)) (* (- 1) (%I (I S!)))))\n      (a!4 (* (- 1) (Mul (%I (I min_coins!)) (%I (I n!))))))\n(let ((a!5 (<= (+ (%I (I S!)) a!4) 0)))\n(let ((a!6 (= (or a!1 a!2 (not (<= a!3 0)) (not a!5))\n              (candidate!Achievable.? (I min_coins!) (I n!) (I S!)))))\n  (not a!6))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n  (! (let ((a!1 (or (not (sized Rhs&.))\n                    (not (sized (proj%%core!ops.arith.Div./Output\n                                  Self%&.\n                                  Self%&\n                                  Rhs&.\n                                  Rhs&))))))\n       (or (not (tr_bound%core!ops.arith.Div. Self%&. Self%& Rhs&. Rhs&))\n           (not a!1)))\n     :pattern ((tr_bound%core!ops.arith.Div. Self%&. Self%& Rhs&. Rhs&))\n     :skolemid skolem_internal_core__ops__arith__Div_trait_type_bounds_definition\n     :qid internal_core__ops__arith__Div_trait_type_bounds_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(REF $)",
+                  "(SINT 64)",
+                  "(REF $)",
+                  "(SINT 64)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n             (! (let ((a!1 (or (not (sized Rhs&.))\n                               (not (sized (proj%%core!ops.arith.Div./Output\n                                             Self%&.\n                                             Self%&\n                                             Rhs&.\n                                             Rhs&))))))\n                  (or (not (tr_bound%core!ops.arith.Div.\n                             Self%&.\n                             Self%&\n                             Rhs&.\n                             Rhs&))\n                      (not a!1)))\n                :pattern ((tr_bound%core!ops.arith.Div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&))\n                :skolemid skolem_internal_core__ops__arith__Div_trait_type_bounds_definition\n                :qid internal_core__ops__arith__Div_trait_type_bounds_definition))))\n  (not a!1))",
+                  "(not (tr_bound%core!ops.arith.Div. (REF $) (SINT 64) (REF $) (SINT 64)))",
+                  "(let ((a!1 (not (sized (proj%%core!ops.arith.Div./Output\n                         (REF $)\n                         (SINT 64)\n                         (REF $)\n                         (SINT 64))))))\n(let ((a!2 (or (not (sized (REF $))) a!1)))\n  (not a!2)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "(REF $)",
+                  "(SINT 64)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n             (! (let ((a!1 (or (not (sized Rhs&.))\n                               (not (sized (proj%%core!ops.arith.Div./Output\n                                             Self%&.\n                                             Self%&\n                                             Rhs&.\n                                             Rhs&))))))\n                  (or (not (tr_bound%core!ops.arith.Div.\n                             Self%&.\n                             Self%&\n                             Rhs&.\n                             Rhs&))\n                      (not a!1)))\n                :pattern ((tr_bound%core!ops.arith.Div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&))\n                :skolemid skolem_internal_core__ops__arith__Div_trait_type_bounds_definition\n                :qid internal_core__ops__arith__Div_trait_type_bounds_definition))))\n  (not a!1))",
+                  "(not (tr_bound%core!ops.arith.Div. $ (SINT 64) (REF $) (SINT 64)))",
+                  "(let ((a!1 (not (sized (proj%%core!ops.arith.Div./Output\n                         $\n                         (SINT 64)\n                         (REF $)\n                         (SINT 64))))))\n(let ((a!2 (or (not (sized (REF $))) a!1)))\n  (not a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n  (! (let ((a!1 (or (not (sized Rhs&.))\n                    (not (sized (proj%%core!ops.arith.Rem./Output\n                                  Self%&.\n                                  Self%&\n                                  Rhs&.\n                                  Rhs&))))))\n       (or (not (tr_bound%core!ops.arith.Rem. Self%&. Self%& Rhs&. Rhs&))\n           (not a!1)))\n     :pattern ((tr_bound%core!ops.arith.Rem. Self%&. Self%& Rhs&. Rhs&))\n     :skolemid skolem_internal_core__ops__arith__Rem_trait_type_bounds_definition\n     :qid internal_core__ops__arith__Rem_trait_type_bounds_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(REF $)",
+                  "(SINT 64)",
+                  "(REF $)",
+                  "(SINT 64)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n             (! (let ((a!1 (or (not (sized Rhs&.))\n                               (not (sized (proj%%core!ops.arith.Rem./Output\n                                             Self%&.\n                                             Self%&\n                                             Rhs&.\n                                             Rhs&))))))\n                  (or (not (tr_bound%core!ops.arith.Rem.\n                             Self%&.\n                             Self%&\n                             Rhs&.\n                             Rhs&))\n                      (not a!1)))\n                :pattern ((tr_bound%core!ops.arith.Rem.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&))\n                :skolemid skolem_internal_core__ops__arith__Rem_trait_type_bounds_definition\n                :qid internal_core__ops__arith__Rem_trait_type_bounds_definition))))\n  (not a!1))",
+                  "(not (tr_bound%core!ops.arith.Rem. (REF $) (SINT 64) (REF $) (SINT 64)))",
+                  "(let ((a!1 (not (sized (proj%%core!ops.arith.Rem./Output\n                         (REF $)\n                         (SINT 64)\n                         (REF $)\n                         (SINT 64))))))\n(let ((a!2 (or (not (sized (REF $))) a!1)))\n  (not a!2)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "(REF $)",
+                  "(SINT 64)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n             (! (let ((a!1 (or (not (sized Rhs&.))\n                               (not (sized (proj%%core!ops.arith.Rem./Output\n                                             Self%&.\n                                             Self%&\n                                             Rhs&.\n                                             Rhs&))))))\n                  (or (not (tr_bound%core!ops.arith.Rem.\n                             Self%&.\n                             Self%&\n                             Rhs&.\n                             Rhs&))\n                      (not a!1)))\n                :pattern ((tr_bound%core!ops.arith.Rem.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&))\n                :skolemid skolem_internal_core__ops__arith__Rem_trait_type_bounds_definition\n                :qid internal_core__ops__arith__Rem_trait_type_bounds_definition))))\n  (not a!1))",
+                  "(not (tr_bound%core!ops.arith.Rem. $ (SINT 64) (REF $) (SINT 64)))",
+                  "(let ((a!1 (not (sized (proj%%core!ops.arith.Rem./Output\n                         $\n                         (SINT 64)\n                         (REF $)\n                         (SINT 64))))))\n(let ((a!2 (or (not (sized (REF $))) a!1)))\n  (not a!2)))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n  (! (has_type (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&)\n               BOOL)\n     :pattern ((vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&))\n     :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.obeys_div_spec.?_pre_post_definition\n     :qid internal_vstd!std_specs.ops.DivSpec.obeys_div_spec.?_pre_post_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((Self%&. Dcr) (Self%& Type) (Rhs&. Dcr) (Rhs& Type))\n       (! (has_type (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                      Self%&.\n                      Self%&\n                      Rhs&.\n                      Rhs&)\n                    BOOL)\n          :pattern ((vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                      Self%&.\n                      Self%&\n                      Rhs&.\n                      Rhs&))\n          :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.obeys_div_spec.?_pre_post_definition\n          :qid internal_vstd!std_specs.ops.DivSpec.obeys_div_spec.?_pre_post_definition)))",
+                  "(has_type (vstd!std_specs.ops.DivSpec.obeys_div_spec.? $ (SINT 64) $ (SINT 64))\n          BOOL)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n     :pattern ((Sub x y))\n     :skolemid skolem_prelude_sub\n     :qid prelude_sub))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "S!",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(= (+ S! (* (- 1) (Sub S! 1))) 1)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I n!))",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y (* (- 1) x) (Sub x y)) 0)\n                :pattern ((Sub x y))\n                :skolemid skolem_prelude_sub\n                :qid prelude_sub))))\n  (not a!1))",
+                  "(let ((a!1 (* (- 1) (Sub (%I (I n!)) 1))))\n  (= (+ (%I (I n!)) a!1) 1))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr)\n         (Self%& Type)\n         (Rhs&. Dcr)\n         (Rhs& Type)\n         (self! Poly)\n         (rhs! Poly))\n  (! (= (req%core!ops.arith.Div.div. Self%&. Self%& Rhs&. Rhs& self! rhs!)\n        (or (not %%global_location_label%%3)\n            (%B (vstd!std_specs.ops.DivSpec.div_req.?\n                  Self%&.\n                  Self%&\n                  Rhs&.\n                  Rhs&\n                  self!\n                  rhs!))))\n     :pattern ((req%core!ops.arith.Div.div.\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!))\n     :skolemid skolem_internal_req__core!ops.arith.Div.div._definition\n     :qid internal_req__core!ops.arith.Div.div._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)",
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr)\n                    (Self%& Type)\n                    (Rhs&. Dcr)\n                    (Rhs& Type)\n                    (self! Poly)\n                    (rhs! Poly))\n             (! (= (req%core!ops.arith.Div.div.\n                     Self%&.\n                     Self%&\n                     Rhs&.\n                     Rhs&\n                     self!\n                     rhs!)\n                   (or (not %%global_location_label%%3)\n                       (%B (vstd!std_specs.ops.DivSpec.div_req.?\n                             Self%&.\n                             Self%&\n                             Rhs&.\n                             Rhs&\n                             self!\n                             rhs!))))\n                :pattern ((req%core!ops.arith.Div.div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!))\n                :skolemid skolem_internal_req__core!ops.arith.Div.div._definition\n                :qid internal_req__core!ops.arith.Div.div._definition))))\n  (not a!1))",
+                  "(let ((a!1 (req%core!ops.arith.Div.div.\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!2 (vstd!std_specs.ops.DivSpec.div_req.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!))))\n  (= a!1 (or (not %%global_location_label%%3) (%B a!2))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr)\n         (Self%& Type)\n         (Rhs&. Dcr)\n         (Rhs& Type)\n         (self! Poly)\n         (rhs! Poly))\n  (! (or (not (has_type self! Self%&))\n         (not (has_type rhs! Rhs&))\n         (has_type (vstd!std_specs.ops.DivSpec.div_req.?\n                     Self%&.\n                     Self%&\n                     Rhs&.\n                     Rhs&\n                     self!\n                     rhs!)\n                   BOOL))\n     :pattern ((vstd!std_specs.ops.DivSpec.div_req.?\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!))\n     :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_req.?_pre_post_definition\n     :qid internal_vstd!std_specs.ops.DivSpec.div_req.?_pre_post_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)",
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr)\n                    (Self%& Type)\n                    (Rhs&. Dcr)\n                    (Rhs& Type)\n                    (self! Poly)\n                    (rhs! Poly))\n             (! (or (not (has_type self! Self%&))\n                    (not (has_type rhs! Rhs&))\n                    (has_type (vstd!std_specs.ops.DivSpec.div_req.?\n                                Self%&.\n                                Self%&\n                                Rhs&.\n                                Rhs&\n                                self!\n                                rhs!)\n                              BOOL))\n                :pattern ((vstd!std_specs.ops.DivSpec.div_req.?\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!))\n                :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_req.?_pre_post_definition\n                :qid internal_vstd!std_specs.ops.DivSpec.div_req.?_pre_post_definition))))\n  (not a!1))",
+                  "(let ((a!1 (has_type (I (iClip 64 (Sub S! 1))) (SINT 64))))\n  (not a!1))",
+                  "(not (has_type (I n!) (SINT 64)))",
+                  "(let ((a!1 (vstd!std_specs.ops.DivSpec.div_req.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!))))\n  (has_type a!1 BOOL))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((self! Poly) (rhs! Poly))\n  (! (let ((a!1 (or (not (= (%I self!) (- 9223372036854775808)))\n                    (not (= (%I rhs!) (Sub 0 1))))))\n     (let ((a!2 (not (or (= (%I rhs!) 0) (not a!1)))))\n       (= (vstd!std_specs.ops.DivSpec.div_req.?\n            $\n            (SINT 64)\n            $\n            (SINT 64)\n            self!\n            rhs!)\n          (B a!2))))\n     :pattern ((vstd!std_specs.ops.DivSpec.div_req.?\n                 $\n                 (SINT 64)\n                 $\n                 (SINT 64)\n                 self!\n                 rhs!))\n     :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_req.?_definition\n     :qid internal_vstd!std_specs.ops.DivSpec.div_req.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((self! Poly) (rhs! Poly))\n             (! (let ((a!1 (or (not (= (%I self!) (- 9223372036854775808)))\n                               (not (= (%I rhs!) (Sub 0 1))))))\n                (let ((a!2 (not (or (= (%I rhs!) 0) (not a!1)))))\n                  (= (vstd!std_specs.ops.DivSpec.div_req.?\n                       $\n                       (SINT 64)\n                       $\n                       (SINT 64)\n                       self!\n                       rhs!)\n                     (B a!2))))\n                :pattern ((vstd!std_specs.ops.DivSpec.div_req.?\n                            $\n                            (SINT 64)\n                            $\n                            (SINT 64)\n                            self!\n                            rhs!))\n                :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_req.?_definition\n                :qid internal_vstd!std_specs.ops.DivSpec.div_req.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (vstd!std_specs.ops.DivSpec.div_req.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!2 (%I (I (iClip 64 (Sub S! 1)))))\n      (a!3 (not (= (%I (I n!)) (Sub 0 1)))))\n(let ((a!4 (not (or (not (= a!2 (- 9223372036854775808))) a!3))))\n(let ((a!5 (or (= (%I (I n!)) 0) a!4)))\n  (= a!1 (B (not a!5))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr)\n         (Self%& Type)\n         (Rhs&. Dcr)\n         (Rhs& Type)\n         (self! Poly)\n         (rhs! Poly)\n         (ret! Poly))\n  (! (let ((a!1 (or (not (%B (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                               Self%&.\n                               Self%&\n                               Rhs&.\n                               Rhs&)))\n                    (= ret!\n                       (vstd!std_specs.ops.DivSpec.div_spec.?\n                         Self%&.\n                         Self%&\n                         Rhs&.\n                         Rhs&\n                         self!\n                         rhs!)))))\n     (let ((a!2 (or (not (has_type ret!\n                                   (proj%core!ops.arith.Div./Output\n                                     Self%&.\n                                     Self%&\n                                     Rhs&.\n                                     Rhs&)))\n                    (not a!1))))\n       (not (= a!2\n               (ens%core!ops.arith.Div.div.\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!\n                 ret!)))))\n     :pattern ((ens%core!ops.arith.Div.div.\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!\n                 ret!))\n     :skolemid skolem_internal_ens__core!ops.arith.Div.div._definition\n     :qid internal_ens__core!ops.arith.Div.div._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)",
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)",
+                  "tmp%1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr)\n                    (Self%& Type)\n                    (Rhs&. Dcr)\n                    (Rhs& Type)\n                    (self! Poly)\n                    (rhs! Poly)\n                    (ret! Poly))\n             (! (let ((a!1 (or (not (%B (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                                          Self%&.\n                                          Self%&\n                                          Rhs&.\n                                          Rhs&)))\n                               (= ret!\n                                  (vstd!std_specs.ops.DivSpec.div_spec.?\n                                    Self%&.\n                                    Self%&\n                                    Rhs&.\n                                    Rhs&\n                                    self!\n                                    rhs!)))))\n                (let ((a!2 (or (not (has_type ret!\n                                              (proj%core!ops.arith.Div./Output\n                                                Self%&.\n                                                Self%&\n                                                Rhs&.\n                                                Rhs&)))\n                               (not a!1))))\n                  (not (= a!2\n                          (ens%core!ops.arith.Div.div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!\n                            ret!)))))\n                :pattern ((ens%core!ops.arith.Div.div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!\n                            ret!))\n                :skolemid skolem_internal_ens__core!ops.arith.Div.div._definition\n                :qid internal_ens__core!ops.arith.Div.div._definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (has_type tmp%1\n                          (proj%core!ops.arith.Div./Output\n                            $\n                            (SINT 64)\n                            $\n                            (SINT 64)))))\n      (a!2 (not (%B (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                      $\n                      (SINT 64)\n                      $\n                      (SINT 64)))))\n      (a!3 (vstd!std_specs.ops.DivSpec.div_spec.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!5 (ens%core!ops.arith.Div.div.\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)\n             tmp%1)))\n(let ((a!4 (or a!1 (not (or a!2 (= tmp%1 a!3))))))\n  (not (= a!4 a!5))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)",
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)",
+                  "tmp%3"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr)\n                    (Self%& Type)\n                    (Rhs&. Dcr)\n                    (Rhs& Type)\n                    (self! Poly)\n                    (rhs! Poly)\n                    (ret! Poly))\n             (! (let ((a!1 (or (not (%B (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                                          Self%&.\n                                          Self%&\n                                          Rhs&.\n                                          Rhs&)))\n                               (= ret!\n                                  (vstd!std_specs.ops.DivSpec.div_spec.?\n                                    Self%&.\n                                    Self%&\n                                    Rhs&.\n                                    Rhs&\n                                    self!\n                                    rhs!)))))\n                (let ((a!2 (or (not (has_type ret!\n                                              (proj%core!ops.arith.Div./Output\n                                                Self%&.\n                                                Self%&\n                                                Rhs&.\n                                                Rhs&)))\n                               (not a!1))))\n                  (not (= a!2\n                          (ens%core!ops.arith.Div.div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!\n                            ret!)))))\n                :pattern ((ens%core!ops.arith.Div.div.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!\n                            ret!))\n                :skolemid skolem_internal_ens__core!ops.arith.Div.div._definition\n                :qid internal_ens__core!ops.arith.Div.div._definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (has_type tmp%3\n                          (proj%core!ops.arith.Div./Output\n                            $\n                            (SINT 64)\n                            $\n                            (SINT 64)))))\n      (a!2 (not (%B (vstd!std_specs.ops.DivSpec.obeys_div_spec.?\n                      $\n                      (SINT 64)\n                      $\n                      (SINT 64)))))\n      (a!3 (vstd!std_specs.ops.DivSpec.div_spec.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!5 (ens%core!ops.arith.Div.div.\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)\n             tmp%3)))\n(let ((a!4 (or a!1 (not (or a!2 (= tmp%3 a!3))))))\n  (not (= a!4 a!5))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((self! Poly) (rhs! Poly))\n  (! (let ((a!1 (Sub 0 (EucDiv (Sub 0 (%I self!)) (%I rhs!)))))\n     (let ((a!2 (ite (>= (%I self!) 0)\n                     (iClip 64 (EucDiv (%I self!) (%I rhs!)))\n                     (iClip 64 a!1))))\n       (= (vstd!std_specs.ops.DivSpec.div_spec.?\n            $\n            (SINT 64)\n            $\n            (SINT 64)\n            self!\n            rhs!)\n          (I a!2))))\n     :pattern ((vstd!std_specs.ops.DivSpec.div_spec.?\n                 $\n                 (SINT 64)\n                 $\n                 (SINT 64)\n                 self!\n                 rhs!))\n     :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_spec.?_definition\n     :qid internal_vstd!std_specs.ops.DivSpec.div_spec.?_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((self! Poly) (rhs! Poly))\n             (! (let ((a!1 (Sub 0 (EucDiv (Sub 0 (%I self!)) (%I rhs!)))))\n                (let ((a!2 (ite (>= (%I self!) 0)\n                                (iClip 64 (EucDiv (%I self!) (%I rhs!)))\n                                (iClip 64 a!1))))\n                  (= (vstd!std_specs.ops.DivSpec.div_spec.?\n                       $\n                       (SINT 64)\n                       $\n                       (SINT 64)\n                       self!\n                       rhs!)\n                     (I a!2))))\n                :pattern ((vstd!std_specs.ops.DivSpec.div_spec.?\n                            $\n                            (SINT 64)\n                            $\n                            (SINT 64)\n                            self!\n                            rhs!))\n                :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_spec.?_definition\n                :qid internal_vstd!std_specs.ops.DivSpec.div_spec.?_definition))))\n  (not a!1))",
+                  "(let ((a!1 (vstd!std_specs.ops.DivSpec.div_spec.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!2 (%I (I (iClip 64 (Sub S! 1))))))\n(let ((a!3 (iClip 64 (EucDiv a!2 (%I (I n!)))))\n      (a!4 (Sub 0 (EucDiv (Sub 0 a!2) (%I (I n!))))))\n  (= a!1 (I (ite (>= a!2 0) a!3 (iClip 64 a!4))))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y x (* (- 1) (Add x y))) 0)\n     :pattern ((Add x y))\n     :skolemid skolem_prelude_add\n     :qid prelude_add))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I tmp%1)",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(let ((a!1 (+ (%I tmp%1) (* (- 1) (Add (%I tmp%1) 1)))))\n  (= a!1 (- 1)))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(Mul q_int@ n_int@)",
+                  "r@"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(let ((a!1 (+ r@ (Mul q_int@ n_int@) (* (- 1) (Add (Mul q_int@ n_int@) r@)))))\n  (= a!1 0))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "r@",
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+                  "(= (+ r@ (* (- 1) (Add r@ 1))) (- 1))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (EucDiv x y) (* (- 1) (div x y))) 0)\n     :pattern ((EucDiv x y))\n     :skolemid skolem_prelude_eucdiv\n     :qid prelude_eucdiv))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I (iClip 64 (Sub S! 1))))",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (EucDiv x y) (* (- 1) (div x y))) 0)\n                :pattern ((EucDiv x y))\n                :skolemid skolem_prelude_eucdiv\n                :qid prelude_eucdiv))))\n  (not a!1))",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1))))))\n(let ((a!2 (* (- 1) (div a!1 (%I (I n!))))))\n(let ((a!3 (+ (EucDiv a!1 (%I (I n!))) a!2)))\n  (= a!3 0))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (let ((a!1 (>= (+ x (* (- 1) (EucDiv x y))) 0)))\n     (let ((a!2 (or (not (>= (EucDiv x y) 0)) (not a!1))))\n       (or (not (>= x 0)) (<= y 0) (not a!2))))\n     :pattern ((EucDiv x y))\n     :skolemid skolem_prelude_div_unsigned_in_bounds\n     :qid prelude_div_unsigned_in_bounds))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I (iClip 64 (Sub S! 1))))",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (let ((a!1 (>= (+ x (* (- 1) (EucDiv x y))) 0)))\n                (let ((a!2 (or (not (>= (EucDiv x y) 0)) (not a!1))))\n                  (or (not (>= x 0)) (<= y 0) (not a!2))))\n                :pattern ((EucDiv x y))\n                :skolemid skolem_prelude_div_unsigned_in_bounds\n                :qid prelude_div_unsigned_in_bounds))))\n  (not a!1))",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1))))))\n  (not (>= a!1 0)))",
+                  "(<= (%I (I n!)) 0)",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1))))))\n(let ((a!2 (>= (EucDiv a!1 (%I (I n!))) 0))\n      (a!3 (* (- 1) (EucDiv a!1 (%I (I n!))))))\n(let ((a!4 (or (not a!2) (not (>= (+ a!1 a!3) 0)))))\n  (not a!4))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr)\n         (Self%& Type)\n         (Rhs&. Dcr)\n         (Rhs& Type)\n         (self! Poly)\n         (rhs! Poly))\n  (! (= (req%core!ops.arith.Rem.rem. Self%&. Self%& Rhs&. Rhs& self! rhs!)\n        (or (not %%global_location_label%%4)\n            (%B (vstd!std_specs.ops.RemSpec.rem_req.?\n                  Self%&.\n                  Self%&\n                  Rhs&.\n                  Rhs&\n                  self!\n                  rhs!))))\n     :pattern ((req%core!ops.arith.Rem.rem.\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!))\n     :skolemid skolem_internal_req__core!ops.arith.Rem.rem._definition\n     :qid internal_req__core!ops.arith.Rem.rem._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)",
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr)\n                    (Self%& Type)\n                    (Rhs&. Dcr)\n                    (Rhs& Type)\n                    (self! Poly)\n                    (rhs! Poly))\n             (! (= (req%core!ops.arith.Rem.rem.\n                     Self%&.\n                     Self%&\n                     Rhs&.\n                     Rhs&\n                     self!\n                     rhs!)\n                   (or (not %%global_location_label%%4)\n                       (%B (vstd!std_specs.ops.RemSpec.rem_req.?\n                             Self%&.\n                             Self%&\n                             Rhs&.\n                             Rhs&\n                             self!\n                             rhs!))))\n                :pattern ((req%core!ops.arith.Rem.rem.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!))\n                :skolemid skolem_internal_req__core!ops.arith.Rem.rem._definition\n                :qid internal_req__core!ops.arith.Rem.rem._definition))))\n  (not a!1))",
+                  "(let ((a!1 (req%core!ops.arith.Rem.rem.\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!2 (vstd!std_specs.ops.RemSpec.rem_req.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!))))\n  (= a!1 (or (not %%global_location_label%%4) (%B a!2))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((Self%&. Dcr)\n         (Self%& Type)\n         (Rhs&. Dcr)\n         (Rhs& Type)\n         (self! Poly)\n         (rhs! Poly)\n         (ret! Poly))\n  (! (let ((a!1 (or (not (%B (vstd!std_specs.ops.RemSpec.obeys_rem_spec.?\n                               Self%&.\n                               Self%&\n                               Rhs&.\n                               Rhs&)))\n                    (= ret!\n                       (vstd!std_specs.ops.RemSpec.rem_spec.?\n                         Self%&.\n                         Self%&\n                         Rhs&.\n                         Rhs&\n                         self!\n                         rhs!)))))\n     (let ((a!2 (or (not (has_type ret!\n                                   (proj%core!ops.arith.Rem./Output\n                                     Self%&.\n                                     Self%&\n                                     Rhs&.\n                                     Rhs&)))\n                    (not a!1))))\n       (not (= a!2\n               (ens%core!ops.arith.Rem.rem.\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!\n                 ret!)))))\n     :pattern ((ens%core!ops.arith.Rem.rem.\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!\n                 ret!))\n     :skolemid skolem_internal_ens__core!ops.arith.Rem.rem._definition\n     :qid internal_ens__core!ops.arith.Rem.rem._definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "$",
+                  "(SINT 64)",
+                  "$",
+                  "(SINT 64)",
+                  "(I (iClip 64 (Sub S! 1)))",
+                  "(I n!)",
+                  "tmp%5"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((Self%&. Dcr)\n                    (Self%& Type)\n                    (Rhs&. Dcr)\n                    (Rhs& Type)\n                    (self! Poly)\n                    (rhs! Poly)\n                    (ret! Poly))\n             (! (let ((a!1 (or (not (%B (vstd!std_specs.ops.RemSpec.obeys_rem_spec.?\n                                          Self%&.\n                                          Self%&\n                                          Rhs&.\n                                          Rhs&)))\n                               (= ret!\n                                  (vstd!std_specs.ops.RemSpec.rem_spec.?\n                                    Self%&.\n                                    Self%&\n                                    Rhs&.\n                                    Rhs&\n                                    self!\n                                    rhs!)))))\n                (let ((a!2 (or (not (has_type ret!\n                                              (proj%core!ops.arith.Rem./Output\n                                                Self%&.\n                                                Self%&\n                                                Rhs&.\n                                                Rhs&)))\n                               (not a!1))))\n                  (not (= a!2\n                          (ens%core!ops.arith.Rem.rem.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!\n                            ret!)))))\n                :pattern ((ens%core!ops.arith.Rem.rem.\n                            Self%&.\n                            Self%&\n                            Rhs&.\n                            Rhs&\n                            self!\n                            rhs!\n                            ret!))\n                :skolemid skolem_internal_ens__core!ops.arith.Rem.rem._definition\n                :qid internal_ens__core!ops.arith.Rem.rem._definition))))\n  (not a!1))",
+                  "(let ((a!1 (not (has_type tmp%5\n                          (proj%core!ops.arith.Rem./Output\n                            $\n                            (SINT 64)\n                            $\n                            (SINT 64)))))\n      (a!2 (not (%B (vstd!std_specs.ops.RemSpec.obeys_rem_spec.?\n                      $\n                      (SINT 64)\n                      $\n                      (SINT 64)))))\n      (a!3 (vstd!std_specs.ops.RemSpec.rem_spec.?\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)))\n      (a!5 (ens%core!ops.arith.Rem.rem.\n             $\n             (SINT 64)\n             $\n             (SINT 64)\n             (I (iClip 64 (Sub S! 1)))\n             (I n!)\n             tmp%5)))\n(let ((a!4 (or a!1 (not (or a!2 (= tmp%5 a!3))))))\n  (not (= a!4 a!5))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (EucMod x y) (* (- 1) (mod x y))) 0)\n     :pattern ((EucMod x y))\n     :skolemid skolem_prelude_eucmod\n     :qid prelude_eucmod))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I (iClip 64 (Sub S! 1))))",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (EucMod x y) (* (- 1) (mod x y))) 0)\n                :pattern ((EucMod x y))\n                :skolemid skolem_prelude_eucmod\n                :qid prelude_eucmod))))\n  (not a!1))",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1))))))\n(let ((a!2 (* (- 1) (EucMod a!1 (%I (I n!))))))\n(let ((a!3 (+ (mod a!1 (%I (I n!))) a!2)))\n  (= a!3 0))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (let ((a!1 (<= (+ y (* (- 1) (EucMod x y))) 0)))\n     (let ((a!2 (or (not (>= (EucMod x y) 0)) a!1)))\n       (or (not (>= x 0)) (<= y 0) (not a!2))))\n     :pattern ((EucMod x y))\n     :skolemid skolem_prelude_mod_unsigned_in_bounds\n     :qid prelude_mod_unsigned_in_bounds))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I (I (iClip 64 (Sub S! 1))))",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (let ((a!1 (<= (+ y (* (- 1) (EucMod x y))) 0)))\n                (let ((a!2 (or (not (>= (EucMod x y) 0)) a!1)))\n                  (or (not (>= x 0)) (<= y 0) (not a!2))))\n                :pattern ((EucMod x y))\n                :skolemid skolem_prelude_mod_unsigned_in_bounds\n                :qid prelude_mod_unsigned_in_bounds))))\n  (not a!1))",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1))))))\n  (not (>= a!1 0)))",
+                  "(<= (%I (I n!)) 0)",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1))))))\n(let ((a!2 (>= (EucMod a!1 (%I (I n!))) 0))\n      (a!3 (* (- 1) (EucMod a!1 (%I (I n!))))))\n(let ((a!4 (<= (+ (%I (I n!)) a!3) 0)))\n  (not (or (not a!2) a!4)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul\n     :qid prelude_mul))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I tmp%1)",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(let ((a!1 (+ (Mul (%I tmp%1) (%I (I n!))) (* (- 1) (%I tmp%1) (%I (I n!))))))\n  (= a!1 0))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I tmp%1)",
+                  "(Sub n_int@ 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(= (+ (Mul (%I tmp%1) (Sub n_int@ 1)) (* (- 1) (%I tmp%1) (Sub n_int@ 1))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I k@)",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ (Mul x y) (* (- 1) y x)) 0)\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul\n                :qid prelude_mul))))\n  (not a!1))",
+                  "(let ((a!1 (+ (Mul (%I k@) (%I (I n!))) (* (- 1) (%I k@) (%I (I n!))))))\n  (= a!1 0))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "operation_related_library",
+            "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n     :pattern ((Mul x y))\n     :skolemid skolem_prelude_mul_nats\n     :qid prelude_mul_nats))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "(%I tmp%1)",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= (%I tmp%1) 0))",
+                  "(not (>= (%I (I n!)) 0))",
+                  "(>= (Mul (%I tmp%1) (%I (I n!))) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I tmp%1)",
+                  "(Sub n_int@ 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= (%I tmp%1) 0))",
+                  "(not (>= (Sub n_int@ 1) 0))",
+                  "(>= (Mul (%I tmp%1) (Sub n_int@ 1)) 0)"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(%I k@)",
+                  "(%I (I n!))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Int) (y Int))\n             (! (or (not (>= x 0)) (not (>= y 0)) (>= (Mul x y) 0))\n                :pattern ((Mul x y))\n                :skolemid skolem_prelude_mul_nats\n                :qid prelude_mul_nats))))\n  (not a!1))",
+                  "(not (>= (%I k@) 0))",
+                  "(not (>= (%I (I n!)) 0))",
+                  "(>= (Mul (%I k@) (%I (I n!))) 0)"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((bits Int) (i Int))\n  (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n           (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n       (not (= (or (not a!1) a!2) (iInv bits i))))\n     :pattern ((iInv bits i))\n     :skolemid skolem_prelude_i_inv\n     :qid prelude_i_inv))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "n!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) n!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) n!)) 0))))\n  (not (= a!2 (iInv 64 n!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "S!"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (not (<= (+ (iLo 64) (* (- 1) S!)) 0))))\n(let ((a!2 (or a!1 (<= (+ (iHi 64) (* (- 1) S!)) 0))))\n  (not (= a!2 (iInv 64 S!)))))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "64",
+                  "(Sub S! 1)"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((bits Int) (i Int))\n             (! (let ((a!1 (>= (+ i (* (- 1) (iLo bits))) 0))\n                      (a!2 (>= (+ i (* (- 1) (iHi bits))) 0)))\n                  (not (= (or (not a!1) a!2) (iInv bits i))))\n                :pattern ((iInv bits i))\n                :skolemid skolem_prelude_i_inv\n                :qid prelude_i_inv))))\n  (not a!1))",
+                  "(let ((a!1 (<= (+ (iLo 64) (* (- 1) (Sub S! 1))) 0))\n      (a!2 (<= (+ (iHi 64) (* (- 1) (Sub S! 1))) 0)))\n  (not (= (or (not a!1) a!2) (iInv 64 (Sub S! 1)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "other_background",
+            "quantifier_smt": "(forall ((x Bool))\n  (! (= x (%B (B x)))\n     :pattern ((B x))\n     :skolemid skolem_prelude_unbox_box_bool\n     :qid prelude_unbox_box_bool))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "true"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Bool))\n             (! (= x (%B (B x)))\n                :pattern ((B x))\n                :skolemid skolem_prelude_unbox_box_bool\n                :qid prelude_unbox_box_bool))))\n  (not a!1))",
+                  "(%B (B true))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1)))))\n      (a!2 (not (= (%I (I n!)) (Sub 0 1)))))\n(let ((a!3 (not (or (not (= a!1 (- 9223372036854775808))) a!2))))\n(let ((a!4 (or (= (%I (I n!)) 0) a!3)))\n  (not a!4))))"
+                ],
+                "clause_literals_smt": [
+                  "(let ((a!1 (forall ((x Bool))\n             (! (= x (%B (B x)))\n                :pattern ((B x))\n                :skolemid skolem_prelude_unbox_box_bool\n                :qid prelude_unbox_box_bool))))\n  (not a!1))",
+                  "(let ((a!1 (%I (I (iClip 64 (Sub S! 1)))))\n      (a!2 (not (= (%I (I n!)) (Sub 0 1)))))\n(let ((a!3 (not (or (not (= a!1 (- 9223372036854775808))) a!2))))\n(let ((a!4 (or (= (%I (I n!)) 0) a!3)))\n(let ((a!5 (= a!4 (%B (B (not a!4))))))\n  (not a!5)))))"
+                ]
+              }
+            ]
+          },
+          {
+            "selection_category": "representation",
+            "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!seq.impl&%0.spec_index."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!seq.impl&%0.spec_index.)\n   (fuel_bool_default fuel%vstd!seq.impl&%0.spec_index.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!seq.axiom_seq_index_decreases."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!seq.axiom_seq_index_decreases.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_index_decreases.))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "fuel%vstd!seq.axiom_seq_subrange_decreases."
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+                  "(= (fuel_bool fuel%vstd!seq.axiom_seq_subrange_decreases.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_subrange_decreases.))"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "scope": "diagnostic replay; loaded input AST, not original Verus search",
+    "absence_meaning": "no callback instantiation observed; elimination/activation unknown",
+    "queries": [
+      {
+        "id": "query-0001",
+        "input_quantifiers_found": 153,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 116,
+        "callback_errors": 0,
+        "observed_profile_for_base_groups": [
+          {
+            "base_group_index": 0,
+            "formula_sha256": "d0436948c31cde2ed9be444b22c41a931e279492749f50663b5fc2113f693c5e",
+            "observed_exact_formula_events": 4,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 1,
+            "formula_sha256": "3952342b94d0bfcaa12eda76971c1fdab83b6fe3c9684931ec78bc2137f064fd",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 2,
+            "formula_sha256": "e67dc9b01cd62cc707d28d2016229ba2a646defb2526147056f28e3fd55cea96",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 3,
+            "formula_sha256": "2371c75c1811378e8a0b1617b47f8416a354346e2b41d3d134cb742527df90d1",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 4,
+            "formula_sha256": "b0c92e4192441b824b734a175dde85acd5bffb0c9d4c4a3c1a5835677546eece",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 5,
+            "formula_sha256": "1016f1a25ff50d3cbe64c392a84367d6ddc1fc40ce736ad2397dc5064827e524",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 6,
+            "formula_sha256": "b3f736385edde168245b181cb2bff603d416fbdd1067b807968e9c45f9048c2f",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 7,
+            "formula_sha256": "52ba1ac378adfce4b9b5851927c3ca8b6bee8254af303dd9c7ab31b528a8325a",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 8,
+            "formula_sha256": "4859b97b632a59c3860aacaee53b688019baa851b6900141791913dcf79bb21d",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 9,
+            "formula_sha256": "c8a76f3d4b7499e8529c01af050f9ec157e8147e9990e1598a9fd3079e2493f4",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 10,
+            "formula_sha256": "7fd9e9edab738de1ee627a63389510daa6330ca12ba90188d3f2c3c7bfb2719f",
+            "observed_exact_formula_events": 6,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 11,
+            "formula_sha256": "2057087f4d145dcfecb9de886c1e9dae494e9e40efa6bd082daccea92c09326d",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 12,
+            "formula_sha256": "3cb5e41fed1465946bd304cc25a12a4f02bee9a7fe3795bf5a152737c30b1d25",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 13,
+            "formula_sha256": "0e177bc8619bf02409ba689fe17ce79ef76fd7ab74f155c5bcbf9bdf22210c31",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 14,
+            "formula_sha256": "ae962d889945e4d89e4e444ac50e0c29df7ff95700cad1855073c233c5824ae6",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 15,
+            "formula_sha256": "1f3e1e60cd7c005c59b4517573fd76653a7d79f98bc09f557fb0dcfc8e0d92a4",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 16,
+            "formula_sha256": "2b83ab71e412d1be8c6b45803a538f46648701a102ad0781f1bfc00716fb9e68",
+            "observed_exact_formula_events": 1,
+            "saved_instances_exposed_in_base": 1
+          },
+          {
+            "base_group_index": 17,
+            "formula_sha256": "c878e8aa78dc7c6f748391cbbb6bd1bfb0de0e508f1eed4a381fa46d35549ca3",
+            "observed_exact_formula_events": 5,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 18,
+            "formula_sha256": "2cf8ba049fe00a86094a0d669e26c5a2a78b73bfb990b122bddba18f4c807a41",
+            "observed_exact_formula_events": 5,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 19,
+            "formula_sha256": "d1aa2de1dc37d6d101b88071d63689ce1ef66a8beb0fc435cf6c065eb058598f",
+            "observed_exact_formula_events": 11,
+            "saved_instances_exposed_in_base": 3
+          },
+          {
+            "base_group_index": 20,
+            "formula_sha256": "a7499066800606cb9eb7f21d7a04c3280762e64d25444da178c35375c491c984",
+            "observed_exact_formula_events": 2,
+            "saved_instances_exposed_in_base": 2
+          },
+          {
+            "base_group_index": 21,
+            "formula_sha256": "8ed59b638135e34bdb2410eac4a192e76eaabda2892b09f223c34f7eef96b749",
+            "observed_exact_formula_events": 23,
+            "saved_instances_exposed_in_base": 3
+          }
+        ]
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "02ec9222788b7b0e7ea5bd5a223b28176dbf7df7954d3e7076a8990ba586fab1",
+        "qid": "user_candidate__Coins_15",
+        "quantifier_smt": "(forall ((k$ Poly))\n  (! (let ((a!1 (=> (and (<= 1 (%I k$)) (< (%I k$) mc_int@))\n                    (not (candidate!Achievable.? k$ (I n_int@) (I s_int@))))))\n       (=> (has_type k$ INT) a!1))\n     :pattern ((candidate!Achievable.? k$ (I n_int@) (I s_int@)))\n     :skolemid skolem_user_candidate__Coins_15\n     :qid user_candidate__Coins_15))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "k$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!Achievable.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!Achievable.?",
+            "ground_terms_in_input_count": 2,
+            "examples_smt": [
+              "(candidate!Achievable.? (I min_coins!) (I n!) (I S!))",
+              "(candidate!Achievable.? k@ (I n_int@) (I s_int@))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "3428cb655915df6b55179ff3333e274ad31273fd02c0dbcf17f0455aef2855b1",
+        "qid": "internal_candidate!AllValid.?_definition",
+        "quantifier_smt": "(forall ((coins! Poly) (n! Poly))\n  (! (= (candidate!AllValid.? coins! n!)\n        (forall ((i$ Poly))\n          (! (let ((a!1 (and (<= 1 (%I (vstd!seq.Seq.index.? $ INT coins! i$)))\n                             (<= (%I (vstd!seq.Seq.index.? $ INT coins! i$))\n                                 (%I n!)))))\n             (let ((a!2 (=> (and (<= 0 (%I i$))\n                                 (< (%I i$) (vstd!seq.Seq.len.? $ INT coins!)))\n                            a!1)))\n               (=> (has_type i$ INT) a!2)))\n             :pattern ((vstd!seq.Seq.index.? $ INT coins! i$))\n             :skolemid skolem_user_candidate__AllValid_12\n             :qid user_candidate__AllValid_12)))\n     :pattern ((candidate!AllValid.? coins! n!))\n     :skolemid skolem_internal_candidate!AllValid.?_definition\n     :qid internal_candidate!AllValid.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "coins!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!AllValid.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!AllValid.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "a9dfd91068f9ef70922b72235f0af7f2aa00748e80fce3545fb4e9c88526ab03",
+        "qid": "user_candidate__AllValid_12",
+        "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (and (<= 1 (%I (vstd!seq.Seq.index.? $ INT (:var 2) i$)))\n                     (<= (%I (vstd!seq.Seq.index.? $ INT (:var 2) i$))\n                         (%I (:var 1))))))\n     (let ((a!2 (=> (and (<= 0 (%I i$))\n                         (< (%I i$) (vstd!seq.Seq.len.? $ INT (:var 2))))\n                    a!1)))\n       (=> (has_type i$ INT) a!2)))\n     :pattern ((vstd!seq.Seq.index.? $ INT (:var 2) i$))\n     :skolemid skolem_user_candidate__AllValid_12\n     :qid user_candidate__AllValid_12))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "i$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!seq.Seq.index.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!seq.Seq.index.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "b5e390dfe045da535b4f249db58517ebfcf174b2583bd6d02ee8b2bdbfa0cac9",
+        "qid": "internal_ens__candidate!Coins._definition",
+        "quantifier_smt": "(forall ((n! Int) (S! Int) (min_coins! Int))\n  (! (let ((a!1 (and (iInv 64 min_coins!)\n                     (candidate!Achievable.? (I min_coins!) (I n!) (I S!))\n                     (forall ((k$ Poly))\n                       (! (let ((a!1 (=> (and (<= 1 (%I k$))\n                                              (< (%I k$) min_coins!))\n                                         (not (candidate!Achievable.?\n                                                k$\n                                                (I n!)\n                                                (I S!))))))\n                            (=> (has_type k$ INT) a!1))\n                          :pattern ((candidate!Achievable.? k$ (I n!) (I S!)))\n                          :skolemid skolem_user_candidate__Coins_13\n                          :qid user_candidate__Coins_13)))))\n       (= (ens%candidate!Coins. n! S! min_coins!) a!1))\n     :pattern ((ens%candidate!Coins. n! S! min_coins!))\n     :skolemid skolem_internal_ens__candidate!Coins._definition\n     :qid internal_ens__candidate!Coins._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "S!",
+            "sort": "Int"
+          },
+          {
+            "name": "min_coins!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "ens%candidate!Coins."
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "ens%candidate!Coins.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "d58f8fdf67d403679e7c43c921cf449ed1850a6b56838b63c48584969591a896",
+        "qid": "user_candidate__Coins_13",
+        "quantifier_smt": "(forall ((k$ Poly))\n  (! (let ((a!1 (=> (and (<= 1 (%I k$)) (< (%I k$) (:var 1)))\n                    (not (candidate!Achievable.? k$ (I (:var 3)) (I (:var 2)))))))\n       (=> (has_type k$ INT) a!1))\n     :pattern ((candidate!Achievable.? k$ (I (:var 3)) (I (:var 2))))\n     :skolemid skolem_user_candidate__Coins_13\n     :qid user_candidate__Coins_13))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "k$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!Achievable.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!Achievable.?",
+            "ground_terms_in_input_count": 2,
+            "examples_smt": [
+              "(candidate!Achievable.? (I min_coins!) (I n!) (I S!))",
+              "(candidate!Achievable.? k@ (I n_int@) (I s_int@))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "f586ce42a20ee0d517a5a3c05b24c6166cebcd4b184ab45a542140347e86e4ec",
+        "qid": "user_candidate__Coins_14",
+        "quantifier_smt": "(forall ((k$ Poly))\n  (! (let ((a!1 (=> (and (<= 1 (%I k$)) (< (%I k$) min_coins!))\n                    (not (candidate!Achievable.? k$ (I n!) (I S!))))))\n       (=> (has_type k$ INT) a!1))\n     :pattern ((candidate!Achievable.? k$ (I n!) (I S!)))\n     :skolemid skolem_user_candidate__Coins_14\n     :qid user_candidate__Coins_14))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "k$",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!Achievable.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_annotation",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!Achievable.?",
+            "ground_terms_in_input_count": 2,
+            "examples_smt": [
+              "(candidate!Achievable.? (I min_coins!) (I n!) (I S!))",
+              "(candidate!Achievable.? k@ (I n_int@) (I s_int@))"
+            ]
+          }
+        ]
+      },
+      {
+        "formula_sha256": "682c48e553bc564a7f64aae3ee3874af71bfff81dd8fc5177034eee77f434120",
+        "qid": "internal_candidate!Sum.?_definition",
+        "quantifier_smt": "(forall ((a! Poly))\n  (! (=> (has_type a! (TYPE%vstd!seq.Seq. $ INT))\n         (= (candidate!Sum.? a!)\n            (candidate!rec%Sum.? a! (succ fuel_nat%candidate!Sum.))))\n     :pattern ((candidate!Sum.? a!))\n     :skolemid skolem_internal_candidate!Sum.?_definition\n     :qid internal_candidate!Sum.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "a!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!Sum.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!Sum.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "90ee2068db6b0f1ecac11094ccadc48670190dd8bb146a3c74a26bc7917384a5",
+        "qid": "internal_candidate!IsValidSelection.?_definition",
+        "quantifier_smt": "(forall ((coins! Poly) (n! Poly) (S! Poly))\n  (! (= (candidate!IsValidSelection.? coins! n! S!)\n        (and (>= (vstd!seq.Seq.len.? $ INT coins!) 1)\n             (candidate!AllValid.? coins! n!)\n             (= (candidate!Sum.? coins!) (%I S!))))\n     :pattern ((candidate!IsValidSelection.? coins! n! S!))\n     :skolemid skolem_internal_candidate!IsValidSelection.?_definition\n     :qid internal_candidate!IsValidSelection.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "coins!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          },
+          {
+            "name": "S!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!IsValidSelection.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!IsValidSelection.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "d5fd66e8c6df884265b6791097c7875961ddbade5c3124f4262997a55137f4a5",
+        "qid": "internal_req__candidate!Coins._definition",
+        "quantifier_smt": "(forall ((n! Int) (S! Int))\n  (! (= (req%candidate!Coins. n! S!)\n        (and (=> %%global_location_label%%5 (>= n! 1))\n             (=> %%global_location_label%%6 (>= S! 1))))\n     :pattern ((req%candidate!Coins. n! S!))\n     :skolemid skolem_internal_req__candidate!Coins._definition\n     :qid internal_req__candidate!Coins._definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "n!",
+            "sort": "Int"
+          },
+          {
+            "name": "S!",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "req%candidate!Coins."
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "req%candidate!Coins.",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "db207c253478db57cadeed73a96f2c82655cd65ad2594a4424baf4211cafeafa",
+        "qid": "internal_candidate!Witness.?_definition",
+        "quantifier_smt": "(forall ((k! Poly) (n! Poly) (S! Poly))\n  (! (let ((a!1 (and (>= (%I k!) 1)\n                     (>= (%I n!) 1)\n                     (<= (%I k!) (%I S!))\n                     (<= (%I S!) (Mul (%I k!) (%I n!)))))\n           (a!2 (Sub (%I S!) (Mul (Sub (%I k!) 1) (%I n!)))))\n     (let ((a!3 (mk_fun (%%lambda%%0 (Sub (%I k!) 1) (%I n!) a!2))))\n     (let ((a!4 (vstd!seq.Seq.new.?\n                  $\n                  INT\n                  $\n                  (TYPE%fun%1. $ INT $ INT)\n                  (I (nClip (%I k!)))\n                  (Poly%fun%1. a!3))))\n       (= (candidate!Witness.? k! n! S!)\n          (%Poly%vstd!seq.Seq<int.>. (ite a!1 a!4 (vstd!seq.Seq.empty.? $ INT)))))))\n     :pattern ((candidate!Witness.? k! n! S!))\n     :skolemid skolem_internal_candidate!Witness.?_definition\n     :qid internal_candidate!Witness.?_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "k!",
+            "sort": "Poly"
+          },
+          {
+            "name": "n!",
+            "sort": "Poly"
+          },
+          {
+            "name": "S!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "candidate!Witness.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "candidate_definition",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "candidate!Witness.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "185f906724b13c2fda5a032712869283c625f3486778170ed097be22aa29457a",
+        "qid": "internal_vstd!std_specs.ops.DivSpec.div_spec.?_pre_post_definition",
+        "quantifier_smt": "(forall ((Self%&. Dcr)\n         (Self%& Type)\n         (Rhs&. Dcr)\n         (Rhs& Type)\n         (self! Poly)\n         (rhs! Poly))\n  (! (=> (and (has_type self! Self%&) (has_type rhs! Rhs&))\n         (has_type (vstd!std_specs.ops.DivSpec.div_spec.?\n                     Self%&.\n                     Self%&\n                     Rhs&.\n                     Rhs&\n                     self!\n                     rhs!)\n                   (proj%core!ops.arith.Div./Output Self%&. Self%& Rhs&. Rhs&)))\n     :pattern ((vstd!std_specs.ops.DivSpec.div_spec.?\n                 Self%&.\n                 Self%&\n                 Rhs&.\n                 Rhs&\n                 self!\n                 rhs!))\n     :skolemid skolem_internal_vstd!std_specs.ops.DivSpec.div_spec.?_pre_post_definition\n     :qid internal_vstd!std_specs.ops.DivSpec.div_spec.?_pre_post_definition))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "Self%&.",
+            "sort": "Dcr"
+          },
+          {
+            "name": "Self%&",
+            "sort": "Type"
+          },
+          {
+            "name": "Rhs&.",
+            "sort": "Dcr"
+          },
+          {
+            "name": "Rhs&",
+            "sort": "Type"
+          },
+          {
+            "name": "self!",
+            "sort": "Poly"
+          },
+          {
+            "name": "rhs!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!std_specs.ops.DivSpec.div_spec.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!std_specs.ops.DivSpec.div_spec.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      },
+      {
+        "formula_sha256": "237bcc799318c4a8b9019c4932e76bf2ade0424a5da82d322d9595f0f0b0a57b",
+        "qid": "user_vstd__seq__axiom_seq_subrange_len_9",
+        "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (s! Poly) (j! Poly) (k! Poly))\n  (! (let ((a!1 (=> (and (sized A&.)\n                         (<= 0 (%I j!))\n                         (<= (%I j!) (%I k!))\n                         (<= (%I k!) (vstd!seq.Seq.len.? A&. A& s!)))\n                    (= (vstd!seq.Seq.len.?\n                         A&.\n                         A&\n                         (vstd!seq.Seq.subrange.? A&. A& s! j! k!))\n                       (Sub (%I k!) (%I j!))))))\n       (=> (and (has_type s! (TYPE%vstd!seq.Seq. A&. A&))\n                (has_type j! INT)\n                (has_type k! INT))\n           a!1))\n     :pattern ((vstd!seq.Seq.len.?\n                 A&.\n                 A&\n                 (vstd!seq.Seq.subrange.? A&. A& s! j! k!)))\n     :skolemid skolem_user_vstd__seq__axiom_seq_subrange_len_9\n     :qid user_vstd__seq__axiom_seq_subrange_len_9))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "A&.",
+            "sort": "Dcr"
+          },
+          {
+            "name": "A&",
+            "sort": "Type"
+          },
+          {
+            "name": "s!",
+            "sort": "Poly"
+          },
+          {
+            "name": "j!",
+            "sort": "Poly"
+          },
+          {
+            "name": "k!",
+            "sort": "Poly"
+          }
+        ],
+        "pattern_root_symbols": [
+          "vstd!seq.Seq.len.?"
+        ],
+        "weight": 1,
+        "query_id": "query-0001",
+        "selection_category": "operation_related_library",
+        "observed_exact_formula_events": 0,
+        "observed_unique_qid_events": 0,
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "vstd!seq.Seq.len.?",
+            "ground_terms_in_input_count": 0,
+            "examples_smt": []
+          }
+        ]
+      }
+    ],
+    "selection": {
+      "eligible": 23,
+      "selected": 12,
+      "ambiguous_or_missing_qid": 8,
+      "budget_omissions": 0,
+      "limit_omissions": 11,
+      "oversized_formula_omissions": 0
+    }
+  },
+  "source_tokens": 25289,
+  "provenance": {
+    "donor_id": "V-38",
+    "stage": "saved_initial_attempt_01_before_model_response",
+    "source_request_sha256": "a871f0f697260a1c67ba8eda1d7f8ad8c56c59ab5560c60a392b94b0e4604862"
+  }
+}
