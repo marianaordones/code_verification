@@ -27,7 +27,7 @@ again. From the repository root:
 bash scripts/submit_solver_needs_wrong_internals.sh
 ```
 
-Defaults: partition `high_performance`, QoS **high**, **48G host RAM**, one A100,
+Defaults: partition `high_performance`, QoS **high**, **48G host RAM**, one L40S,
 24 hours, 61,440 total context, 4,096 output tokens, one concurrent sequence,
 2,048 prefill batch tokens. No node is fixed. `WRONG_TIME` and `WRONG_GPU_TYPE`
 override time/GPU type; a smaller GPU is not guaranteed to fit this context.

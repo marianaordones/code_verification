@@ -15,5 +15,5 @@ done
 "${PYTHON_BIN:-python3}" -m shuffled_internals.study check --inputs "$inputs"
 mkdir -p logs
 sbatch --partition=high_performance --qos=high --mem=48G \
-    --gres="gpu:${WRONG_GPU_TYPE:-A100}:1" --time="${WRONG_TIME:-1-00:00:00}" \
+    --gres="gpu:${WRONG_GPU_TYPE:-L40S}:1" --time="${WRONG_TIME:-1-00:00:00}" \
     scripts/slurm/solver_needs_wrong_internals.slurm --inputs "$inputs" --output "$output"
