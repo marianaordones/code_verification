@@ -7,18 +7,29 @@ training="results/safe-aux-sft-v2"
 sources="results/safe-multiedit-eval-v1"
 outputs="results/safe-aux-eval-v2"
 after="26043"
-case "$which" in all|solver-needs|verusbench) ;; *) echo 'Usage: bash scripts/submit_safe_auxiliary_eval.sh all|solver-needs|verusbench [--afterok JOB_ID] [--training-output PATH] [--source-root PATH] [--output-root PATH]' >&2; exit 2 ;; esac
+case "$which" in all|solver-needs|verusbench) ;; *) echo 'Usage: bash scripts/submit_safe_auxiliary_eval.sh all|solver-needs|verusbench [--afterok JOB_ID | --no-dependency] [--training-output PATH] [--source-root PATH] [--output-root PATH]' >&2; exit 2 ;; esac
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --afterok) after="${2:?}"; shift 2 ;;
+        --no-dependency) after=""; shift ;;
         --training-output) training="${2:?}"; shift 2 ;;
         --source-root) sources="${2:?}"; shift 2 ;;
         --output-root) outputs="${2:?}"; shift 2 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
     esac
 done
-[[ "$after" =~ ^[0-9]+$ ]] || { echo '--afterok must be a numeric training job ID' >&2; exit 2; }
+[[ -z "$after" || "$after" =~ ^[0-9]+$ ]] || { echo '--afterok must be a numeric training job ID' >&2; exit 2; }
 command -v sbatch >/dev/null || { echo 'Run on the cluster login node.' >&2; exit 2; }
+dependency=()
+dependency_label="none"
+if [[ -n "$after" ]]; then
+    dependency=(--dependency="afterok:$after" --kill-on-invalid-dep=yes)
+    dependency_label="afterok:$after"
+else
+    for file in adapter/adapter_config.json adapter/adapter_model.safetensors training-provenance.json; do
+        [[ -s "$training/$file" ]] || { echo "Missing completed training artifact: $training/$file" >&2; exit 2; }
+    done
+fi
 # The final adapter need not exist while training runs. Validate it inside each
 # dependent job, after Slurm releases the afterok dependency.
 "${PYTHON_BIN:-python3}" - "$sources" "$which" <<'PY'
@@ -49,10 +60,10 @@ for benchmark in solver-needs verusbench; do
     [[ "$which" == all || "$which" == "$benchmark" ]] || continue
     job="$(sbatch --parsable --partition=high_performance --qos=high --mem=42G \
         --gres="gpu:${EVAL_GPU_TYPE:-L40S}:1" --time="${EVAL_TIME:-2-00:00:00}" \
-        --dependency="afterok:$after" --kill-on-invalid-dep=yes \
+        "${dependency[@]}" \
         --job-name="aux-eval-$benchmark" scripts/slurm/safe_auxiliary_eval.slurm "$benchmark" \
         --source "$sources/$benchmark" --adapter "$training/adapter" --output "$outputs/$benchmark")"
     job="${job%%;*}"
-    printf '%s\t%s\t%s\t%s\t%s\n' "$benchmark" "$job" "$after" "$training/adapter" "$outputs/$benchmark" >> "$receipt"
-    echo "$benchmark: job=$job; dependency=afterok:$after; output=$outputs/$benchmark"
+    printf '%s\t%s\t%s\t%s\t%s\n' "$benchmark" "$job" "$dependency_label" "$training/adapter" "$outputs/$benchmark" >> "$receipt"
+    echo "$benchmark: job=$job; dependency=$dependency_label; output=$outputs/$benchmark"
 done

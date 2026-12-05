@@ -68,6 +68,11 @@ solely to provide a dependency: a previously successful training job ID works
 while Slurm still retains it. If expired, submit the evaluation .slurm directly
 with --source, --adapter and --output and no dependency.
 
+If the training already finished and Slurm no longer accepts its job ID, use
+`--no-dependency` instead of `--afterok 26043`. The submitter then checks the
+final adapter files and training provenance before submitting. Keep the same
+output directory to resume the interrupted evaluation.
+
 Local validation: auxiliary schema/settings, newline/path portability, reuse
 of the paired evaluator and resume/rejection handling are covered by tests.
 GPU inference and native verifier execution must be validated on the cluster.
