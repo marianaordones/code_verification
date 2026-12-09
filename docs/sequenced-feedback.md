@@ -73,3 +73,28 @@ bash scripts/submit_sequenced_feedback.sh --arm wrong_same
 
 No new inference for completed tasks/proposals. Changing code, tools or packets
 requires new output/preparation, not bypassing provenance checks.
+
+## Repeat with different donors only
+
+Do not modify the existing runner or preparation. To isolate donor assignment
+from model sampling, use the new CPU-only remapper:
+
+```bash
+bash scripts/prepare_sequenced_feedback_remap.sh
+bash scripts/submit_sequenced_feedback_remap.sh
+```
+
+It copies the original frozen preparation into
+`data/solver-needs-sequenced-feedback462-donors2`, retaining prompts, generation
+seed 20261209, configuration, candidates, packets and donor trajectories.
+Only assignments change, using donor seed 20261210. Every recipient receives a
+different donor than in the source preparation, still respecting source-family,
+code and paper-category constraints. Both wrong arms run again on L40S, in
+`results/solver-needs-sequenced-feedback462-seed20261209-donors2`.
+There is no new correct-arm inference; use the original correct result.
+Report jobs are CPU-only and may display correct as missing in the NEW output;
+this is intentional. They must not credit original correct records as rerun data.
+
+For another mapping, specify a new preparation output and donor seed, then use
+the original submitter with matching --inputs/--output/--arm for each wrong arm.
+Never reuse an output containing old inference with a different mapping.
