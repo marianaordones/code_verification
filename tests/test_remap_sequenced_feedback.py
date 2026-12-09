@@ -20,5 +20,16 @@ class RemapTests(unittest.TestCase):
                 self.assertNotEqual(d, old[k]['donor_id'])
                 self.assertEqual(cases[k]['paper_label']==cases[d]['paper_label'], same)
 
+    def test_excludes_two_previous_mappings(self):
+        cases = {str(i): {'family': str(i), 'candidate_token_sha256': str(i),
+                         'paper_label': 'AX' if i < 5 else 'NLA'} for i in range(10)}
+        for same in (True, False):
+            old = {k: {'donor_id': str((int(k)+1)%5 + (0 if int(k)<5 else 5)) if same else str((int(k)+5)%10)} for k in cases}
+            second = remap(cases, list(cases), old, same, 12)
+            third = remap(cases, list(cases), old, same, 13, [second])
+            for key, row in third.items():
+                self.assertNotIn(row['donor_id'], (key, old[key]['donor_id'], second[key]['donor_id']))
+                self.assertEqual(cases[key]['paper_label'] == cases[row['donor_id']]['paper_label'], same)
+
 
 if __name__ == '__main__': unittest.main()

@@ -98,3 +98,21 @@ this is intentional. They must not credit original correct records as rerun data
 For another mapping, specify a new preparation output and donor seed, then use
 the original submitter with matching --inputs/--output/--arm for each wrong arm.
 Never reuse an output containing old inference with a different mapping.
+
+### Third donor selection
+
+```bash
+bash scripts/prepare_sequenced_feedback_donors3.sh
+bash scripts/submit_sequenced_feedback_donors3.sh
+```
+
+Update `scripts/remap_sequenced_feedback.py` and the two donors3 shell scripts.
+Only the remapping helper changes; the evaluated runner and its implementation
+fingerprints remain unchanged. Source files/configuration are checked against
+both prior preparations. Donor seed is 20261211; model generation seed remains
+20261209. For every recipient, exclude its donors from BOTH the original and
+donors2 mappings. Inputs and results use donors3 suffixes. Two independent L40S
+jobs retain all prior evaluation settings. No new correct run is submitted.
+CPU-only report jobs may show correct as missing because it is intentionally not
+executed in this new directory; use the original 131-success correct run as the
+shared reference, not as a newly executed result.
