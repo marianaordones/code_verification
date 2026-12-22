@@ -1,0 +1,195 @@
+{
+  "scope": "diagnostic replays, not original Verus search; metrics from trace replay; instances and input inventory from callback replay; both outcome-concordant",
+  "queries": [
+    {
+      "id": "query-0000",
+      "original_result": "unknown",
+      "callback_replay_result": "unknown",
+      "trace_replay_result": "unknown",
+      "reason_unknown": "(incomplete quantifiers)",
+      "statistics": {
+        "quant instantiations": 20,
+        "conflicts": null,
+        "decisions": null,
+        "propagations": null,
+        "arith conflicts": null,
+        "rlimit count": 845,
+        "time": 0.021
+      },
+      "scope_aggregate": {
+        "axiom_events": 0,
+        "cdcl_tree_nodes": 2,
+        "ematching_quantifier_events": 20,
+        "given_equalities": 21,
+        "given_equalities_nontrivial": 0,
+        "ground_terms_enodes": 50,
+        "instantiations": 22,
+        "mbqi_events": 0,
+        "nontrivial_non_quantifier_proof_steps": 8,
+        "proof_steps": 120,
+        "quantifiers": 6,
+        "theory_solving_events": 2,
+        "transitive_equalities": 0,
+        "transitive_equalities_with_errors": 0
+      },
+      "query_fragment": {
+        "selection": "last_active_assertion_before_check_sat",
+        "complete": true,
+        "smt": "(assert (P 0))"
+      }
+    }
+  ],
+  "problem_behaviours": [
+    {
+      "detail": "17 iters",
+      "kind": "matching loop",
+      "quantifier_ids": [
+        "query-0000/q3"
+      ],
+      "suspicious": false,
+      "id": "query-0000/B1"
+    }
+  ],
+  "groups": [
+    {
+      "id": "query-0000/q3",
+      "query_id": "query-0000",
+      "qid": "user_candidate_chain",
+      "origin": "candidate_annotation",
+      "selection_reasons": [
+        "detected_matching_loop",
+        "candidate_annotation",
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((x Int))\n  (! (or (P (f x)) (not (P x))) :pattern ((P x)) :qid user_candidate_chain))",
+      "metrics": {
+        "observed_instantiation_events": 20,
+        "average_cost": 10.5,
+        "multiplicativity": null
+      },
+      "_rank": 0,
+      "_behaviours": [
+        {
+          "key": "query-0000/B1",
+          "kind": "matching loop",
+          "suspicious": false
+        }
+      ],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "0"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int))\n             (! (or (P (f x)) (not (P x)))\n                :pattern ((P x))\n                :qid user_candidate_chain))))\n  (not a!1))",
+            "(P (f 0))",
+            "(not (P 0))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "(f 0)"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int))\n             (! (or (P (f x)) (not (P x)))\n                :pattern ((P x))\n                :qid user_candidate_chain))))\n  (not a!1))",
+            "(P (f (f 0)))",
+            "(not (P (f 0)))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "(f (f 0))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int))\n             (! (or (P (f x)) (not (P x)))\n                :pattern ((P x))\n                :qid user_candidate_chain))))\n  (not a!1))",
+            "(P (f (f (f 0))))",
+            "(not (P (f (f 0))))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "(f (f (f 0)))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int))\n             (! (or (P (f x)) (not (P x)))\n                :pattern ((P x))\n                :qid user_candidate_chain))))\n  (not a!1))",
+            "(let ((a!1 (f (f (f (f 0))))))\n  (P a!1))",
+            "(let ((a!1 (P (f (f (f 0))))))\n  (not a!1))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "(f (f (f (f 0))))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int))\n             (! (or (P (f x)) (not (P x)))\n                :pattern ((P x))\n                :qid user_candidate_chain))))\n  (not a!1))",
+            "(let ((a!1 (f (f (f (f 0))))))\n  (P (f a!1)))",
+            "(let ((a!1 (f (f (f (f 0))))))\n  (not (P a!1)))"
+          ]
+        }
+      ]
+    }
+  ],
+  "unobserved": [],
+  "audit": {
+    "queries": [
+      {
+        "id": "query-0000",
+        "api_process": {
+          "command": [
+            "/home/mariorso/projects/code_verification/.venv/bin/python",
+            "-m",
+            "scope_ablation.worker",
+            "--query",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration/solver/query-0000.smt2",
+            "--output",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration/scope-collection/query-0000/api",
+            "--context",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration/source-context.json"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 1.1782874330000013
+        },
+        "trace_process": {
+          "command": [
+            "/home/mariorso/projects/code_verification/.venv/bin/z3",
+            "timeout=5000",
+            "proof=true",
+            "trace=true",
+            "trace-file-name=/tmp/scope-feedback-vh_52jwa/trace.log",
+            "/tmp/scope-feedback-vh_52jwa/query.smt2"
+          ],
+          "returncode": 0,
+          "stdout": "unknown\n",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 0.078464799999999
+        },
+        "export_process": {
+          "command": [
+            "/home/mariorso/.cache/code-verification-scope-metrics/release/scope-ablation-export",
+            "/tmp/scope-feedback-vh_52jwa/trace.log",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration/scope-collection/query-0000/metrics.json"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Z3 4.12.5\n",
+          "timed_out": false,
+          "seconds": 0.026504299999999148,
+          "trace_bytes": 15105
+        },
+        "trace_active_formulas": 1,
+        "matched_callback_formulas": 1,
+        "ambiguous_matches": 0,
+        "callback_formulas": 1,
+        "callback_errors": 0,
+        "storage_omissions": 0
+      }
+    ],
+    "capture_errors": [],
+    "seconds": 1.683105990999998
+  }
+}

@@ -1,0 +1,93 @@
+All solver-feedback fields described below are OPTIONAL. The instructions and legal
+actions are identical in every condition. Some requests contain no solver feedback;
+others omit instances or the unobserved-formula block. Omission is not evidence of
+absence and does not identify an experimental condition you should reason about.
+Return only the required four-field repair action; do not explain your reasoning.
+
+Feedback describes diagnostic REPLAYS, not the original Verus search. SMT Scope
+aggregates, behaviours and costs come from a trace replay; selected Z3 statistics,
+substitution terms and clause literals come from an API callback replay. Both must agree with the captured
+query result before their data are exposed. Equal results do not mean identical
+searches. Associations between these replays require the same structural formula,
+up to bound-variable renaming, let expansion and metadata annotations, preserving
+trigger patterns and weights, and normalizing signed numeral spelling; qid alone is not an
+identity. Missing measurements are null, not zero.
+
+QUERY FRAGMENT: query_fragment.smt is the last active assertion before check-sat.
+It may be a negated verification condition and may contain multiple conditions.
+Earlier declarations, assumptions and axioms are omitted: it is not a standalone
+query and is not an exact mapping to the source failure. complete=false means a
+textual prefix and suffix are shown, with an explicit omission marker; such a
+fragment need not be syntactically valid SMT. Symbols refer to the SMT encoding,
+not source-level Rust names or functions you can blindly copy.
+
+QUERY RESULT: unsat discharges that encoded obligation; sat admits a model of
+the encoding, not necessarily a feasible source execution; unknown is inconclusive.
+reason_unknown may report incompleteness or a resource limit, not a proven source
+diagnosis. Only whole-file acceptance by Verus counts as a successful repair.
+
+Z3 STATISTICS (one block per query; not summed across queries):
+- quant instantiations: instantiations counted by that replay; not the number of
+  formulas in the prompt. Many events may be repeated or irrelevant.
+- conflicts: contradictions encountered in search. High counts alone do not show
+  which source fact or proof annotation is missing.
+- decisions: branching choices in search; not useful proof steps you should copy.
+- propagations: consequences propagated during search, not independently checked
+  source-level facts.
+- arith conflicts: conflicts attributed to arithmetic reasoning. Inspect bounds,
+  signs and arithmetic hypotheses, and consider the permitted nla option; this
+  counter alone does not establish nonlinear incompleteness.
+- rlimit count: internal resource counter, not seconds, percentage or a portable
+  measure across different encodings. A high value does not establish a timeout.
+- time: seconds reported by the diagnostic solver, not total verification time.
+
+SMT SCOPE AGGREGATE: ematching_quantifier_events counts quantifier E-matching
+events; instantiations is a broader total that can also include theory-solving,
+MBQI and internal-axiom events. ground_terms_enodes counts e-nodes, not distinct
+textual terms in the original input. given_equalities_nontrivial and
+transitive_equalities count proved/used equality structures in the trace.
+proof_steps and nontrivial_non_quantifier_proof_steps count recorded proof nodes;
+cdcl_tree_nodes counts CDCL structures. These are activity counts, not times or
+proofs that a particular quantifier is useful.
+
+PROBLEM BEHAVIOURS: each entry has a kind, detail, suspicious flag and references
+to quantifiers. A matching loop is a detected chain producing further matching
+opportunities; it can suggest inspecting triggers and term seeds, but does not
+prove that removing a formula is a legal or useful repair. Multiplicative behaviour
+means a multi-pattern combines matching inputs into many distinct instances.
+suspicious=true is a weaker alert. References may point to formulas omitted by
+the prompt budget; unresolved references are explicitly recorded, not hidden.
+
+QUANTIFIERS: id and query_id identify a group; qid is a solver annotation and may
+be reused. quantifier_smt is the formula, including any inline triggers. origin is
+an identifier-based heuristic, not source-location proof. selection_reasons tell
+why the group was sampled; high activity does not prove causal responsibility.
+- observed_instantiation_events is the trace count for this precise formula.
+- average_cost is structural dependency cost per instance, not seconds: instances
+  on which more downstream work depends can have higher cost. It may suggest
+  intermediate checked assertions or more focused use of a quantified fact.
+- multiplicativity is the maximum informative per-pattern ratio of distinct
+  instances to counted matching inputs. null means no informative denominator
+  was obtained, including many single-pattern cases. A high value motivates
+  inspecting pattern combinations, not disabling necessary facts.
+- instances, when present, contains at most three distinct saved callback events.
+  An empty sample can mean that a cross-replay formula association was not
+  established; it does not contradict a positive trace event count.
+  binding_terms_callback_order gives raw substitution terms in callback order,
+  not an established correspondence to Verus variable names. clause_literals_smt
+  is a DISJUNCTION with guards and polarity, not a list of independently true
+  facts, the complete proof, or an unsat core. Look for terms that could be made
+  available by legal ghost seeds or checked assertions; do not assume their truth.
+
+QUANTIFIERS WITHOUT OBSERVED EVENTS: these are formulas present in the loaded
+input AST, with no event for the exact formula or its unambiguous qid in the API
+replay. This does not mean the formula was discarded, logically unnecessary, or
+never instantiated by Verus. bound_variables lists quantified names/sorts;
+pattern_root_symbols and input_term_examples describe same-root terms in the
+loaded input. They do not prove a full match, which can depend on equalities and
+terms generated later. A missing term may motivate a well-typed ghost seed.
+
+The presence of quantifier diagnostics does not imply an instantiation gap.
+Consider missing collection identities, arithmetic limitations, unfolding fuel
+and source errors as well. Do not classify every failure as INST-forall because
+quantifiers are displayed. Test a legal repair and use the fresh Verus result.

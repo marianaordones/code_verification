@@ -1,0 +1,813 @@
+{
+  "scope": "diagnostic replays, not original Verus search; metrics from trace replay; instances and input inventory from callback replay; both outcome-concordant",
+  "queries": [
+    {
+      "id": "query-0000",
+      "original_result": "unknown",
+      "callback_replay_result": "unknown",
+      "trace_replay_result": "unknown",
+      "reason_unknown": "(incomplete quantifiers)",
+      "statistics": {
+        "quant instantiations": 33,
+        "conflicts": 17,
+        "decisions": 22,
+        "propagations": 80,
+        "arith conflicts": null,
+        "rlimit count": 33968,
+        "time": 0.099
+      },
+      "scope_aggregate": {
+        "axiom_events": 0,
+        "cdcl_tree_nodes": 55,
+        "ematching_quantifier_events": 32,
+        "given_equalities": 47,
+        "given_equalities_nontrivial": 7,
+        "ground_terms_enodes": 2091,
+        "instantiations": 522,
+        "mbqi_events": 0,
+        "nontrivial_non_quantifier_proof_steps": 2549,
+        "proof_steps": 6046,
+        "quantifiers": 556,
+        "theory_solving_events": 490,
+        "transitive_equalities": 8,
+        "transitive_equalities_with_errors": 0
+      },
+      "query_fragment": {
+        "selection": "last_active_assertion_before_check_sat",
+        "complete": true,
+        "smt": "(assert\n (not (and\n   (=>\n    %%location_label%%0\n    (req%vstd!std_specs.vec.vec_index. $ (UINT 64) $ TYPE%alloc!alloc.Global. (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n      arr!\n     ) i!\n   ))\n   (=>\n    (ens%vstd!std_specs.vec.vec_index. $ (UINT 64) $ TYPE%alloc!alloc.Global. (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n      arr!\n     ) i! tmp%1\n    )\n    (=>\n     (= ret! (%I tmp%1))\n     (and\n      (=>\n       %%location_label%%1\n       (= ret! (Add i! 2))\n      )\n      (=>\n       %%location_label%%2\n       (= ret! (%I (vstd!seq.Seq.index.? $ (UINT 64) (vstd!view.View.view.? $ (TYPE%alloc!vec.Vec.\n            $ (UINT 64) $ TYPE%alloc!alloc.Global.\n           ) (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)\n          ) (I i!)\n))))))))))"
+      }
+    }
+  ],
+  "problem_behaviours": [],
+  "groups": [
+    {
+      "id": "query-0000/q2",
+      "query_id": "query-0000",
+      "qid": "prelude_fuel_defaults",
+      "origin": "representation",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((id FuelId))\n  (! (= (fuel_bool id) (fuel_bool_default id))\n     :pattern ((fuel_bool id))\n     :skolemid skolem_prelude_fuel_defaults\n     :qid prelude_fuel_defaults))",
+      "metrics": {
+        "observed_instantiation_events": 15,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 4,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "fuel%vstd!seq.impl&%0.spec_index."
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+            "(= (fuel_bool fuel%vstd!seq.impl&%0.spec_index.)\n   (fuel_bool_default fuel%vstd!seq.impl&%0.spec_index.))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "fuel%vstd!seq.axiom_seq_index_decreases."
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+            "(= (fuel_bool fuel%vstd!seq.axiom_seq_index_decreases.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_index_decreases.))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "fuel%vstd!seq.axiom_seq_ext_equal."
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+            "(= (fuel_bool fuel%vstd!seq.axiom_seq_ext_equal.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_ext_equal.))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "fuel%vstd!seq.axiom_seq_ext_equal_deep."
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+            "(= (fuel_bool fuel%vstd!seq.axiom_seq_ext_equal_deep.)\n   (fuel_bool_default fuel%vstd!seq.axiom_seq_ext_equal_deep.))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "fuel%vstd!std_specs.vec.axiom_spec_len."
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((id FuelId))\n       (! (= (fuel_bool id) (fuel_bool_default id))\n          :pattern ((fuel_bool id))\n          :skolemid skolem_prelude_fuel_defaults\n          :qid prelude_fuel_defaults)))",
+            "(= (fuel_bool fuel%vstd!std_specs.vec.axiom_spec_len.)\n   (fuel_bool_default fuel%vstd!std_specs.vec.axiom_spec_len.))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q35",
+      "query_id": "query-0000",
+      "qid": "prelude_unbox_box_int",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((x Int))\n  (! (= x (%I (I x)))\n     :pattern ((I x))\n     :skolemid skolem_prelude_unbox_box_int\n     :qid prelude_unbox_box_int))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "i!"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int))\n             (! (= x (%I (I x)))\n                :pattern ((I x))\n                :skolemid skolem_prelude_unbox_box_int\n                :qid prelude_unbox_box_int))))\n  (not a!1))",
+            "(= i! (%I (I i!)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q53",
+      "query_id": "query-0000",
+      "qid": "prelude_box_unbox_uint",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((bits Int) (x Poly))\n  (! (or (not (has_type x (UINT bits))) (= x (I (%I x))))\n     :pattern ((has_type x (UINT bits)))\n     :skolemid skolem_prelude_box_unbox_uint\n     :qid prelude_box_unbox_uint))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "64",
+            "(vstd!seq.Seq.index.?\n  $\n  (UINT 64)\n  (vstd!view.View.view.?\n    $\n    (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n    (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n  (I i!))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((bits Int) (x Poly))\n             (! (or (not (has_type x (UINT bits))) (= x (I (%I x))))\n                :pattern ((has_type x (UINT bits)))\n                :skolemid skolem_prelude_box_unbox_uint\n                :qid prelude_box_unbox_uint))))\n  (not a!1))",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n  (not (has_type a!1 (UINT 64))))",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n  (= a!1 (I (%I a!1))))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q121",
+      "query_id": "query-0000",
+      "qid": "prelude_unbox_uint",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((bits Int) (x Poly))\n  (! (or (not (has_type x (UINT bits))) (uInv bits (%I x)))\n     :pattern ((has_type x (UINT bits)))\n     :skolemid skolem_prelude_unbox_uint\n     :qid prelude_unbox_uint))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.5,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "64",
+            "(vstd!seq.Seq.index.?\n  $\n  (UINT 64)\n  (vstd!view.View.view.?\n    $\n    (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n    (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n  (I i!))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((bits Int) (x Poly))\n             (! (or (not (has_type x (UINT bits))) (uInv bits (%I x)))\n                :pattern ((has_type x (UINT bits)))\n                :skolemid skolem_prelude_unbox_uint\n                :qid prelude_unbox_uint))))\n  (not a!1))",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n  (not (has_type a!1 (UINT 64))))",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n  (uInv 64 (%I a!1)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q130",
+      "query_id": "query-0000",
+      "qid": "prelude_add",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((x Int) (y Int))\n  (! (= (+ y x (* (- 1) (Add x y))) 0)\n     :pattern ((Add x y))\n     :skolemid skolem_prelude_add\n     :qid prelude_add))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "(%I (I i!))",
+            "2"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Int) (y Int))\n             (! (= (+ y x (* (- 1) (Add x y))) 0)\n                :pattern ((Add x y))\n                :skolemid skolem_prelude_add\n                :qid prelude_add))))\n  (not a!1))",
+            "(let ((a!1 (* (- 1) (Add (%I (I i!)) 2))))\n  (= (+ (%I (I i!)) a!1) (- 2)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q202",
+      "query_id": "query-0000",
+      "qid": "internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_box_axiom_definition",
+      "origin": "representation",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((x alloc!vec.Vec<u64./alloc!alloc.Global.>.))\n  (! (= x\n        (%Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n          (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x)))\n     :pattern ((Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x))\n     :skolemid skolem_internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_box_axiom_definition\n     :qid internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_box_axiom_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 4,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "arr!"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x alloc!vec.Vec<u64./alloc!alloc.Global.>.))\n             (! (= x\n                   (%Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                     (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x)))\n                :pattern ((Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x))\n                :skolemid skolem_internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_box_axiom_definition\n                :qid internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_box_axiom_definition))))\n  (not a!1))",
+            "(= arr!\n   (%Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n     (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q206",
+      "query_id": "query-0000",
+      "qid": "internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_has_type_always_definition",
+      "origin": "representation",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((x alloc!vec.Vec<u64./alloc!alloc.Global.>.))\n  (! (has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x)\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.))\n     :pattern ((has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x)\n                         (TYPE%alloc!vec.Vec.\n                           $\n                           (UINT 64)\n                           $\n                           TYPE%alloc!alloc.Global.)))\n     :skolemid skolem_internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_has_type_always_definition\n     :qid internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_has_type_always_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 4,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "(%Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n  (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x alloc!vec.Vec<u64./alloc!alloc.Global.>.))\n             (! (has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. x)\n                          (TYPE%alloc!vec.Vec.\n                            $\n                            (UINT 64)\n                            $\n                            TYPE%alloc!alloc.Global.))\n                :pattern ((has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                      x)\n                                    (TYPE%alloc!vec.Vec.\n                                      $\n                                      (UINT 64)\n                                      $\n                                      TYPE%alloc!alloc.Global.)))\n                :skolemid skolem_internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_has_type_always_definition\n                :qid internal_alloc__vec__Vec<u64./alloc!alloc.Global.>_has_type_always_definition))))\n  (not a!1))",
+            "(has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n            (%Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n              (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))\n          (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q209",
+      "query_id": "query-0000",
+      "qid": "internal_vstd__seq__Seq<u64.>_unbox_axiom_definition",
+      "origin": "representation",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((x Poly))\n  (! (let ((a!1 (not (has_type x (TYPE%vstd!seq.Seq. $ (UINT 64))))))\n       (or a!1 (= x (Poly%vstd!seq.Seq<u64.>. (%Poly%vstd!seq.Seq<u64.>. x)))))\n     :pattern ((has_type x (TYPE%vstd!seq.Seq. $ (UINT 64))))\n     :skolemid skolem_internal_vstd__seq__Seq<u64.>_unbox_axiom_definition\n     :qid internal_vstd__seq__Seq<u64.>_unbox_axiom_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 4,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "(vstd!view.View.view.?\n  $\n  (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n  (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((x Poly))\n             (! (let ((a!1 (not (has_type x (TYPE%vstd!seq.Seq. $ (UINT 64))))))\n                  (or a!1\n                      (= x\n                         (Poly%vstd!seq.Seq<u64.>.\n                           (%Poly%vstd!seq.Seq<u64.>. x)))))\n                :pattern ((has_type x (TYPE%vstd!seq.Seq. $ (UINT 64))))\n                :skolemid skolem_internal_vstd__seq__Seq<u64.>_unbox_axiom_definition\n                :qid internal_vstd__seq__Seq<u64.>_unbox_axiom_definition))))\n  (not a!1))",
+            "(let ((a!1 (has_type (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec.\n                         $\n                         (UINT 64)\n                         $\n                         TYPE%alloc!alloc.Global.)\n                       (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n                     (TYPE%vstd!seq.Seq. $ (UINT 64)))))\n  (not a!1))",
+            "(let ((a!1 (vstd!view.View.view.?\n             $\n             (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n             (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))))\n  (= a!1 (Poly%vstd!seq.Seq<u64.>. (%Poly%vstd!seq.Seq<u64.>. a!1))))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q230",
+      "query_id": "query-0000",
+      "qid": "internal_proj__vstd!view.View./V_assoc_type_impl_false_definition",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type))\n  (! (= (proj%vstd!view.View./V $ (TYPE%alloc!vec.Vec. T&. T& A&. A&))\n        (TYPE%vstd!seq.Seq. T&. T&))\n     :pattern ((proj%vstd!view.View./V $ (TYPE%alloc!vec.Vec. T&. T& A&. A&)))\n     :skolemid skolem_internal_proj__vstd!view.View./V_assoc_type_impl_false_definition\n     :qid internal_proj__vstd!view.View./V_assoc_type_impl_false_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "$",
+            "(UINT 64)",
+            "$",
+            "TYPE%alloc!alloc.Global."
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type))\n             (! (= (proj%vstd!view.View./V\n                     $\n                     (TYPE%alloc!vec.Vec. T&. T& A&. A&))\n                   (TYPE%vstd!seq.Seq. T&. T&))\n                :pattern ((proj%vstd!view.View./V\n                            $\n                            (TYPE%alloc!vec.Vec. T&. T& A&. A&)))\n                :skolemid skolem_internal_proj__vstd!view.View./V_assoc_type_impl_false_definition\n                :qid internal_proj__vstd!view.View./V_assoc_type_impl_false_definition))))\n  (not a!1))",
+            "(= (proj%vstd!view.View./V\n     $\n     (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.))\n   (TYPE%vstd!seq.Seq. $ (UINT 64)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q232",
+      "query_id": "query-0000",
+      "qid": "internal_vstd!seq.Seq.len.?_pre_post_definition",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((A&. Dcr) (A& Type) (self! Poly))\n  (! (or (not (has_type self! (TYPE%vstd!seq.Seq. A&. A&)))\n         (>= (vstd!seq.Seq.len.? A&. A& self!) 0))\n     :pattern ((vstd!seq.Seq.len.? A&. A& self!))\n     :skolemid skolem_internal_vstd!seq.Seq.len.?_pre_post_definition\n     :qid internal_vstd!seq.Seq.len.?_pre_post_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 2.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "$",
+            "(UINT 64)",
+            "(vstd!view.View.view.?\n  $\n  (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n  (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((A&. Dcr) (A& Type) (self! Poly))\n             (! (or (not (has_type self! (TYPE%vstd!seq.Seq. A&. A&)))\n                    (>= (vstd!seq.Seq.len.? A&. A& self!) 0))\n                :pattern ((vstd!seq.Seq.len.? A&. A& self!))\n                :skolemid skolem_internal_vstd!seq.Seq.len.?_pre_post_definition\n                :qid internal_vstd!seq.Seq.len.?_pre_post_definition))))\n  (not a!1))",
+            "(let ((a!1 (has_type (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec.\n                         $\n                         (UINT 64)\n                         $\n                         TYPE%alloc!alloc.Global.)\n                       (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n                     (TYPE%vstd!seq.Seq. $ (UINT 64)))))\n  (not a!1))",
+            "(let ((a!1 (vstd!seq.Seq.len.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))))\n  (>= a!1 0))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q263",
+      "query_id": "query-0000",
+      "qid": "internal_vstd!std_specs.vec.spec_vec_len.?_pre_post_definition",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type) (v! Poly))\n  (! (or (not (has_type v! (TYPE%alloc!vec.Vec. T&. T& A&. A&)))\n         (uInv SZ (vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!)))\n     :pattern ((vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!))\n     :skolemid skolem_internal_vstd!std_specs.vec.spec_vec_len.?_pre_post_definition\n     :qid internal_vstd!std_specs.vec.spec_vec_len.?_pre_post_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 3.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "$",
+            "(UINT 64)",
+            "$",
+            "TYPE%alloc!alloc.Global.",
+            "(Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type) (v! Poly))\n             (! (or (not (has_type v! (TYPE%alloc!vec.Vec. T&. T& A&. A&)))\n                    (uInv SZ\n                          (vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!)))\n                :pattern ((vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!))\n                :skolemid skolem_internal_vstd!std_specs.vec.spec_vec_len.?_pre_post_definition\n                :qid internal_vstd!std_specs.vec.spec_vec_len.?_pre_post_definition))))\n  (not a!1))",
+            "(not (has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)))",
+            "(uInv SZ\n      (vstd!std_specs.vec.spec_vec_len.?\n        $\n        (UINT 64)\n        $\n        TYPE%alloc!alloc.Global.\n        (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q266",
+      "query_id": "query-0000",
+      "qid": "internal_vstd!view.View.view.?_pre_post_definition",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((Self%&. Dcr) (Self%& Type) (self! Poly))\n  (! (or (not (has_type self! Self%&))\n         (has_type (vstd!view.View.view.? Self%&. Self%& self!)\n                   (proj%vstd!view.View./V Self%&. Self%&)))\n     :pattern ((vstd!view.View.view.? Self%&. Self%& self!))\n     :skolemid skolem_internal_vstd!view.View.view.?_pre_post_definition\n     :qid internal_vstd!view.View.view.?_pre_post_definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 2.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "$",
+            "(TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)",
+            "(Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((Self%&. Dcr) (Self%& Type) (self! Poly))\n             (! (or (not (has_type self! Self%&))\n                    (has_type (vstd!view.View.view.? Self%&. Self%& self!)\n                              (proj%vstd!view.View./V Self%&. Self%&)))\n                :pattern ((vstd!view.View.view.? Self%&. Self%& self!))\n                :skolemid skolem_internal_vstd!view.View.view.?_pre_post_definition\n                :qid internal_vstd!view.View.view.?_pre_post_definition))))\n  (not a!1))",
+            "(not (has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)))",
+            "(has_type (vstd!view.View.view.?\n            $\n            (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n            (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n          (proj%vstd!view.View./V\n            $\n            (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q278",
+      "query_id": "query-0000",
+      "qid": "internal_req__vstd!std_specs.vec.vec_index._definition",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type) (vec! Poly) (i! Int)) (!\n  (= (req%vstd!std_specs.vec.vec_index. T&. T& A&. A& vec! i!) (or (not %%global_location_label%%2) (not (>= (+ i! (* -1 (vstd!seq.Seq.len.? T&. T& (vstd!view.View.view.? $ (TYPE%alloc!vec.Vec. T&. T& A&. A&) vec!)))) 0))))\n  :pattern ((req%vstd!std_specs.vec.vec_index. T&. T& A&. A& vec! i!))\n  :qid internal_req__vstd!std_specs.vec.vec_index._definition\n))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": []
+    },
+    {
+      "id": "query-0000/q480",
+      "query_id": "query-0000",
+      "qid": "prelude_u_inv",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((bits Int) (i Int))\n  (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n     (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n       (not a!2)))\n     :pattern ((uInv bits i))\n     :skolemid skolem_prelude_u_inv\n     :qid prelude_u_inv))",
+      "metrics": {
+        "observed_instantiation_events": 3,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "SZ",
+            "i!"
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((bits Int) (i Int))\n       (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n          (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n            (not a!2)))\n          :pattern ((uInv bits i))\n          :skolemid skolem_prelude_u_inv\n          :qid prelude_u_inv)))",
+            "(let ((a!1 (>= (+ i! (* (- 1) (uHi SZ))) 0)))\n(let ((a!2 (= (or (not (>= i! 0)) a!1) (uInv SZ i!))))\n  (not a!2)))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "64",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n  (%I a!1))"
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((bits Int) (i Int))\n       (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n          (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n            (not a!2)))\n          :pattern ((uInv bits i))\n          :skolemid skolem_prelude_u_inv\n          :qid prelude_u_inv)))",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n(let ((a!2 (<= (+ (uHi 64) (* (- 1) (%I a!1))) 0)))\n(let ((a!3 (or (not (>= (%I a!1) 0)) a!2)))\n  (not (= a!3 (uInv 64 (%I a!1)))))))"
+          ]
+        },
+        {
+          "binding_terms_callback_order": [
+            "32",
+            "(vstd!seq.Seq.len.?\n  $\n  (UINT 64)\n  (vstd!view.View.view.?\n    $\n    (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n    (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))"
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((bits Int) (i Int))\n       (! (let ((a!1 (>= (+ i (* (- 1) (uHi bits))) 0)))\n          (let ((a!2 (= (or (not (>= i 0)) a!1) (uInv bits i))))\n            (not a!2)))\n          :pattern ((uInv bits i))\n          :skolemid skolem_prelude_u_inv\n          :qid prelude_u_inv)))",
+            "(let ((a!1 (vstd!seq.Seq.len.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))))\n(let ((a!2 (or (not (>= a!1 0)) (<= (+ (uHi 32) (* (- 1) a!1)) 0))))\n  (not (= a!2 (uInv 32 a!1)))))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q534",
+      "query_id": "query-0000",
+      "qid": "user_vstd__std_specs__vec__axiom_spec_len_5",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type) (v! Poly))\n  (! (let ((a!1 (= (vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!)\n                   (vstd!seq.Seq.len.?\n                     T&.\n                     T&\n                     (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec. T&. T& A&. A&)\n                       v!)))))\n       (or (not (has_type v! (TYPE%alloc!vec.Vec. T&. T& A&. A&)))\n           (not (sized T&.))\n           (not (sized A&.))\n           (not (tr_bound%core!alloc.Allocator. A&. A&))\n           a!1))\n     :pattern ((vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!))\n     :skolemid skolem_user_vstd__std_specs__vec__axiom_spec_len_5\n     :qid user_vstd__std_specs__vec__axiom_spec_len_5))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 1.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "$",
+            "(UINT 64)",
+            "$",
+            "TYPE%alloc!alloc.Global.",
+            "(Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)"
+          ],
+          "clause_literals_smt": [
+            "(let ((a!1 (forall ((T&. Dcr) (T& Type) (A&. Dcr) (A& Type) (v! Poly))\n             (! (let ((a!1 (= (vstd!std_specs.vec.spec_vec_len.?\n                                T&.\n                                T&\n                                A&.\n                                A&\n                                v!)\n                              (vstd!seq.Seq.len.?\n                                T&.\n                                T&\n                                (vstd!view.View.view.?\n                                  $\n                                  (TYPE%alloc!vec.Vec. T&. T& A&. A&)\n                                  v!)))))\n                  (or (not (has_type v! (TYPE%alloc!vec.Vec. T&. T& A&. A&)))\n                      (not (sized T&.))\n                      (not (sized A&.))\n                      (not (tr_bound%core!alloc.Allocator. A&. A&))\n                      a!1))\n                :pattern ((vstd!std_specs.vec.spec_vec_len.? T&. T& A&. A& v!))\n                :skolemid skolem_user_vstd__std_specs__vec__axiom_spec_len_5\n                :qid user_vstd__std_specs__vec__axiom_spec_len_5))))\n  (not a!1))",
+            "(not (has_type (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)))",
+            "(not (sized $))",
+            "(not (tr_bound%core!alloc.Allocator. $ TYPE%alloc!alloc.Global.))",
+            "(let ((a!1 (vstd!seq.Seq.len.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)))))\n  (= (vstd!std_specs.vec.spec_vec_len.?\n       $\n       (UINT 64)\n       $\n       TYPE%alloc!alloc.Global.\n       (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n     a!1))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-0000/q538",
+      "query_id": "query-0000",
+      "qid": "internal_ens__vstd!std_specs.vec.vec_index._definition",
+      "origin": "other_background",
+      "selection_reasons": [
+        "high_instantiation_count",
+        "high_average_cost"
+      ],
+      "quantifier_smt": "(forall ((T&. Dcr)\n         (T& Type)\n         (A&. Dcr)\n         (A& Type)\n         (vec! Poly)\n         (i! Int)\n         (element! Poly))\n  (! (let ((a!1 (= element!\n                   (vstd!seq.Seq.index.?\n                     T&.\n                     T&\n                     (vstd!view.View.view.?\n                       $\n                       (TYPE%alloc!vec.Vec. T&. T& A&. A&)\n                       vec!)\n                     (I i!)))))\n     (let ((a!2 (= (or (not (has_type element! T&)) (not a!1))\n                   (ens%vstd!std_specs.vec.vec_index.\n                     T&.\n                     T&\n                     A&.\n                     A&\n                     vec!\n                     i!\n                     element!))))\n       (not a!2)))\n     :pattern ((ens%vstd!std_specs.vec.vec_index.\n                 T&.\n                 T&\n                 A&.\n                 A&\n                 vec!\n                 i!\n                 element!))\n     :skolemid skolem_internal_ens__vstd!std_specs.vec.vec_index._definition\n     :qid internal_ens__vstd!std_specs.vec.vec_index._definition))",
+      "metrics": {
+        "observed_instantiation_events": 1,
+        "average_cost": 4.0,
+        "multiplicativity": null
+      },
+      "_rank": 3,
+      "_behaviours": [],
+      "_instances": [
+        {
+          "binding_terms_callback_order": [
+            "$",
+            "(UINT 64)",
+            "$",
+            "TYPE%alloc!alloc.Global.",
+            "(Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)",
+            "i!",
+            "tmp%1"
+          ],
+          "clause_literals_smt": [
+            "(not (forall ((T&. Dcr)\n              (T& Type)\n              (A&. Dcr)\n              (A& Type)\n              (vec! Poly)\n              (i! Int)\n              (element! Poly))\n       (! (let ((a!1 (= element!\n                        (vstd!seq.Seq.index.?\n                          T&.\n                          T&\n                          (vstd!view.View.view.?\n                            $\n                            (TYPE%alloc!vec.Vec. T&. T& A&. A&)\n                            vec!)\n                          (I i!)))))\n          (let ((a!2 (= (or (not (has_type element! T&)) (not a!1))\n                        (ens%vstd!std_specs.vec.vec_index.\n                          T&.\n                          T&\n                          A&.\n                          A&\n                          vec!\n                          i!\n                          element!))))\n            (not a!2)))\n          :pattern ((ens%vstd!std_specs.vec.vec_index.\n                      T&.\n                      T&\n                      A&.\n                      A&\n                      vec!\n                      i!\n                      element!))\n          :skolemid skolem_internal_ens__vstd!std_specs.vec.vec_index._definition\n          :qid internal_ens__vstd!std_specs.vec.vec_index._definition)))",
+            "(let ((a!1 (vstd!seq.Seq.index.?\n             $\n             (UINT 64)\n             (vstd!view.View.view.?\n               $\n               (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n               (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n             (I i!))))\n(let ((a!2 (or (not (has_type tmp%1 (UINT 64))) (not (= tmp%1 a!1)))))\n  (not (= a!2\n          (ens%vstd!std_specs.vec.vec_index.\n            $\n            (UINT 64)\n            $\n            TYPE%alloc!alloc.Global.\n            (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!)\n            i!\n            tmp%1)))))"
+          ]
+        }
+      ]
+    }
+  ],
+  "unobserved": [
+    {
+      "formula_sha256": "0dfe065f6f14e977711325c2ea605631cb8db13f82265bd9e1a729ff468bc499",
+      "qid": "user_candidate__get_element_check_property_8",
+      "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (candidate!f.? (vstd!view.View.view.?\n                                 $\n                                 (TYPE%alloc!vec.Vec.\n                                   $\n                                   (UINT 64)\n                                   $\n                                   TYPE%alloc!alloc.Global.)\n                                 (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                   arr!))\n                               i$)))\n       (=> (has_type i$ INT) a!1))\n     :pattern ((candidate!f.? (vstd!view.View.view.?\n                                $\n                                (TYPE%alloc!vec.Vec.\n                                  $\n                                  (UINT 64)\n                                  $\n                                  TYPE%alloc!alloc.Global.)\n                                (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                  arr!))\n                              i$))\n     :skolemid skolem_user_candidate__get_element_check_property_8\n     :qid user_candidate__get_element_check_property_8))",
+      "formula_omitted": false,
+      "kind": "forall",
+      "bound_variables": [
+        {
+          "name": "i$",
+          "sort": "Poly"
+        }
+      ],
+      "pattern_root_symbols": [
+        "candidate!f.?"
+      ],
+      "weight": 1,
+      "query_id": "query-0000",
+      "selection_category": "candidate_annotation",
+      "observed_exact_formula_events": 0,
+      "observed_unique_qid_events": 0,
+      "observation_status": "no_event_observed",
+      "input_term_examples": [
+        {
+          "symbol": "candidate!f.?",
+          "ground_terms_in_input_count": 0,
+          "examples_smt": []
+        }
+      ]
+    },
+    {
+      "formula_sha256": "1638a1db41835495288525d52b0301fd2d8714f22ff849ea8e8a61519735ae14",
+      "qid": "internal_req__candidate!get_element_check_property._definition",
+      "quantifier_smt": "(forall ((arr! alloc!vec.Vec<u64./alloc!alloc.Global.>.) (i! Int))\n  (! (let ((a!1 (=> %%global_location_label%%3\n                    (> (vstd!std_specs.vec.spec_vec_len.?\n                         $\n                         (UINT 64)\n                         $\n                         TYPE%alloc!alloc.Global.\n                         (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n                       0)))\n           (a!2 (vstd!seq.Seq.len.?\n                  $\n                  (UINT 64)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n                    (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))))\n           (a!3 (=> %%global_location_label%%5\n                    (forall ((i$ Poly))\n                      (! (let ((a!1 (candidate!f.? (vstd!view.View.view.?\n                                                     $\n                                                     (TYPE%alloc!vec.Vec.\n                                                       $\n                                                       (UINT 64)\n                                                       $\n                                                       TYPE%alloc!alloc.Global.)\n                                                     (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                                       arr!))\n                                                   i$)))\n                           (=> (has_type i$ INT) a!1))\n                         :pattern ((candidate!f.? (vstd!view.View.view.?\n                                                    $\n                                                    (TYPE%alloc!vec.Vec.\n                                                      $\n                                                      (UINT 64)\n                                                      $\n                                                      TYPE%alloc!alloc.Global.)\n                                                    (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                                      arr!))\n                                                  i$))\n                         :skolemid skolem_user_candidate__get_element_check_property_7\n                         :qid user_candidate__get_element_check_property_7)))))\n     (let ((a!4 (and a!1\n                     (=> %%global_location_label%%4 (and (< 0 i!) (< i! a!2)))\n                     a!3)))\n       (= (req%candidate!get_element_check_property. arr! i!) a!4)))\n     :pattern ((req%candidate!get_element_check_property. arr! i!))\n     :skolemid skolem_internal_req__candidate!get_element_check_property._definition\n     :qid internal_req__candidate!get_element_check_property._definition))",
+      "formula_omitted": false,
+      "kind": "forall",
+      "bound_variables": [
+        {
+          "name": "arr!",
+          "sort": "alloc!vec.Vec<u64./alloc!alloc.Global.>."
+        },
+        {
+          "name": "i!",
+          "sort": "Int"
+        }
+      ],
+      "pattern_root_symbols": [
+        "req%candidate!get_element_check_property."
+      ],
+      "weight": 1,
+      "query_id": "query-0000",
+      "selection_category": "candidate_annotation",
+      "observed_exact_formula_events": 0,
+      "observed_unique_qid_events": 0,
+      "observation_status": "no_event_observed",
+      "input_term_examples": [
+        {
+          "symbol": "req%candidate!get_element_check_property.",
+          "ground_terms_in_input_count": 0,
+          "examples_smt": []
+        }
+      ]
+    },
+    {
+      "formula_sha256": "e60b36b5b2ad7bc1a736e8faf6c7a64e89ad79408f4ddd5adc36258178545f5f",
+      "qid": "user_candidate__get_element_check_property_7",
+      "quantifier_smt": "(forall ((i$ Poly))\n  (! (let ((a!1 (candidate!f.? (vstd!view.View.view.?\n                                 $\n                                 (TYPE%alloc!vec.Vec.\n                                   $\n                                   (UINT 64)\n                                   $\n                                   TYPE%alloc!alloc.Global.)\n                                 (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                   (:var 2)))\n                               i$)))\n       (=> (has_type i$ INT) a!1))\n     :pattern ((candidate!f.? (vstd!view.View.view.?\n                                $\n                                (TYPE%alloc!vec.Vec.\n                                  $\n                                  (UINT 64)\n                                  $\n                                  TYPE%alloc!alloc.Global.)\n                                (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>.\n                                  (:var 2)))\n                              i$))\n     :skolemid skolem_user_candidate__get_element_check_property_7\n     :qid user_candidate__get_element_check_property_7))",
+      "formula_omitted": false,
+      "kind": "forall",
+      "bound_variables": [
+        {
+          "name": "i$",
+          "sort": "Poly"
+        }
+      ],
+      "pattern_root_symbols": [
+        "candidate!f.?"
+      ],
+      "weight": 1,
+      "query_id": "query-0000",
+      "selection_category": "candidate_annotation",
+      "observed_exact_formula_events": 0,
+      "observed_unique_qid_events": 0,
+      "observation_status": "no_event_observed",
+      "input_term_examples": [
+        {
+          "symbol": "candidate!f.?",
+          "ground_terms_in_input_count": 0,
+          "examples_smt": []
+        }
+      ]
+    },
+    {
+      "formula_sha256": "12aea228317d4acc1890431d402850cfef4e0a2a1e3ce295a8c3faff9f5b5fb9",
+      "qid": "internal_ens__candidate!get_element_check_property._definition",
+      "quantifier_smt": "(forall ((arr! alloc!vec.Vec<u64./alloc!alloc.Global.>.) (i! Int) (ret! Int))\n  (! (let ((a!1 (vstd!seq.Seq.index.?\n                  $\n                  (UINT 64)\n                  (vstd!view.View.view.?\n                    $\n                    (TYPE%alloc!vec.Vec. $ (UINT 64) $ TYPE%alloc!alloc.Global.)\n                    (Poly%alloc!vec.Vec<u64./alloc!alloc.Global.>. arr!))\n                  (I i!))))\n       (= (ens%candidate!get_element_check_property. arr! i! ret!)\n          (and (uInv 64 ret!) (= ret! (Add i! 2)) (= ret! (%I a!1)))))\n     :pattern ((ens%candidate!get_element_check_property. arr! i! ret!))\n     :skolemid skolem_internal_ens__candidate!get_element_check_property._definition\n     :qid internal_ens__candidate!get_element_check_property._definition))",
+      "formula_omitted": false,
+      "kind": "forall",
+      "bound_variables": [
+        {
+          "name": "arr!",
+          "sort": "alloc!vec.Vec<u64./alloc!alloc.Global.>."
+        },
+        {
+          "name": "i!",
+          "sort": "Int"
+        },
+        {
+          "name": "ret!",
+          "sort": "Int"
+        }
+      ],
+      "pattern_root_symbols": [
+        "ens%candidate!get_element_check_property."
+      ],
+      "weight": 1,
+      "query_id": "query-0000",
+      "selection_category": "candidate_definition",
+      "observed_exact_formula_events": 0,
+      "observed_unique_qid_events": 0,
+      "observation_status": "no_event_observed",
+      "input_term_examples": [
+        {
+          "symbol": "ens%candidate!get_element_check_property.",
+          "ground_terms_in_input_count": 0,
+          "examples_smt": []
+        }
+      ]
+    },
+    {
+      "formula_sha256": "44c206c6af27f2942226e7d7931b7c91d5953916e24685a3d5ba568ad3b1603f",
+      "qid": "internal_candidate!f.?_definition",
+      "quantifier_smt": "(forall ((seq! Poly) (i! Poly))\n  (! (let ((a!1 (= (%I (vstd!seq.Seq.index.? $ (UINT 64) seq! i!))\n                   (Add (%I i!) 2))))\n       (= (candidate!f.? seq! i!) a!1))\n     :pattern ((candidate!f.? seq! i!))\n     :skolemid skolem_internal_candidate!f.?_definition\n     :qid internal_candidate!f.?_definition))",
+      "formula_omitted": false,
+      "kind": "forall",
+      "bound_variables": [
+        {
+          "name": "seq!",
+          "sort": "Poly"
+        },
+        {
+          "name": "i!",
+          "sort": "Poly"
+        }
+      ],
+      "pattern_root_symbols": [
+        "candidate!f.?"
+      ],
+      "weight": 1,
+      "query_id": "query-0000",
+      "selection_category": "candidate_definition",
+      "observed_exact_formula_events": 0,
+      "observed_unique_qid_events": 0,
+      "observation_status": "no_event_observed",
+      "input_term_examples": [
+        {
+          "symbol": "candidate!f.?",
+          "ground_terms_in_input_count": 0,
+          "examples_smt": []
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "queries": [
+      {
+        "id": "query-0000",
+        "api_process": {
+          "command": [
+            "/home/mariorso/projects/code_verification/.venv/bin/python",
+            "-m",
+            "scope_ablation.worker",
+            "--query",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-0/solver/query-0000.smt2",
+            "--output",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-0/scope-collection/query-0000/api",
+            "--context",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-0/source-context.json"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 1.4727079999999972
+        },
+        "trace_process": {
+          "command": [
+            "/home/mariorso/projects/code_verification/.venv/bin/z3",
+            "timeout=5000",
+            "proof=true",
+            "trace=true",
+            "trace-file-name=/tmp/scope-feedback-0qntbmyu/trace.log",
+            "/tmp/scope-feedback-0qntbmyu/query.smt2"
+          ],
+          "returncode": 0,
+          "stdout": "unknown\n",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 0.08798850099999811
+        },
+        "export_process": {
+          "command": [
+            "/home/mariorso/.cache/code-verification-scope-metrics/release/scope-ablation-export",
+            "/tmp/scope-feedback-0qntbmyu/trace.log",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-0/scope-collection/query-0000/metrics.json"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Z3 4.12.5\n",
+          "timed_out": false,
+          "seconds": 0.07637692100000493,
+          "trace_bytes": 735666
+        },
+        "trace_active_formulas": 16,
+        "matched_callback_formulas": 15,
+        "ambiguous_matches": 0,
+        "callback_formulas": 15,
+        "callback_errors": 0,
+        "storage_omissions": 0
+      }
+    ],
+    "capture_errors": [],
+    "seconds": 0.21266239999999925
+  }
+}

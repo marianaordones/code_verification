@@ -1,0 +1,67 @@
+{
+  "queries": 1,
+  "groups": 69,
+  "groups_with_instances": 65,
+  "behaviours": 0,
+  "audit": {
+    "queries": [
+      {
+        "id": "query-0000",
+        "api_process": {
+          "command": [
+            "/home/mariorso/projects/code_verification/.venv/bin/python",
+            "-m",
+            "scope_ablation.worker",
+            "--query",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-1/solver/query-0000.smt2",
+            "--output",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-1/scope-collection/query-0000/api",
+            "--context",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-1/source-context.json"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 3.636814880000017
+        },
+        "trace_process": {
+          "command": [
+            "/home/mariorso/projects/code_verification/.venv/bin/z3",
+            "timeout=5000",
+            "proof=true",
+            "trace=true",
+            "trace-file-name=/tmp/scope-feedback-3uvs4fmr/trace.log",
+            "/tmp/scope-feedback-3uvs4fmr/query.smt2"
+          ],
+          "returncode": 0,
+          "stdout": "unknown\n",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 0.26171078300001227
+        },
+        "export_process": {
+          "command": [
+            "/home/mariorso/.cache/code-verification-scope-metrics/release/scope-ablation-export",
+            "/tmp/scope-feedback-3uvs4fmr/trace.log",
+            "/mnt/c/Users/mario/OneDrive - csr.ufmg.br/Documents/GitHub/code_verification/analysis/scope-ablation-integration-real-1/scope-collection/query-0000/metrics.json"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Z3 4.12.5\n",
+          "timed_out": false,
+          "seconds": 0.21121527299999343,
+          "trace_bytes": 3189188
+        },
+        "trace_active_formulas": 69,
+        "matched_callback_formulas": 65,
+        "ambiguous_matches": 0,
+        "callback_formulas": 69,
+        "callback_errors": 0,
+        "storage_omissions": 0
+      }
+    ],
+    "capture_errors": [],
+    "seconds": 0.4761275000000005
+  }
+}

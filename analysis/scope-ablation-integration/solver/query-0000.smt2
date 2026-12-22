@@ -1,0 +1,8 @@
+(set-option :auto_config false)
+(set-option :smt.mbqi false)
+(set-option :smt.qi.max_instances 20)
+(declare-fun P (Int) Bool)
+(declare-fun f (Int) Int)
+(assert (forall ((x Int)) (! (=> (P x) (P (f x))) :pattern ((P x)) :qid user_candidate_chain)))
+(assert (P 0))
+(check-sat)
