@@ -1,0 +1,31 @@
+Additional optional fields may occur in the historical feedback layout.
+query_fragment is an incomplete standalone view of the last active assertion of
+the EXACT query identified by query_sha256, not a precise source-line alignment.
+complete=false explicitly marks a textual prefix/suffix with the middle omitted.
+It need not be runnable SMT. Declarations, assumptions and earlier axioms are omitted.
+
+observed_exact_formula_events is the number of API-callback events for the exact
+formula. It can appear inside a quantifier rather than in the separate profile
+table. Zero and null differ: null means unavailable. The array position and formula
+hash identify the same group. saved_instances_exposed_in_base can be recovered
+from the length of instances; the count is not a statement of logical usefulness.
+
+scope_metrics refers instead to the separate outcome-concordant SMT Scope trace
+replay: observed_instantiation_events is its count, average_cost is structural
+dependency cost per instance (not seconds), and multiplicativity is the maximum
+informative per-pattern ratio. Null multiplicativity includes cases where no
+matching-input denominator was counted; it does not prove absence of fan-out.
+scope_statistics contains replay totals: instantiations includes quantifier and
+theory events; ematching_quantifier_events is the narrower quantifier count;
+ground_terms_enodes counts e-nodes, not distinct input strings; equality, proof-step
+and CDCL counters measure recorded search structures, not source-level facts.
+
+Different saved replays can produce different events for the same query. Profile
+rows can identify their observation_scope. A formula without events in one replay
+may have events in another. Query hashes identify input, not identical searches.
+The selected formulas or instances may change, while the response grammar and
+acceptance rules remain the same. Do not infer a failure mechanism from the
+presence of quantifier data alone. Return only the four-field JSON repair action.
+The selector can use detected behaviours, source relevance and observed activity;
+selection is not a causal explanation. Optional fields are not always supplied.
+There are THREE total proposals. No explanation or intermediate reasoning is requested.
