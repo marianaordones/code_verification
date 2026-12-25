@@ -68,6 +68,15 @@ class ComponentTests(unittest.TestCase):
                 self.assertIn('--qos=high',call)
                 self.assertIn('--dependency=afterok:12345',call)
             self.assertIn('--dependency=afterany:12345:12345:12345:12345',calls[5])
+            capture.unlink();write_json(root/'previous/inputs/manifest.json',{})
+            subprocess.run(['bash',str(root/'scripts/submit_packet_components.sh'),'--gpu','L40S','--qos','high',
+                '--reuse-inputs','previous','--output','adapted','--context','65536','--gpu-memory-utilization','0.95'],
+                env=env,check=True,capture_output=True,text=True)
+            calls=[json.loads(line) for line in capture.read_text().splitlines()]
+            self.assertEqual(len(calls),6)
+            self.assertIn('scripts/slurm/packet_components_adapt.slurm',calls[0])
+            self.assertIn('--reuse-inputs',calls[0]);self.assertIn('65536',calls[0])
+            for call in calls[1:5]:self.assertIn('--gres=gpu:L40S:1',call)
 
     def test_inline_preserves_samples_and_unobserved(self):
         old=packet();out,audit=t.inline(old)

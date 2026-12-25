@@ -8,6 +8,7 @@ from solver_needs_study.actions import EMPTY, parse_response, render
 from solver_needs_study.verify import StudyVerifier
 from repair_study.relevance import source_context
 from scope_ablation import study as scope
+from .budget import fit_packet
 
 def run(args):
     from .study import validate, initial_packet, refreshed, messages, report
@@ -37,9 +38,30 @@ def run(args):
                     packet=initial_packet(inputs,key,args.arm)
                     audit=read_json(inputs/'prepared'/f'{key}.json')['selection'][args.arm]
                 else:
-                    packet,audit=refreshed(root/key/f'attempt_{n-1:02d}',case,code,verification,action,history,context,engine.tokenizer,plan,args.arm)
-                prompt=messages(case,code,verification,action,history,context,packet,args.arm)
-                request={'messages':prompt,'seed':config['seed']+n,'input_tokens':scope.count(engine.tokenizer,prompt),
+                    _,_,conventional=fit_packet(None,lambda p:messages(case,code,verification,action,history,context,p,args.arm),engine.tokenizer,config)
+                    if not conventional['serviceable']:
+                        packet=None;audit={'collection_skipped':'conventional_prompt_exceeds_context'}
+                    else:
+                        try:
+                            packet,audit=refreshed(root/key/f'attempt_{n-1:02d}',case,code,verification,action,history,context,engine.tokenizer,plan,args.arm)
+                        except ValueError as error:
+                            if not str(error).startswith('Base prompt or replay statistics exceed context;'):raise
+                            packet=None;audit={'collection_context_overflow':str(error)}
+                packet,prompt,budget=fit_packet(packet,lambda p:messages(case,code,verification,action,history,context,p,args.arm),engine.tokenizer,config)
+                audit={**audit,'context_budget':budget}
+                write_json(folder/'context-budget.json',budget)
+                if not budget['serviceable']:
+                    result={'attempt':n,'success':False,'error_type':'context_without_internals_too_large',
+                        'edit_error':'Conventional prompt exceeds context even without internals; no model call.',
+                        'unchanged':True,'nla_enabled':action['nla'],'law':action['law'],'model_called':False,
+                        'context_trimmed':budget['trimmed'],'input_tokens':budget['input_tokens_after'],'output_tokens':0,
+                        'inference_seconds':0,'verification_seconds':0,'feedback_seconds':time.perf_counter()-started,'truncated':False}
+                    write_json(folder/'exposure.json',{'packet':None,'selection':audit})
+                    write_json(folder/'result.json',result)
+                    attempts.append(result)
+                    print(args.arm,key,'context_without_internals_too_large; continuing',flush=True)
+                    break
+                request={'messages':prompt,'seed':config['seed']+n,'input_tokens':budget['input_tokens_after'],
                          'arm':args.arm,'candidate_sha256':digest(code.encode())}
                 if request['input_tokens']+config['max_tokens']>config['max_model_len']:
                     raise ValueError('Context invariant violated; candidate was not truncated')
@@ -67,11 +89,12 @@ def run(args):
                     'error_type':checked['error_type'],'edit_error':rejection,
                     'unchanged':tokens(candidate)==tokens(code) and proposed['nla']==action['nla'],
                     'nla_enabled':proposed['nla'],'law':proposed['law'],'feedback_seconds':refresh,
+                    'model_called':True,'context_trimmed':budget['trimmed'],
                     'verification_seconds':checked['seconds'],
                     **{k:response[k] for k in ('input_tokens','output_tokens','inference_seconds','truncated')}}
                 write_json(folder/'result.json',result)
             attempts.append(result)
-            if result['success']: break
+            if result['success'] or result['error_type']=='context_without_internals_too_large': break
             code=(folder/'candidate.rs').read_text(encoding='utf-8')
             action=read_json(folder/'action.json'); verification=read_json(folder/'verification.json')
             history.append({'attempt':n,'action':action,'error_type':result['error_type'],

@@ -68,7 +68,8 @@ def prepare(args):
             if old_config.get(field)!=config.get(field):raise ValueError('Inference setting differs: '+field)
         for field,value in [('internals_token_budget',24576),('complement_token_budget',16384),('max_quantifiers',50),('max_instances_each',3),('max_queries',3)]:
             if old_config.get(field)!=value:raise ValueError('Unexpected historical package: '+field)
-        config.update(model='Qwen/Qwen2.5-Coder-14B-Instruct',max_model_len=args.context,max_tokens=4096,max_attempts=3,
+        config.update(model='Qwen/Qwen2.5-Coder-14B-Instruct',max_model_len=args.context,max_tokens=4096,max_attempts=3,gpu_memory_utilization=args.gpu_memory_utilization,
+            context_overflow_policy='trim_internals_then_skip_unserviceable_task',
             rope_scaling={'rope_type':'yarn','factor':2.0 if args.context<=65536 else 3.0,'original_max_position_embeddings':32768})
         old_config.update(max_model_len=args.context,max_tokens=4096,max_attempts=3,seed=config['seed'])
         receipt={'ids':ids,'config':config,'old_config':old_config,'tools':ref['tools'],'implementation':implementation(),
@@ -93,8 +94,11 @@ def prepare(args):
             packets,audits=variants(packet,assets,case['initial_context'],tokenizer)
             lengths={}
             for arm in ARMS:
+                from .budget import fit_packet
                 prompt=messages(case,case['code'],case['verification'],EMPTY,[],case['initial_context'],packets[arm],arm)
-                lengths[arm]=ensure_fits(tokenizer,prompt,config,key+'/'+arm,args.headroom)
+                lengths[arm]=scope.count(tokenizer,prompt)
+                _,_,budget=fit_packet(packets[arm],lambda p:messages(case,case['code'],case['verification'],EMPTY,[],case['initial_context'],p,arm),tokenizer,config)
+                audits[arm]['context_budget']=budget
             write_json(output/'cases'/f'{key}.json',case)
             write_json(output/'packets'/f'{key}.json',packets)
             write_json(done,{'id':key,'old_packet_sha256':digest(json.dumps(packet,sort_keys=True,ensure_ascii=False).encode()),
@@ -156,12 +160,22 @@ def refreshed(folder,case,code,verification,action,history,context,tokenizer,pla
 def report(args):
     from feedback_diagnostics.study import report as legacy_report
     # The reporter iterates the explicit requested arm. It does not validate current code.
-    if args.arm:return legacy_report(args)
+    if args.arm:
+        legacy_report(args)
+        path=args.output/args.arm/'comparison.json';data=read_json(path);s=data['summaries'][args.arm]
+        plan=read_json(args.output/'inputs/manifest.json')
+        tasks=[read_json(args.output/args.arm/key/'task.json') for key in plan['ids'] if (args.output/args.arm/key/'task.json').exists()]
+        attempts=[a for t in tasks for a in t['attempts']]
+        s['internals_trimmed_attempts']=sum(bool(a.get('context_trimmed')) for a in attempts)
+        s['context_unserviceable_tasks']=sum(any(a['error_type']=='context_without_internals_too_large' for a in t['attempts']) for t in tasks)
+        s['model_calls']=sum(a.get('model_called',True) for a in attempts)
+        write_json(path,data)
+        return
     from types import SimpleNamespace
     from baseline.storage import write_text
     summaries={}
     for arm in ARMS:
-        legacy_report(SimpleNamespace(output=args.output,arm=arm))
+        report(SimpleNamespace(output=args.output,arm=arm))
         summaries.update(read_json(args.output/arm/'comparison.json')['summaries'])
     plan=read_json(args.output/'inputs/manifest.json')
     write_json(args.output/'comparison.json',{'scope':plan['scope'],'summaries':summaries,'context':plan['config']['max_model_len'],
@@ -173,19 +187,26 @@ def report(args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('command',choices=('prepare','check','run','report'))
+    p.add_argument('command',choices=('prepare','adapt','check','run','report'))
     p.add_argument('--reference',type=Path,default=ROOT/'results/solver-needs-scope-ablation462')
     p.add_argument('--old-source',type=Path,default=ROOT/'data/solver-needs-feedback-controls462')
     p.add_argument('--output',type=Path,default=DEFAULT_OUTPUT)
     p.add_argument('--tokenizer',type=Path,default=ROOT/'.cluster/aux-tokenizer/tokenizer.json')
     p.add_argument('--workers',type=int,default=2)
-    p.add_argument('--context',type=int,choices=(65536,81920,98304),default=81920)
+    p.add_argument('--context',type=int,choices=(65536,),default=65536)
     p.add_argument('--headroom',type=int,default=4096)
     p.add_argument('--arm',choices=ARMS)
+    p.add_argument('--reuse-inputs',type=Path)
+    p.add_argument('--gpu-memory-utilization',type=float,default=.95)
     args=p.parse_args();args.output=args.output.resolve()
+    if not .80<=args.gpu_memory_utilization<=.97:p.error('GPU memory utilization must be between 0.80 and 0.97')
     if args.command=='prepare':
         if not 1<=args.workers<=8 or args.headroom<0:p.error('Invalid workers/headroom')
         prepare(args)
+    elif args.command=='adapt':
+        if args.reuse_inputs is None:p.error('adapt requires --reuse-inputs SOURCE_STUDY')
+        from .adapt import adapt
+        adapt(args)
     elif args.command=='check':validate(args.output/'inputs');print('Frozen packet-component inputs: OK')
     elif args.command=='report':report(args)
     else:
