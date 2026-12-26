@@ -9,6 +9,22 @@ from tests.test_shuffled_internals import sample_case
 
 
 class FeedbackControlTests(unittest.TestCase):
+    def test_all_arms_have_identical_instructions_outside_feedback(self):
+        import re
+        case = sample_case()
+        arguments = (case, case['code'], case['verification'], study.EMPTY, [], {})
+        packet = {'base': {'queries': [{'id': 'q', 'quantifiers': []}]},
+                  'complement': {'terms': ['a']}}
+        plain = study.messages(*arguments)
+        prompts = [study.messages(*arguments, packet=packet),
+                   study.messages(*arguments, prose='A quiet afternoon in the village.')]
+        for prompt in prompts:
+            self.assertEqual(prompt[0], plain[0])
+            user = prompt[1]['content']
+            for tag in ('solver_internals', 'complementary_internals', 'additional_context'):
+                user = re.sub(r'<' + tag + r'>.*?</' + tag + r'>\n', '', user, flags=re.S)
+            self.assertEqual(user, plain[1]['content'])
+
     def test_literary_body_excludes_header_and_footer(self):
         text = 'license\nIt is a truth universally acknowledged, a story.\n*** END OF THE PROJECT GUTENBERG EBOOK X\nlicense'
         self.assertEqual(study.literary_body(text), 'It is a truth universally acknowledged, a story.')

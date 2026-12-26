@@ -7,6 +7,9 @@ fi
 
 PROJECT_ROOT="${SLURM_SUBMIT_DIR:?Submit from the repository root}"
 cd "$PROJECT_ROOT"
+if [[ -n "${NVML_CLEAN_ENV:-}${NVML_LIBRARY_FILE:-}${NVML_SMI_BIN:-}" ]]; then
+    source "$PROJECT_ROOT/scripts/cluster/nvml_user_overrides.sh" || return $?
+fi
 REQS="${CLUSTER_REQS:-${PROJECT_ROOT}/requirements-cluster.txt}"
 [[ -f "$REQS" ]] || { echo "Missing requirements: $REQS" >&2; return 20; }
 command -v flock >/dev/null || { echo "Runtime requires the Linux flock command." >&2; return 20; }
@@ -45,6 +48,7 @@ JOB_TMP="$(mktemp -d "${tmp_parent}/verus-${SLURM_JOB_ID:-local}-XXXXXXXX")"
 export TMPDIR="$JOB_TMP"
 # Remove only this exact, newly-created job directory, after checking its parent.
 runtime_cleanup() {
+    if declare -F nvml_user_cleanup >/dev/null; then nvml_user_cleanup; fi
     if declare -F native_cleanup >/dev/null; then native_cleanup; fi
     if [[ -n "${monitor_pid:-}" ]]; then kill "$monitor_pid" 2>/dev/null || true; fi
     if [[ -n "${VLLM_IPC_TMP:-}" && "$VLLM_IPC_TMP" == "${VLLM_IPC_PARENT}/vipc-"* && -d "$VLLM_IPC_TMP" && ! -L "$VLLM_IPC_TMP" ]]; then
@@ -108,6 +112,9 @@ flock -u 9
 exec 9>&-
 
 mkdir -p "$JOB_TMP/bin"
+if declare -F nvml_user_install_smi_wrapper >/dev/null; then
+    nvml_user_install_smi_wrapper "$JOB_TMP/bin" || return $?
+fi
 printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$PYTHON_BIN" > "$JOB_TMP/bin/python"
 chmod +x "$JOB_TMP/bin/python"
 export PYTHONPATH="${PROJECT_ROOT}:${PROJECT_LIBS}"
