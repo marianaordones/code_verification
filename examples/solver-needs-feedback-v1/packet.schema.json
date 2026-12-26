@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Solver Needs optional feedback packet v1",
+  "description": "Compatible envelope and core fields for the illustrative five-arm packets. Extra collection metadata is allowed.",
+  "oneOf": [
+    {"type": "null"},
+    {"type": "object", "required": ["base", "complement"], "properties": {
+      "base": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/base"}]},
+      "complement": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/complement"}]}
+    }}
+  ],
+  "$defs": {
+    "nullableNumber": {"type": ["number", "null"], "minimum": 0},
+    "nullableCount": {"type": ["integer", "null"], "minimum": 0},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "instance": {"type": "object", "required": ["binding_terms_callback_order", "clause_literals_smt"], "properties": {
+      "binding_terms_callback_order": {"type": "array", "items": {"type": "string"}},
+      "clause_literals_smt": {"type": "array", "items": {"type": "string"}}
+    }},
+    "group": {"type": "object", "required": ["selection_category", "quantifier_smt", "instances", "formula_sha256", "observed_exact_formula_events"], "properties": {
+      "selection_category": {"type": "string"}, "quantifier_smt": {"type": "string"},
+      "formula_sha256": {"$ref": "#/$defs/hash"},
+      "observed_exact_formula_events": {"$ref": "#/$defs/nullableCount"},
+      "instances": {"type": "array", "maxItems": 3, "items": {"$ref": "#/$defs/instance"}},
+      "scope_metrics": {"type": "object", "required": ["observed_instantiation_events", "average_cost", "multiplicativity"], "properties": {
+        "observed_instantiation_events": {"$ref": "#/$defs/nullableCount"},
+        "average_cost": {"$ref": "#/$defs/nullableNumber"}, "multiplicativity": {"$ref": "#/$defs/nullableNumber"}
+      }}
+    }},
+    "query": {"type": "object", "required": ["id", "query_sha256", "original_result", "replay_result", "statistics", "quantifiers"], "properties": {
+      "id": {"type": "string"}, "query_sha256": {"$ref": "#/$defs/hash"},
+      "original_result": {"enum": ["sat", "unknown"]}, "replay_result": {"enum": ["sat", "unknown"]},
+      "reason_unknown": {"type": ["string", "null"]},
+      "statistics": {"type": "object", "properties": {
+        "quant instantiations": {"$ref": "#/$defs/nullableCount"}, "conflicts": {"$ref": "#/$defs/nullableCount"},
+        "decisions": {"$ref": "#/$defs/nullableCount"}, "propagations": {"$ref": "#/$defs/nullableCount"},
+        "arith conflicts": {"$ref": "#/$defs/nullableCount"}, "rlimit count": {"$ref": "#/$defs/nullableCount"},
+        "time": {"$ref": "#/$defs/nullableNumber"}
+      }},
+      "quantifiers": {"type": "array", "items": {"$ref": "#/$defs/group"}},
+      "scope_statistics": {"type": ["object", "null"], "additionalProperties": {"$ref": "#/$defs/nullableNumber"}},
+      "query_fragment": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["selection", "complete", "smt"], "properties": {
+        "selection": {"const": "last_active_assertion_before_check_sat"}, "complete": {"type": "boolean"}, "smt": {"type": "string"}
+      }}]}
+    }},
+    "base": {"type": "object", "required": ["queries"], "properties": {
+      "queries": {"type": "array", "maxItems": 3, "items": {"$ref": "#/$defs/query"}}
+    }},
+    "complement": {"type": "object", "required": ["queries", "quantifiers_without_observed_events"], "properties": {
+      "queries": {"type": "array", "items": {"type": "object"}},
+      "quantifiers_without_observed_events": {"type": "array", "maxItems": 20, "items": {"type": "object", "required": ["formula_sha256", "quantifier_smt", "query_id", "observation_status"], "properties": {
+        "formula_sha256": {"$ref": "#/$defs/hash"}, "quantifier_smt": {"type": "string"}, "query_id": {"type": "string"},
+        "observation_status": {"const": "no_event_observed"}, "observed_exact_formula_events": {"const": 0},
+        "observed_unique_qid_events": {"const": 0}
+      }}}
+    }}
+  }
+}

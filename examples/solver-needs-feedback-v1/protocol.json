@@ -1,0 +1,62 @@
+{
+  "status": "illustrative schema examples only; not an implemented or executed five-arm study",
+  "synthetic_values": true,
+  "illustrative_groups_per_query": 2,
+  "illustrative_instances_per_group": 3,
+  "no_llm_arm_labels_or_paper_labels": true,
+  "arms": [
+    "no_internals",
+    "base_inline",
+    "enhanced",
+    "enhanced_without_unobserved",
+    "enhanced_with_query_fragment"
+  ],
+  "shared_system_sha256": "12beee53a8eb79abd6225b42c000e8cff9300bcbd0f0d7d63fb8ea4a1acd3fd9",
+  "shared_system_source_case_sha256": "6daab67a2ec9d8b8165ed35f0abf20a9db5bf15aa8faba1137ef2fcf4124a436",
+  "illustrative_query_sha256": "0279691d6daff8572096c634438012e9a04464a00d38c0ab9a7f3d8cb6ea45b9",
+  "proposed_evaluation": {
+    "tasks": 462,
+    "seeds": [
+      20261018,
+      20261019
+    ],
+    "proposals_per_task_per_arm": 3,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "context": 65536,
+    "output_reservation": 4096,
+    "response_fields": [
+      "mechanism",
+      "statements",
+      "law",
+      "nla"
+    ],
+    "max_queries": 3,
+    "max_quantifier_groups_total": 50,
+    "max_instances_each": 3,
+    "max_unobserved_formulas": 20,
+    "base_content_tokens": 24576,
+    "complement_content_tokens": 16384,
+    "query_fragment_tokens_per_query": 4096,
+    "overflow": "structured internals trimming; never truncate conventional prompt"
+  },
+  "counterfactual_rules": {
+    "enhanced_without_unobserved": "identical enhanced packet except the unobserved-formula list is empty; no token-space refilling",
+    "enhanced_with_query_fragment": "identical enhanced packet plus query_fragment; no extra quantifier reselection",
+    "no_internals": "no solver_internals or complementary_internals block; identical conventional prompt"
+  },
+  "files": {
+    "00_no_internals.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+    "00_no_internals.llm.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_base_inline.json": "7568f58833463cc0156f8ffe98d437e2aafb8772dbd36d47352c5e5173a5270f",
+    "01_base_inline.llm.txt": "cf4f33870a500393609c43329d8bfbcb3cabcd81e9e7dd74052feba4f9e2f4c8",
+    "02_enhanced.json": "d181527c3449c80b1e347ea127e684215b5cb3588fd1a228f485587899463fa9",
+    "02_enhanced.llm.txt": "8eda32c980f000d7a93a49ed64493f8d1b541cae71421d271fbd45193fb21074",
+    "03_enhanced_without_unobserved.json": "93ecc4dc71b76bf7feb86c3e823fb9b831b92e74e9b25f2616f7792eaf99de9b",
+    "03_enhanced_without_unobserved.llm.txt": "352a06f0205fec521e58849b3f44cc52a55023827d573879669aa588406a9474",
+    "04_enhanced_with_query_fragment.json": "74ea778ad9460c0500c3677e4d4eaa95a624068c443edeb5d956ca948ca4ea20",
+    "04_enhanced_with_query_fragment.llm.txt": "cc40653073e78dadae19ffbb9e3e8142a4c6ecff3ddc8c5ea47dbb08601f59eb",
+    "illustrative-query.smt2": "0279691d6daff8572096c634438012e9a04464a00d38c0ab9a7f3d8cb6ea45b9",
+    "packet.schema.json": "63ae471be126467ca744ed44cf0abf7c21e338955cc913e261a54db19cf58213",
+    "shared-system.txt": "12beee53a8eb79abd6225b42c000e8cff9300bcbd0f0d7d63fb8ea4a1acd3fd9"
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Solver Needs compact feedback packet v2",
+  "description": "One trace count per quantifier, merged statistics, optional whole complement.",
+  "oneOf": [
+    {
+      "type": "null"
+    },
+    {
+      "type": "object",
+      "required": [
+        "base",
+        "complement"
+      ],
+      "properties": {
+        "base": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/base"
+            }
+          ]
+        },
+        "complement": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/complement"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nullableNumber": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "nullableCount": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "instance": {
+      "type": "object",
+      "required": [
+        "binding_terms_callback_order",
+        "clause_literals_smt"
+      ],
+      "properties": {
+        "binding_terms_callback_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clause_literals_smt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "selection_category",
+        "quantifier_smt",
+        "instances",
+        "formula_sha256",
+        "quantifier_metrics"
+      ],
+      "properties": {
+        "selection_category": {
+          "type": "string"
+        },
+        "quantifier_smt": {
+          "type": "string"
+        },
+        "formula_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "instances": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/instance"
+          }
+        },
+        "quantifier_metrics": {
+          "type": "object",
+          "required": [
+            "observed_instantiation_events",
+            "average_cost",
+            "multiplicativity"
+          ],
+          "properties": {
+            "observed_instantiation_events": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "average_cost": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "multiplicativity": {
+              "$ref": "#/$defs/nullableNumber"
+            }
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "observed_exact_formula_events"
+            ]
+          },
+          {
+            "required": [
+              "scope_metrics"
+            ]
+          }
+        ]
+      }
+    },
+    "query": {
+      "type": "object",
+      "required": [
+        "id",
+        "query_sha256",
+        "original_result",
+        "replay_result",
+        "statistics",
+        "quantifiers"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "query_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "original_result": {
+          "enum": [
+            "sat",
+            "unknown"
+          ]
+        },
+        "replay_result": {
+          "enum": [
+            "sat",
+            "unknown"
+          ]
+        },
+        "reason_unknown": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statistics": {
+          "type": "object",
+          "properties": {
+            "conflicts": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "decisions": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "propagations": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "arith conflicts": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "rlimit count": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "time": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "axiom_events": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "cdcl_tree_nodes": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "ematching_quantifier_events": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "given_equalities": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "given_equalities_nontrivial": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "ground_terms_enodes": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "instantiations": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "mbqi_events": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "nontrivial_non_quantifier_proof_steps": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "proof_steps": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "quantifiers": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "theory_solving_events": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "transitive_equalities": {
+              "$ref": "#/$defs/nullableCount"
+            },
+            "transitive_equalities_with_errors": {
+              "$ref": "#/$defs/nullableCount"
+            }
+          },
+          "required": [
+            "conflicts",
+            "decisions",
+            "propagations",
+            "arith conflicts",
+            "rlimit count",
+            "time",
+            "axiom_events",
+            "cdcl_tree_nodes",
+            "ematching_quantifier_events",
+            "given_equalities",
+            "given_equalities_nontrivial",
+            "ground_terms_enodes",
+            "instantiations",
+            "mbqi_events",
+            "nontrivial_non_quantifier_proof_steps",
+            "proof_steps",
+            "quantifiers",
+            "theory_solving_events",
+            "transitive_equalities",
+            "transitive_equalities_with_errors"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "quant instantiations"
+                ]
+              }
+            ]
+          }
+        },
+        "quantifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "query_fragment": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "selection",
+                "complete",
+                "smt"
+              ],
+              "properties": {
+                "selection": {
+                  "const": "last_active_assertion_before_check_sat"
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "smt": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "scope_statistics"
+            ]
+          },
+          {
+            "required": [
+              "observed_instances"
+            ]
+          },
+          {
+            "required": [
+              "saved_instances"
+            ]
+          }
+        ]
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "queries"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/query"
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "scope"
+            ]
+          },
+          {
+            "required": [
+              "query_to_source_alignment"
+            ]
+          }
+        ]
+      }
+    },
+    "complement": {
+      "type": "object",
+      "required": [
+        "queries",
+        "quantifiers_without_observed_events"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "quantifiers_without_observed_events": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "formula_sha256",
+              "quantifier_smt",
+              "query_id",
+              "observation_status"
+            ],
+            "properties": {
+              "formula_sha256": {
+                "$ref": "#/$defs/hash"
+              },
+              "quantifier_smt": {
+                "type": "string"
+              },
+              "query_id": {
+                "type": "string"
+              },
+              "observation_status": {
+                "const": "no_event_observed"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "observed_exact_formula_events"
+                  ]
+                },
+                {
+                  "required": [
+                    "observed_unique_qid_events"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "scope"
+            ]
+          },
+          {
+            "required": [
+              "absence_meaning"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

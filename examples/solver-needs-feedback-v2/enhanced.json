@@ -1,0 +1,164 @@
+{
+  "base": {
+    "captured_failing_queries": 1,
+    "query_limit": 3,
+    "queries": [
+      {
+        "id": "query-0003",
+        "query_sha256": "0279691d6daff8572096c634438012e9a04464a00d38c0ab9a7f3d8cb6ea45b9",
+        "original_result": "sat",
+        "replay_result": "sat",
+        "reason_unknown": null,
+        "diagnostic_timeout_ms": 5000,
+        "statistics": {
+          "conflicts": 12,
+          "decisions": 18,
+          "propagations": 210,
+          "arith conflicts": 3,
+          "rlimit count": 90000,
+          "time": 0.12,
+          "axiom_events": 0,
+          "cdcl_tree_nodes": 12,
+          "ematching_quantifier_events": 122,
+          "given_equalities": 20,
+          "given_equalities_nontrivial": 5,
+          "ground_terms_enodes": 180,
+          "instantiations": 132,
+          "mbqi_events": 0,
+          "nontrivial_non_quantifier_proof_steps": 50,
+          "proof_steps": 240,
+          "quantifiers": 4,
+          "theory_solving_events": 10,
+          "transitive_equalities": 4,
+          "transitive_equalities_with_errors": 0
+        },
+        "callback_errors": 0,
+        "quantifiers": [
+          {
+            "selection_category": "candidate_annotation",
+            "quantifier_smt": "(forall ((x Int)) (! (=> (P x) (Q (f x))) :pattern ((P x)) :qid user_candidate_step))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "0"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((x Int)) (! (=> (P x) (Q (f x))) :pattern ((P x)) :qid user_candidate_step)))",
+                  "(not (P 0))",
+                  "(Q (f 0))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((x Int)) (! (=> (P x) (Q (f x))) :pattern ((P x)) :qid user_candidate_step)))",
+                  "(not (P 1))",
+                  "(Q (f 1))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "2"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((x Int)) (! (=> (P x) (Q (f x))) :pattern ((P x)) :qid user_candidate_step)))",
+                  "(not (P 2))",
+                  "(Q (f 2))"
+                ]
+              }
+            ],
+            "formula_sha256": "887b56e76ef60a80033a1b1563a747404580697e90207cd1ab4a055e9de07527",
+            "quantifier_metrics": {
+              "observed_instantiation_events": 9,
+              "average_cost": 2.1,
+              "multiplicativity": null
+            }
+          },
+          {
+            "selection_category": "candidate_definition",
+            "quantifier_smt": "(forall ((x Int)) (! (= (f x) (+ x 1)) :pattern ((f x)) :qid internal_candidate_f_definition))",
+            "instances": [
+              {
+                "binding_terms_callback_order": [
+                  "0"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((x Int)) (! (= (f x) (+ x 1)) :pattern ((f x)) :qid internal_candidate_f_definition)))",
+                  "(= (f 0) (+ 0 1))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "1"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((x Int)) (! (= (f x) (+ x 1)) :pattern ((f x)) :qid internal_candidate_f_definition)))",
+                  "(= (f 1) (+ 1 1))"
+                ]
+              },
+              {
+                "binding_terms_callback_order": [
+                  "2"
+                ],
+                "clause_literals_smt": [
+                  "(not (forall ((x Int)) (! (= (f x) (+ x 1)) :pattern ((f x)) :qid internal_candidate_f_definition)))",
+                  "(= (f 2) (+ 2 1))"
+                ]
+              }
+            ],
+            "formula_sha256": "f7a0f4fbce73a985b64dca2fa051659f1e304661b1edbb9f2efb2732d9c8c2e8",
+            "quantifier_metrics": {
+              "observed_instantiation_events": 75,
+              "average_cost": 8.4,
+              "multiplicativity": null
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "complement": {
+    "queries": [
+      {
+        "id": "query-0003",
+        "input_quantifiers_found": 4,
+        "inventory_incomplete": false,
+        "no_events_observed_with_unique_qid": 1,
+        "callback_errors": 0
+      }
+    ],
+    "quantifiers_without_observed_events": [
+      {
+        "formula_sha256": "d272018cc7925a8a4dfb16cb321344bc2930f3f02d7e9ef2e1a1b13829b3b7f6",
+        "qid": "user_candidate_backlink",
+        "quantifier_smt": "(forall ((x Int)) (! (=> (R x) (P x)) :pattern ((R x)) :qid user_candidate_backlink))",
+        "formula_omitted": false,
+        "kind": "forall",
+        "bound_variables": [
+          {
+            "name": "x",
+            "sort": "Int"
+          }
+        ],
+        "pattern_root_symbols": [
+          "R"
+        ],
+        "weight": 1,
+        "query_id": "query-0003",
+        "selection_category": "candidate_annotation",
+        "observation_status": "no_event_observed",
+        "input_term_examples": [
+          {
+            "symbol": "R",
+            "ground_terms_in_input_count": 1,
+            "examples_smt": [
+              "(R 0)"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
