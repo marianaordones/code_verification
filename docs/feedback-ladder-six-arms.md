@@ -147,3 +147,39 @@ python scripts/check_feedback_ladder.py --reference download_2026-12-23_17-10-26
 ```
 
 Testes: `python -m unittest tests.test_feedback_ladder -v`. A capacidade de VRAM e a inferência precisam ser verificadas na infra; o teste local não carrega o modelo.
+
+## Acrescentar uma terceira semente sem refazer a coleta inicial
+
+```bash
+bash scripts/submit_feedback_ladder_seed.sh --gpu L40S --qos high --seed 20270115
+```
+
+O launcher copia os inputs de `results/solver-needs-feedback-ladder462` para `results/solver-needs-feedback-ladder462-seed20270115`, submete seis jobs GPU e um relatório final. Não altera a pasta original. Casos, prompt, pacotes iniciais e auditorias ficam idênticos byte a byte; apenas a lista de sementes e a proveniência da cópia mudam. Continuam três propostas, contexto de 65.536 e reserva de saída de 4.096 tokens, mesmas ações e critérios de aceitação. Após a primeira proposta, a coleta continua conforme o candidato de cada braço.
+
+É possível escolher `--source DIR`, `--output NOVO_DIR`, `--seed INTEIRO`, `--gpu L40S|A100` e `--qos high|low`. A cópia valida os hashes congelados e a implementação atual; se acusar mudança de código, use o checkout correspondente à execução original, sem apagar a validação ou modificar seu manifesto. As novas ferramentas de cópia/análise ficam fora dos módulos cujos hashes identificam o experimento.
+
+Para retomar somente um braço dessa terceira semente:
+
+```bash
+bash scripts/submit_feedback_ladder.sh --stage run --output results/solver-needs-feedback-ladder462-seed20270115 --seeds 20270115 --arm A3 --gpu L40S --qos high
+```
+
+## Análise offline dos resultados e das hipóteses de mecanismo
+
+```bash
+bash scripts/submit_feedback_ladder_analysis.sh --qos low --studies results/solver-needs-feedback-ladder462 results/solver-needs-feedback-ladder462-seed20270115 --output analysis/feedback-ladder
+```
+
+Este job usa somente CPU na `high_performance`, com 8G de RAM e bibliotecas padrão do Python. Não chama LLM, Verus ou Z3, nem exige que os hashes do código atual coincidam com a execução passada. Compara os metadados de configuração/inputs entre estudos e sinaliza diferenças. Pastas inexistentes e tarefas pendentes são registradas; pares incompletos são comparados somente nas tarefas concluídas em ambos. Médias usam execuções completas. O código falha, em vez de agregar, se encontrar resultados conflitantes para a mesma semente/braço.
+
+Gera `report.md`, `analysis.json` e, com respostas individuais disponíveis, `attempts.csv`. Inclui curvas e incrementos por proposta, médias e amplitude entre sementes, categorias, NLA versus demais categorias, erros normalizados pelo número de chamadas, custos registrados, quantidades expostas, exclusivos e Jaccard. Testes exatos de McNemar são exploratórios, por semente, sem ajuste para comparações múltiplas. Tempos registrados não incluem necessariamente preparação e carregamento do modelo; não equivalem ao tempo total do Slurm.
+
+O prompt exige `mechanism` em **todas** as propostas. A análise usa o texto original em `attempt_01/response.json`, inclusive quando a edição foi recusada. Não usa `action.json`, que pode conter uma ação herdada. Apresenta concordância por categoria, matriz de confusão, distribuição de rótulos, macro recall e previsões explícitas de `nla: true`, distinguindo-as das configurações efetivamente aceitas. A primeira proposta é a comparação principal; as seguintes são condicionadas às falhas anteriores. O rótulo do artigo descreve probes, e não necessariamente a causa única nem a estratégia usada no reparo.
+
+Também pode ler apenas um `comparison.json`:
+
+```bash
+python scripts/analyze_feedback_ladder.py --comparisons CAMINHO/comparison.json --output analysis/feedback-ladder
+```
+
+Nesse modo, a concordância de mecanismos fica indisponível, pois os resumos não guardam as respostas. Os erros do verificador e as rejeições de edição se sobrepõem; não devem ser somados. Um resultado `null` do verificador não garante que a edição foi aceita.
