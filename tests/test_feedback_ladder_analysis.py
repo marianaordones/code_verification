@@ -9,11 +9,23 @@ import unittest
 from unittest.mock import patch
 
 from baseline.storage import digest, read_json, write_json
-from scripts.analyze_feedback_ladder import add_records, analyze, load_study, mechanism, pair, exact_mcnemar
+from scripts.analyze_feedback_ladder import add_records, analyze, load_study, mechanism, pair, exact_mcnemar, aggregate_rates
 from scripts.extend_feedback_ladder import extend
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_equal_seed_weights_and_pending_exclusion(self):
+        def run(errors):
+            return {'completed':462,'expected':462,'errors':errors,'edit_errors':{'no_effect':1}}
+        data={('1','A0'):run({'syntax':1,'verification':1}),
+              ('2','A0'):run({'syntax':1,'verification':9}),
+              ('3','A0'):{**run({'syntax':20}),'completed':20}}
+        a=aggregate_rates(data)['A0']
+        self.assertAlmostEqual(a['verifier_outcomes']['syntax']['mean'],.3)
+        self.assertAlmostEqual(a['verifier_outcomes']['syntax']['pooled'],2/12)
+        self.assertEqual(a['seeds'],['1','2'])
+        self.assertIsNone(a['mechanism']['1']['agreement']['mean'])
+
     def test_paired_counts_exclude_pending(self):
         a={'_completed_ids':['a','b'],'solved_ids':['a'],'expected':3,'completed':2}
         b={'_completed_ids':['b','c'],'solved_ids':['b','c'],'expected':3,'completed':2}

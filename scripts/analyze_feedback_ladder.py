@@ -184,6 +184,38 @@ def table(lines, headers, rows):
 def fmt(value): return '—' if value is None else f'{100*value:.1f}%'
 
 
+def aggregate_rates(records):
+    """Equal weight per complete seed; pooled rates reported separately."""
+    out = {}
+    def rates(pairs):
+        pairs = [(n,d) for n,d in pairs if d]
+        values = [n/d for n,d in pairs]
+        return {'seeds':len(values), 'mean':statistics.mean(values) if values else None,
+                'min':min(values) if values else None, 'max':max(values) if values else None,
+                'pooled':ratio(sum(n for n,d in pairs),sum(d for n,d in pairs)),
+                'numerator_total':sum(n for n,d in pairs),'denominator_total':sum(d for n,d in pairs)}
+    for arm in ARMS:
+        selected = [(seed,s) for (seed,a),s in sorted(records.items()) if a==arm and s['completed']==s['expected']]
+        if not selected: continue
+        ss=[s for _,s in selected]
+        errors=sorted(set().union(*(s.get('errors',{}) for s in ss)))
+        # One verifier outcome per saved attempt. Includes rejected edits whose old
+        # candidate was verified again; these are not all errors in generated code.
+        value={'seeds':[seed for seed,_ in selected],
+            'verifier_outcomes':{e:rates([(s.get('errors',{}).get(e,0),sum(s.get('errors',{}).values())) for s in ss]) for e in errors},
+            'edit_rejections':rates([(sum(s.get('edit_errors',{}).values()),sum(s.get('errors',{}).values())) for s in ss]),
+            'mechanism':{}}
+        for n in ('1','2','3'):
+            ms=[(s,s['mechanisms'][n]) for s in ss if 'mechanisms' in s]
+            value['mechanism'][n]={
+                'agreement':rates([(m['correct'],s['expected'] if n=='1' else m['recorded_model_calls']) for s,m in ms]),
+                'valid_label_fraction':rates([(m['valid_labels'],s['expected'] if n=='1' else m['recorded_model_calls']) for s,m in ms]),
+                'by_category':{c:rates([(m['by_category'][c]['correct'],CATEGORY_N[c] if n=='1' and s['expected']==462 else m['by_category'][c]['recorded']) for s,m in ms]) for c in LABELS},
+                'missing_first_calls':sum(m.get('missing_first_model_calls') or 0 for s,m in ms) if n=='1' else None}
+        out[arm]=value
+    return out
+
+
 def analyze(records, rows, warnings, output):
     output.mkdir(parents=True,exist_ok=True)
     means = {}; pairs = {}; stability = {}
@@ -259,9 +291,21 @@ def analyze(records, rows, warnings, output):
         table(lines,['Seed:arm',*LABELS],[[key,*[st['1']['by_category'][c]['proposed_nla_true'] for c in LABELS]] for key,st in sorted(mechanisms.items())])
     else:
         lines += ['Unavailable from aggregate comparison JSON alone. Supply the study directories with `attempt_01/response.json`; the saved raw response is required. Never infer mechanism from an inherited fallback action.','']
+    aggregated=aggregate_rates(records)
+    lines += ['## Mean mechanism agreement across seeds','',
+        'Arithmetic mean of per-seed rates; complete runs only. Proposal 1 denominator includes all expected tasks (invalid/missing labels are not correct). Proposals 2/3 use recorded model calls and are conditional on earlier failures. Seeds repeat the same tasks.','']
+    table(lines,['Arm','Seeds with responses','Proposal 1','Proposal 2','Proposal 3'],
+        [[a,v['mechanism']['1']['agreement']['seeds'],*[fmt(v['mechanism'][n]['agreement']['mean']) for n in ('1','2','3')]] for a,v in aggregated.items()])
+    table(lines,['Arm',*LABELS],[[a,*[fmt(v['mechanism']['1']['by_category'][c]['mean']) for c in LABELS]] for a,v in aggregated.items()])
+    lines += ['## Mean verifier outcome proportions across seeds','',
+        'Each seed has equal weight. Denominator: all saved attempts counted in errors, including successes (null) and non-model-call outcomes if present. null is not necessarily an accepted repair. Edit rejections overlap these outcomes and must not be added. Rejected proposals can trigger verification of the previous candidate. These are recorded outcomes, not a reclassification of generated-code defects.','']
+    kinds=sorted(set().union(*(v['verifier_outcomes'] for v in aggregated.values()))) if aggregated else []
+    table(lines,['Arm','Complete seeds',*kinds,'Edit rejection (overlap)'],
+        [[a,len(v['seeds']),*[fmt(v['verifier_outcomes'].get(e,{}).get('mean',0)) for e in kinds],fmt(v['edit_rejections']['mean'])] for a,v in aggregated.items()])
+    lines += ['The JSON also reports pooled proportions, per-seed ranges and numerator/denominator totals. Pooled proportions weight seeds by their number of attempts and can differ from the mean above.','']
     lines += ['## Warnings','',*(['- '+w for w in warnings] or ['None.'])]
     serial={f'{seed}:{arm}':{k:v for k,v in s.items() if not k.startswith('_')} for (seed,arm),s in records.items()}
-    write_json(output/'analysis.json',{'runs':serial,'across_seeds':means,'paired':pairs,'stability':stability,'normalized_costs':normalized,'mechanisms':mechanisms,'warnings':warnings})
+    write_json(output/'analysis.json',{'runs':serial,'across_seeds':means,'aggregate_rates':aggregated,'paired':pairs,'stability':stability,'normalized_costs':normalized,'mechanisms':mechanisms,'warnings':warnings})
     write_text(output/'report.md','\n'.join(lines)+'\n')
     if rows:
         with (output/'attempts.csv').open('w',encoding='utf-8',newline='') as stream:
