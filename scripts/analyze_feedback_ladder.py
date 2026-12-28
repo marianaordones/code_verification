@@ -194,7 +194,7 @@ def aggregate_rates(records):
                 'min':min(values) if values else None, 'max':max(values) if values else None,
                 'pooled':ratio(sum(n for n,d in pairs),sum(d for n,d in pairs)),
                 'numerator_total':sum(n for n,d in pairs),'denominator_total':sum(d for n,d in pairs)}
-    for arm in ARMS:
+    for arm in sorted({a for _, a in records}):
         selected = [(seed,s) for (seed,a),s in sorted(records.items()) if a==arm and s['completed']==s['expected']]
         if not selected: continue
         ss=[s for _,s in selected]
@@ -223,7 +223,7 @@ def analyze(records, rows, warnings, output):
         'Saved records only; no inference or solver. Seeds repeat the same tasks. First-proposal mechanism agreement is primary; later proposals are conditional on failures.',
         'Mechanism labels are probe-based explanations, not unique causal ground truth. A1 includes query outcomes/metadata as well as statistics.', '']
     averaged = []
-    for arm in ARMS:
+    for arm in sorted({a for _, a in records}):
         selected = [s for (seed,a),s in sorted(records.items()) if a==arm]
         if not selected: continue
         complete = [s for s in selected if s['completed']==s['expected']]
@@ -247,7 +247,7 @@ def analyze(records, rows, warnings, output):
     lines += ['## Paired comparisons within seed','', 'Positive net values favor the right arm. Exact McNemar p-values are exploratory and unadjusted for multiple comparisons.','']
     pair_rows = []
     for seed in sorted({k[0] for k in records}):
-        for left,right in itertools.combinations(ARMS,2):
+        for left,right in itertools.combinations(sorted({a for _, a in records}),2):
             if (seed,left) not in records or (seed,right) not in records: continue
             a,b = records[seed,left],records[seed,right]
             # Summary-only COMPLETE runs have the full common universe even though failure IDs are unavailable.
@@ -259,7 +259,7 @@ def analyze(records, rows, warnings, output):
             if p['available']:
                 pair_rows.append([seed,f'{left} → {right}',p['jointly_completed'],len(p['only_left']),len(p['only_right']),f'{p["net_right_minus_left"]:+d}',fmt(p['jaccard']),f'{p["mcnemar_exact_two_sided_unadjusted"]:.4g}'])
     table(lines,['Seed','Comparison','Common tasks','Left only','Right only','Net','Jaccard','Exact p'],pair_rows)
-    for arm in ARMS:
+    for arm in sorted({a for _, a in records}):
         members = [(seed,s) for (seed,a),s in sorted(records.items()) if a==arm and s['completed']==s['expected']]
         for (x,a),(y,b) in itertools.combinations(members,2):
             left,right=set(a['solved_ids']),set(b['solved_ids'])

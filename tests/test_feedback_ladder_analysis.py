@@ -14,6 +14,11 @@ from scripts.extend_feedback_ladder import extend
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_sequential_arm_is_included(self):
+        s={'completed':462,'expected':462,'errors':{'syntax':1,'null':1},'edit_errors':{}}
+        a=aggregate_rates({('1','A1_then_A3'):s})
+        self.assertEqual(a['A1_then_A3']['verifier_outcomes']['syntax']['mean'],.5)
+
     def test_equal_seed_weights_and_pending_exclusion(self):
         def run(errors):
             return {'completed':462,'expected':462,'errors':errors,'edit_errors':{'no_effect':1}}
