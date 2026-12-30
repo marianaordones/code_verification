@@ -1,4 +1,4 @@
-"""Offline six-arm audit: curves, categories, paired outcomes, costs and mechanisms."""
+"""Offline feedback audit: curves, categories, paired outcomes, costs and mechanisms."""
 import argparse
 from collections import Counter
 import csv
@@ -191,6 +191,8 @@ def aggregate_rates(records):
         pairs = [(n,d) for n,d in pairs if d]
         values = [n/d for n,d in pairs]
         return {'seeds':len(values), 'mean':statistics.mean(values) if values else None,
+                'count_mean':statistics.mean(n for n,d in pairs) if pairs else None,
+                'denominator_mean':statistics.mean(d for n,d in pairs) if pairs else None,
                 'min':min(values) if values else None, 'max':max(values) if values else None,
                 'pooled':ratio(sum(n for n,d in pairs),sum(d for n,d in pairs)),
                 'numerator_total':sum(n for n,d in pairs),'denominator_total':sum(d for n,d in pairs)}
@@ -210,16 +212,85 @@ def aggregate_rates(records):
             value['mechanism'][n]={
                 'agreement':rates([(m['correct'],s['expected'] if n=='1' else m['recorded_model_calls']) for s,m in ms]),
                 'valid_label_fraction':rates([(m['valid_labels'],s['expected'] if n=='1' else m['recorded_model_calls']) for s,m in ms]),
+                'macro_recall':rates([(m['macro_recall_recorded_categories'],1) for s,m in ms
+                                      if m['macro_recall_recorded_categories'] is not None]),
                 'by_category':{c:rates([(m['by_category'][c]['correct'],CATEGORY_N[c] if n=='1' and s['expected']==462 else m['by_category'][c]['recorded']) for s,m in ms]) for c in LABELS},
                 'missing_first_calls':sum(m.get('missing_first_model_calls') or 0 for s,m in ms) if n=='1' else None}
         out[arm]=value
     return out
 
 
+def write_outcome_summary(records, aggregated, output):
+    """Compact tables for controls, including future prose runs and pending seeds."""
+    lines = ['# Feedback controls: errors and mechanism agreement', '',
+        'Read-only audit of saved results and raw model responses; no inference, Verus or Z3.',
+        'Means give equal weight to each complete seed of each configuration. Missing or partial seeds are excluded from means, not counted as failures. Compare the seed lists before comparing configurations.', '',
+        '## Availability', '']
+    table(lines, ['Seed', 'Configuration', 'Completed', 'Used in means', 'Raw responses found / calls'],
+          [[seed, arm, f'{s["completed"]}/{s["expected"]}',
+            'yes' if s['completed']==s['expected'] else 'no',
+            (f'{sum(m["recorded_model_calls"]-m["evidence"].get("response_missing",0) for m in s["mechanisms"].values())}'
+             f'/{sum(m["recorded_model_calls"] for m in s["mechanisms"].values())}')
+            if 'mechanisms' in s else 'unavailable']
+           for (seed,arm),s in sorted(records.items())])
+    lines += ['## Recorded verifier outcomes', '',
+        'Each cell is mean count per seed (mean percentage of saved attempts). The last row gives the sum over complete seeds. The denominator includes verifier-null outcomes and any non-model-call outcomes. These are recorded verifier outcomes: a rejected edit may cause the old candidate to be checked again. `null` means no verifier error, not necessarily an accepted repair.', '']
+    kinds = sorted(set().union(*(v['verifier_outcomes'] for v in aggregated.values()))) if aggregated else []
+    error_rows = []
+    def cell(metric):
+        return f'{metric.get("count_mean",0):.1f} ({fmt(metric.get("mean",0))})'
+    for arm,value in aggregated.items():
+        runs = [records[seed,arm] for seed in value['seeds']]
+        attempts = sum(sum(s.get('errors',{}).values()) for s in runs)
+        error_rows.append([arm, ', '.join(value['seeds']), f'{attempts/len(runs):.1f}',
+                           *[cell(value['verifier_outcomes'].get(kind,{})) for kind in kinds]])
+    table(lines, ['Configuration', 'Complete seeds', 'Mean attempts', *kinds], error_rows)
+    table(lines, ['Configuration', 'Total saved attempts', *kinds],
+          [[arm, sum(v['numerator_total'] for v in value['verifier_outcomes'].values()),
+            *[value['verifier_outcomes'].get(kind,{}).get('numerator_total',0) for kind in kinds]]
+           for arm,value in aggregated.items()])
+    lines += ['## Edit rejections (overlap verifier outcomes)', '',
+        'These counts must not be added to the verifier outcome table. Rejection reasons are preserved verbatim rather than inferred from verifier failures.', '']
+    rejection_rows = []
+    for arm,value in aggregated.items():
+        runs = [records[seed,arm] for seed in value['seeds']]
+        reasons = sorted(set().union(*(s.get('edit_errors',{}) for s in runs)))
+        for reason in reasons:
+            values = [s.get('edit_errors',{}).get(reason,0) for s in runs]
+            fractions = [ratio(n,sum(s.get('errors',{}).values())) for n,s in zip(values,runs)]
+            fractions = [v for v in fractions if v is not None]
+            rejection_rows.append([arm, reason.replace('|','\\|').replace('\n',' '), sum(values),
+                                   f'{statistics.mean(values):.1f}', fmt(statistics.mean(fractions) if fractions else None)])
+    table(lines, ['Configuration', 'Rejection', 'Total', 'Mean count', 'Mean / attempts'], rejection_rows)
+    lines += ['## Mechanism agreement with paper labels', '',
+        'Proposal 1 is the primary comparison: denominator = all expected tasks in each complete seed; invalid or missing labels are not correct. Proposals 2 and 3 use recorded model calls and are conditional on previous failures. The raw response is parsed, never an inherited fallback action. Paper labels are probe-based explanations, so agreement is not a proof of a unique causal diagnosis.', '']
+    table(lines, ['Configuration', 'Seeds with responses', 'Mean correct at proposal 1',
+                  'Proposal 1 agreement', 'Valid labels at proposal 1', 'Proposal 2 agreement', 'Proposal 3 agreement', 'Proposal 1 macro recall'],
+          [[arm,value['mechanism']['1']['agreement']['seeds'],
+            '—' if value['mechanism']['1']['agreement']['count_mean'] is None else f'{value["mechanism"]["1"]["agreement"]["count_mean"]:.1f}',
+            fmt(value['mechanism']['1']['agreement']['mean']), fmt(value['mechanism']['1']['valid_label_fraction']['mean']),
+            fmt(value['mechanism']['2']['agreement']['mean']), fmt(value['mechanism']['3']['agreement']['mean']),
+            fmt(value['mechanism']['1']['macro_recall']['mean'])]
+           for arm,value in aggregated.items()])
+    lines += ['## First-proposal agreement by true category', '',
+        'Mean percentage correctly classified within each true category, not the number of repaired programs. Macro recall above averages category recalls, giving each category equal weight.', '']
+    table(lines, ['Configuration', *LABELS],
+          [[arm,*[fmt(value['mechanism']['1']['by_category'][c]['mean']) for c in LABELS]]
+           for arm,value in aggregated.items()])
+    write_text(output/'outcomes-summary.md', '\n'.join(lines)+'\n')
+    with (output/'outcomes-mean.csv').open('w',encoding='utf-8',newline='') as stream:
+        writer=csv.writer(stream)
+        writer.writerow(['configuration','seeds','outcome','mean_count','total_count','mean_proportion','pooled_proportion','total_attempts'])
+        for arm,value in aggregated.items():
+            for kind,metric in value['verifier_outcomes'].items():
+                writer.writerow([arm,','.join(value['seeds']),kind,metric['count_mean'],metric['numerator_total'],
+                                 metric['mean'],metric['pooled'],metric['denominator_total']])
+
+
 def analyze(records, rows, warnings, output):
     output.mkdir(parents=True,exist_ok=True)
     means = {}; pairs = {}; stability = {}
-    lines = ['# Solver Needs: six-arm analysis','',
+    lines = ['# Solver Needs: feedback analysis','',
         'Saved records only; no inference or solver. Seeds repeat the same tasks. First-proposal mechanism agreement is primary; later proposals are conditional on failures.',
         'Mechanism labels are probe-based explanations, not unique causal ground truth. A1 includes query outcomes/metadata as well as statistics.', '']
     averaged = []
@@ -292,6 +363,7 @@ def analyze(records, rows, warnings, output):
     else:
         lines += ['Unavailable from aggregate comparison JSON alone. Supply the study directories with `attempt_01/response.json`; the saved raw response is required. Never infer mechanism from an inherited fallback action.','']
     aggregated=aggregate_rates(records)
+    write_outcome_summary(records, aggregated, output)
     lines += ['## Mean mechanism agreement across seeds','',
         'Arithmetic mean of per-seed rates; complete runs only. Proposal 1 denominator includes all expected tasks (invalid/missing labels are not correct). Proposals 2/3 use recorded model calls and are conditional on earlier failures. Seeds repeat the same tasks.','']
     table(lines,['Arm','Seeds with responses','Proposal 1','Proposal 2','Proposal 3'],

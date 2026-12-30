@@ -29,7 +29,39 @@ class AnalysisTests(unittest.TestCase):
         self.assertAlmostEqual(a['verifier_outcomes']['syntax']['mean'],.3)
         self.assertAlmostEqual(a['verifier_outcomes']['syntax']['pooled'],2/12)
         self.assertEqual(a['seeds'],['1','2'])
+        self.assertEqual(a['verifier_outcomes']['syntax']['count_mean'],1)
+        self.assertEqual(a['verifier_outcomes']['syntax']['numerator_total'],2)
         self.assertIsNone(a['mechanism']['1']['agreement']['mean'])
+
+    def test_controls_and_prose_summary_use_raw_labels_and_complete_seeds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            write_json(root/'inputs/manifest.json',{'ids':['x','y'],'config':{},'seeds':[1,2],
+                                                    'arms':['wrong_same_A1','prose_A3']})
+            for key,label in [('x','AX'),('y','NLA')]:
+                write_json(root/'inputs/cases'/f'{key}.json',{'paper_label':label})
+            for seed in [1,2]:
+                for arm in ['wrong_same_A1','prose_A3']:
+                    for key in ['x','y']:
+                        if seed==2 and arm=='prose_A3' and key=='y': continue
+                        folder=root/f'seed-{seed}'/arm/key
+                        valid=key=='x'
+                        write_json(folder/'attempt_01/response.json',{'text':'{"mechanism":"AX"}' if valid else 'not JSON'})
+                        result={'attempt':1,'success':False,'error_type':'syntax' if valid else 'verification',
+                                'edit_error':None if valid else 'JSON invalid'}
+                        write_json(folder/'task.json',{'success':False,'attempts':[result]})
+            records,rows,_=load_study(root,[])
+            rates=aggregate_rates(records)
+            self.assertEqual(rates['prose_A3']['seeds'],['1'])
+            self.assertEqual(rates['wrong_same_A1']['mechanism']['1']['agreement']['mean'],.5)
+            self.assertEqual(rates['prose_A3']['mechanism']['1']['valid_label_fraction']['mean'],.5)
+            analyze(records,rows,[],root/'audit')
+            summary=(root/'audit/outcomes-summary.md').read_text(encoding='utf-8')
+            self.assertIn('prose_A3',summary)
+            self.assertIn('| 2 | prose_A3 | 1/2 | no |',summary)
+            self.assertIn('1.0 (50.0%)',summary)
+            self.assertIn('JSON invalid',summary)
+            self.assertTrue((root/'audit/outcomes-mean.csv').exists())
 
     def test_paired_counts_exclude_pending(self):
         a={'_completed_ids':['a','b'],'solved_ids':['a'],'expected':3,'completed':2}
