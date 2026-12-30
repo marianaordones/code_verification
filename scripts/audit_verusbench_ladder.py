@@ -16,7 +16,7 @@ def read(path,warnings):
 
 def group_reason(gate):
     if gate is None:return 'integrity_missing'
-    status=gate.get('status','unknown');reason=str(gate.get('reason',''))
+    status=gate.get('status') or 'unknown';reason=str(gate.get('reason',''))
     if status=='valid':return 'accepted'
     lower=reason.lower()
     if status=='unparseable':return 'unparseable'
@@ -70,12 +70,13 @@ def audit(study,output):
                 diagnostic='\n'.join(headers(v)) if v else ''
                 row={'seed':seed,'phase':phase,'arm':arm,'id':key,'category':task['category'],
                      'proposal':1 if phase=='initial' else int(folder.name.split('_')[-1]),
-                     'saved_result':result is not None,'status':(result or {}).get('status',(result or {}).get('category','pending')),
+                     'saved_result':result is not None,'status':((result or {}).get('status') or (result or {}).get('category') or ('unknown' if result is not None else 'pending')),
                      'response_present':response is not None,'empty_response':response is not None and not str(text).strip(),
                      'output_tokens':output_tokens,'truncated':truncated,'at_output_limit':at_limit,
-                     'candidate_present':candidate.exists(),'integrity_status':(gate or {}).get('status','missing'),
+                     'candidate_present':candidate.exists(),'integrity_status':(gate.get('status') or 'unknown') if gate is not None else 'missing',
                      'rejection_group':reason,'integrity_reason':str((gate or {}).get('reason','')),
-                     'verus_present':v is not None,'verus_error_type':(v or {}).get('error_type','not_run_or_missing'),
+                     'verus_present':v is not None,'verus_error_type':('not_run_or_missing' if v is None else
+                         ('null' if 'error_type' in v and v['error_type'] is None else str(v.get('error_type','unknown')))),
                      'verus_success':bool(v and v.get('success')),'verus_timed_out':bool(v and v.get('timed_out')),
                      'verus_error_headers':diagnostic,'path':str(folder)}
                 rows.append(row)

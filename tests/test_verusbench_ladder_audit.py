@@ -31,6 +31,13 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(len(data['proposals']),3)
             self.assertTrue(data['warnings'])
             self.assertIn('error[E0425]',(out/'report.md').read_text())
+            # Real verifier successes have JSON null, not the string "null".
+            save('seed-1/shared/x/verification.json',{'success':True,'error_type':None})
+            summary=audit(study,out)[0]
+            self.assertEqual(summary['verus_outcomes']['null'],1)
+            self.assertEqual(summary['verus_outcomes']['compilation'],1)
+            self.assertEqual(summary['verified_success'],1)
+            self.assertIn('null',(out/'report.md').read_text())
             with self.assertRaises(ValueError):audit(study,study/'audit')
 
 
